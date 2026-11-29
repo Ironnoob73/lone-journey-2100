@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_asphalt",
+    "albedo": "#ffffff",
+    "roughness": 0.95,
+    "metallic": 0.0,
+    "texture": "tex_asphalt_noise"
+  }
+}

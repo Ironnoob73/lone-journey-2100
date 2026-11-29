@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_park",
+    "albedo": "#5c8b47",
+    "roughness": 0.95,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

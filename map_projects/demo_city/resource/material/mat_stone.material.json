@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_stone",
+    "albedo": "#ffffff",
+    "roughness": 0.92,
+    "metallic": 0.0,
+    "texture": "tex_stone_noise"
+  }
+}

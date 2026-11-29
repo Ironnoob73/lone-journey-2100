@@ -1,0 +1,14 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "gradient",
+    "color_a": "#4d92b2",
+    "color_b": "#23516a",
+    "width": 256,
+    "height": 256,
+    "fill": 1,
+    "description": "水面渐变占位贴图",
+    "name": "tex_water_gradient"
+  }
+}

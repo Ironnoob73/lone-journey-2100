@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "park_pavilion",
+    "display_name": "公园凉亭",
+    "size": [
+      2,
+      2,
+      2
+    ],
+    "material": "mat_wood",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 90,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

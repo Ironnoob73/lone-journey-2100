@@ -1,0 +1,96 @@
+{
+  "format": "ruinfall.area_collection",
+  "version": 1,
+  "areas": [
+    {
+      "name": "area_commercial",
+      "display_name": "商业区",
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "color": "#e8a66f",
+      "area_type": "district",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    },
+    {
+      "name": "area_industrial",
+      "display_name": "工业区",
+      "size": [
+        8,
+        5,
+        8
+      ],
+      "color": "#9b9b9b",
+      "area_type": "district",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    },
+    {
+      "name": "area_park",
+      "display_name": "公园区域",
+      "size": [
+        6,
+        4,
+        6
+      ],
+      "color": "#78c36a",
+      "area_type": "district",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    },
+    {
+      "name": "area_residential",
+      "display_name": "居民区",
+      "size": [
+        8,
+        6,
+        8
+      ],
+      "color": "#6f9fe8",
+      "area_type": "district",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    },
+    {
+      "name": "area_trigger",
+      "display_name": "通用触发区域",
+      "size": [
+        2,
+        2,
+        2
+      ],
+      "color": "#d05aa5",
+      "area_type": "trigger",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    },
+    {
+      "name": "area_water",
+      "display_name": "水域",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "color": "#5a9fd4",
+      "area_type": "water",
+      "collision_layer": 0,
+      "collision_mask": 0,
+      "monitorable": true,
+      "description": ""
+    }
+  ]
+}

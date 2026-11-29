@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_ind_2x3x2",
+    "display_name": "工业区 2×2",
+    "size": [
+      2,
+      3,
+      2
+    ],
+    "material": "mat_metal",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 324,
+    "poi": "",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

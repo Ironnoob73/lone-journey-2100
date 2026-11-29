@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.model",
+  "version": 1,
+  "model": {
+    "name": "cube_full",
+    "mesh": "cube",
+    "size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "",
+    "description": "整块立方体占位模型"
+  }
+}

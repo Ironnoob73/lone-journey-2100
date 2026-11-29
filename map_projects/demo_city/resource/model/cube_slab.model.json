@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.model",
+  "version": 1,
+  "model": {
+    "name": "cube_slab",
+    "mesh": "cube",
+    "size": [
+      1.0,
+      0.5,
+      1.0
+    ],
+    "offset": [
+      0.0,
+      -0.25,
+      0.0
+    ],
+    "source": "",
+    "description": "半砖立方体占位模型"
+  }
+}

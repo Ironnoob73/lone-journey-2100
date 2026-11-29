@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "shop",
+    "display_name": "商店",
+    "size": [
+      2,
+      2,
+      2
+    ],
+    "material": "mat_glass",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 160,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

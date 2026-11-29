@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_wood",
+    "albedo": "#ffffff",
+    "roughness": 0.86,
+    "metallic": 0.0,
+    "texture": "tex_wood_noise"
+  }
+}

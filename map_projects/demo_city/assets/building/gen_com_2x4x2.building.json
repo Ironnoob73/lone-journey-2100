@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_com_2x4x2",
+    "display_name": "商业区 2×2",
+    "size": [
+      2,
+      4,
+      2
+    ],
+    "material": "mat_concrete",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 372,
+    "poi": "",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bf1ysw01n2cia"]
+
+[ext_resource type="Script" uid="uid://cx1o1k3r7km1o" path="res://assets/map_editior/map_editor.gd" id="1_editor"]
+
+[node name="MapEditor" type="Node3D" unique_id=410916777]
+script = ExtResource("1_editor")

@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "hospital",
+    "display_name": "市立医院",
+    "size": [
+      4,
+      4,
+      4
+    ],
+    "material": "mat_concrete",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 600,
+    "poi": "hospital",
+    "description": "",
+    "script": ""
+  }
+}

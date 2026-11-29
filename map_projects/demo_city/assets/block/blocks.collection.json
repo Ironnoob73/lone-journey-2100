@@ -1,0 +1,160 @@
+{
+  "format": "ruinfall.block_collection",
+  "version": 1,
+  "description": "方块素材集合。方块通过名称引用材质与模型。",
+  "blocks": [
+    {
+      "name": "asphalt",
+      "display_name": "沥青路面",
+      "material": "mat_asphalt",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 60,
+      "description": ""
+    },
+    {
+      "name": "brick",
+      "display_name": "砖块",
+      "material": "mat_brick",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 100,
+      "description": ""
+    },
+    {
+      "name": "concrete",
+      "display_name": "混凝土",
+      "material": "mat_concrete",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 95,
+      "description": ""
+    },
+    {
+      "name": "dirt",
+      "display_name": "泥土",
+      "material": "mat_dirt",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 45,
+      "description": ""
+    },
+    {
+      "name": "fence",
+      "display_name": "木栅栏",
+      "material": "mat_wood",
+      "model": "cube_post",
+      "collision": true,
+      "max_health": 30,
+      "description": ""
+    },
+    {
+      "name": "glass",
+      "display_name": "玻璃",
+      "material": "mat_glass",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 30,
+      "description": ""
+    },
+    {
+      "name": "grass",
+      "display_name": "草地",
+      "material": "mat_grass",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 40,
+      "description": "地面草地"
+    },
+    {
+      "name": "hedge",
+      "display_name": "绿篱",
+      "material": "mat_leaf",
+      "model": "cube_slab",
+      "collision": true,
+      "max_health": 25,
+      "description": ""
+    },
+    {
+      "name": "metal",
+      "display_name": "金属",
+      "material": "mat_metal",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 140,
+      "description": ""
+    },
+    {
+      "name": "plaza",
+      "display_name": "广场砖",
+      "material": "mat_plaza",
+      "model": "cube_slab",
+      "collision": true,
+      "max_health": 55,
+      "description": ""
+    },
+    {
+      "name": "roof_tile",
+      "display_name": "红瓦",
+      "material": "mat_roof_red",
+      "model": "cube_slab",
+      "collision": true,
+      "max_health": 65,
+      "description": ""
+    },
+    {
+      "name": "sand",
+      "display_name": "沙地",
+      "material": "mat_sand",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 35,
+      "description": ""
+    },
+    {
+      "name": "sidewalk",
+      "display_name": "人行道",
+      "material": "mat_sidewalk",
+      "model": "cube_slab",
+      "collision": true,
+      "max_health": 50,
+      "description": ""
+    },
+    {
+      "name": "stone",
+      "display_name": "石块",
+      "material": "mat_stone",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 90,
+      "description": ""
+    },
+    {
+      "name": "tree_canopy",
+      "display_name": "树冠",
+      "material": "mat_leaf",
+      "model": "cube_canopy",
+      "collision": false,
+      "max_health": 25,
+      "description": "树冠占位块；可配合木栅栏做树干"
+    },
+    {
+      "name": "water",
+      "display_name": "水体",
+      "material": "mat_water",
+      "model": "cube_full",
+      "collision": false,
+      "max_health": 5,
+      "description": "无碰撞，可流水"
+    },
+    {
+      "name": "wood",
+      "display_name": "木板",
+      "material": "mat_wood",
+      "model": "cube_full",
+      "collision": true,
+      "max_health": 70,
+      "description": ""
+    }
+  ]
+}

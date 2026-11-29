@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_roof_blue",
+    "albedo": "#57708c",
+    "roughness": 0.7,
+    "metallic": 0.05,
+    "texture": ""
+  }
+}

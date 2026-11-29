@@ -1,0 +1,15 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "noise",
+    "color_a": "#52565c",
+    "color_b": "#33363b",
+    "width": 256,
+    "height": 256,
+    "frequency": 0.22,
+    "seed": 31,
+    "description": "沥青噪点占位贴图",
+    "name": "tex_asphalt_noise"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "ruinfall.map_project",
+  "format_version": 1,
+  "name": "Ruinfall 演示城市",
+  "scene": "scenes/main.scene.json",
+  "created_at": "2026-11-29 11:33:41",
+  "updated_at": "2026-11-29 11:33:41",
+  "block_collection": "assets/block/blocks.collection.json",
+  "building_directory": "assets/building",
+  "area_collection": "assets/area/areas.collection.json",
+  "resource_directories": {
+	"material": "resource/material",
+	"model": "resource/model",
+	"texture": "resource/texture"
+  },
+  "asset_counts": {
+	"blocks": 17,
+	"buildings": 43,
+	"areas": 6,
+	"materials": 18,
+	"models": 5,
+	"textures": 8
+  }
+}

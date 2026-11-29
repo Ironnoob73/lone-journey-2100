@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_water",
+    "albedo": "#ffffff",
+    "roughness": 0.22,
+    "metallic": 0.1,
+    "texture": "tex_water_gradient"
+  }
+}

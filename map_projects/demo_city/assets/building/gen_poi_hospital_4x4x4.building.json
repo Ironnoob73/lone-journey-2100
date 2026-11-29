@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_poi_hospital_4x4x4",
+    "display_name": "市立医院 4×4",
+    "size": [
+      4,
+      4,
+      4
+    ],
+    "material": "mat_concrete",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 948,
+    "poi": "hospital",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

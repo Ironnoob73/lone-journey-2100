@@ -1,0 +1,15 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "noise",
+    "color_a": "#a87945",
+    "color_b": "#684727",
+    "width": 256,
+    "height": 256,
+    "frequency": 0.11,
+    "seed": 5,
+    "description": "木纹噪点占位贴图",
+    "name": "tex_wood_noise"
+  }
+}

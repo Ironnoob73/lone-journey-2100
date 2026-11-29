@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_res_2x4x1",
+    "display_name": "居民区 2×1",
+    "size": [
+      2,
+      4,
+      1
+    ],
+    "material": "mat_brick",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 276,
+    "poi": "",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

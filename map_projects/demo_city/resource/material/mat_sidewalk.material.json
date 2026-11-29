@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_sidewalk",
+    "albedo": "#b2ad9f",
+    "roughness": 0.9,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_plaza",
+    "albedo": "#c3bbaa",
+    "roughness": 0.88,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

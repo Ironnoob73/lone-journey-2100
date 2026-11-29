@@ -1,0 +1,15 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "noise",
+    "color_a": "#69964d",
+    "color_b": "#42662f",
+    "width": 256,
+    "height": 256,
+    "frequency": 0.075,
+    "seed": 17,
+    "description": "草地噪点占位贴图",
+    "name": "tex_grass_noise"
+  }
+}

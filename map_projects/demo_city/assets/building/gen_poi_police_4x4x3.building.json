@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_poi_police_4x4x3",
+    "display_name": "警察局 4×3",
+    "size": [
+      4,
+      4,
+      3
+    ],
+    "material": "mat_concrete",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 756,
+    "poi": "police",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

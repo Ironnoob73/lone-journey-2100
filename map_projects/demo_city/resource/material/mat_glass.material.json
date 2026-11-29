@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_glass",
+    "albedo": "#ffffff",
+    "roughness": 0.15,
+    "metallic": 0.15,
+    "texture": "tex_glass_tint"
+  }
+}

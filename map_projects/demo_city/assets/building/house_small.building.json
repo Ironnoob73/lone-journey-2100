@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "house_small",
+    "display_name": "小屋",
+    "size": [
+      2,
+      2,
+      2
+    ],
+    "material": "mat_wood",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 120,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

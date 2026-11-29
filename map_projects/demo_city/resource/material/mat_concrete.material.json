@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_concrete",
+    "albedo": "#b8b6ad",
+    "roughness": 0.9,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

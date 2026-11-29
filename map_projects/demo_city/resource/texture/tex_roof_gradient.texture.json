@@ -1,0 +1,14 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "gradient",
+    "color_a": "#b7685f",
+    "color_b": "#6f3b36",
+    "width": 128,
+    "height": 128,
+    "fill": 2,
+    "description": "屋顶渐变占位贴图",
+    "name": "tex_roof_gradient"
+  }
+}

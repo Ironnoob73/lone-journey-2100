@@ -147,6 +147,72 @@ func to_ascii() -> String:
 	return "\n".join(lines)
 
 
+## 输出给地图编辑器使用的、不依赖绘制节点的数据。
+## 所有格子仍使用可读的单字符 tile；编辑器再把它们映射到方块/材质素材名。
+func to_editor_data() -> Dictionary:
+	var tile_rows: Array = []
+	var zone_rows: Array = []
+	for y in height:
+		var tile_row: Array = []
+		var zone_row: Array = []
+		for x in width:
+			tile_row.append(cells[y * width + x])
+			zone_row.append(int(zone_map[y * width + x]))
+		tile_rows.append(tile_row)
+		zone_rows.append(zone_row)
+	var building_list: Array = []
+	for building in buildings:
+		building_list.append({
+			"x": int(building["x"]),
+			"y": int(building["y"]),
+			"w": int(building["w"]),
+			"h": int(building["h"]),
+			"zone": int(building["zone"]),
+			"poi": String(building["poi"]),
+			"poi_name": String(POI_NAMES.get(String(building["poi"]), "")),
+		})
+	var label_list: Array = []
+	for label in labels:
+		label_list.append(label.duplicate(true))
+	var material_rows: Array = []
+	for y in height:
+		var row: Array = []
+		for x in width:
+			row.append(_tile_material_name(cells[y * width + x]))
+		material_rows.append(row)
+	return {
+		"format": "ruinfall.demo_city",
+		"version": 1,
+		"width": width,
+		"height": height,
+		"seed": used_seed,
+		"tiles": tile_rows,
+		"zones": zone_rows,
+		"materials": material_rows,
+		"buildings": building_list,
+		"labels": label_list,
+		"tile_descriptions": TILE_DESCRIPTIONS.duplicate(true),
+		"poi_names": POI_NAMES.duplicate(true),
+		"stats": stats.duplicate(true),
+	}
+
+
+func _tile_material_name(tile: String) -> String:
+	match tile:
+		ROAD, LANE:
+			return "mat_asphalt"
+		PARK:
+			return "mat_grass"
+		WATER:
+			return "mat_water"
+		PLAZA:
+			return "mat_plaza"
+		RES, COM, IND, PUB:
+			return "mat_sidewalk"
+		_:
+			return "mat_grass"
+
+
 # ---------------------------------------------------------------------------
 # Outline: overlapping rectangles, jittered, largest connected component kept
 # ---------------------------------------------------------------------------

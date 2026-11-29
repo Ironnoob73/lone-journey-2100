@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.model",
+  "version": 1,
+  "model": {
+    "name": "cube_post",
+    "mesh": "cube",
+    "size": [
+      0.4,
+      1.0,
+      0.4
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "",
+    "description": "柱子立方体占位模型"
+  }
+}

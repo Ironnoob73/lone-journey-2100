@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "gen_poi_city_hall_3x4x2",
+    "display_name": "市政厅 3×2",
+    "size": [
+      3,
+      4,
+      2
+    ],
+    "material": "mat_stone",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 468,
+    "poi": "city_hall",
+    "description": "由演示城市生成器自动创建",
+    "script": ""
+  }
+}

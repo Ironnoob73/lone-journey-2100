@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_magenta",
+    "albedo": "#c15b9c",
+    "roughness": 0.6,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

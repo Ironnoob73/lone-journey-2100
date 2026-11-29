@@ -1,0 +1,14 @@
+{
+  "format": "ruinfall.texture",
+  "version": 1,
+  "texture": {
+    "generator": "gradient",
+    "color_a": "#d3edf2",
+    "color_b": "#7eacbb",
+    "width": 128,
+    "height": 128,
+    "fill": 1,
+    "description": "玻璃渐变占位贴图",
+    "name": "tex_glass_tint"
+  }
+}

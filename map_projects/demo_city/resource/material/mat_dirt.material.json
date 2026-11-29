@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_dirt",
+    "albedo": "#6d5138",
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "texture": ""
+  }
+}

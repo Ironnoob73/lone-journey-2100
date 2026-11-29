@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "office",
+    "display_name": "写字楼",
+    "size": [
+      3,
+      4,
+      6
+    ],
+    "material": "mat_concrete",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 420,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "apartment",
+    "display_name": "公寓",
+    "size": [
+      4,
+      3,
+      4
+    ],
+    "material": "mat_brick",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 320,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

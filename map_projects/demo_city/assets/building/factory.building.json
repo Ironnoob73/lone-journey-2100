@@ -1,0 +1,20 @@
+{
+  "format": "ruinfall.building",
+  "version": 1,
+  "building": {
+    "name": "factory",
+    "display_name": "厂房",
+    "size": [
+      4,
+      3,
+      3
+    ],
+    "material": "mat_metal",
+    "model": "cube_full",
+    "collision": true,
+    "max_health": 340,
+    "poi": "",
+    "description": "",
+    "script": ""
+  }
+}

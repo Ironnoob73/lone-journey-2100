@@ -77,6 +77,14 @@ func regenerate(seed_override: int = -1) -> void:
 	_generate(seed_override)
 
 
+## 供地图编辑器调用的无节点生成入口。
+## 返回编辑器可直接消费的 Dictionary，不包含 Label/绘制节点。
+static func generate_editor_data(p_length: int, p_height: int, p_seed: int = 0) -> Dictionary:
+	var city = CityMapScript.new()
+	city.generate(p_length, p_height, p_seed)
+	return city.to_editor_data()
+
+
 func _generate(seed_override: int = -1) -> void:
 	var seed_value := random_seed
 	if seed_override >= 0:

@@ -1,0 +1,11 @@
+{
+  "format": "ruinfall.material",
+  "version": 1,
+  "material": {
+    "name": "mat_roof_red",
+    "albedo": "#ffffff",
+    "roughness": 0.75,
+    "metallic": 0.0,
+    "texture": "tex_roof_gradient"
+  }
+}
