@@ -409,6 +409,118 @@ tracks/5/keys = {
 "values": [Vector3(0, 0, -0.17453292), Vector3(0, 0, -0.15707964), Vector3(0, 0, -0.19198622), Vector3(0, 0, -0.17453292)]
 }
 
+[sub_resource type="Animation" id="Animation_jlmes"]
+resource_name = "jump"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.17453292, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftArm:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5235988, 0, 0.5235988)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightArm:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5235988, 0, -0.5235988)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.17453292, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LeftLeg:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.07, 0.3, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LeftLeg:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5235988, 0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("RightLeg:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5235988, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("RightLeg:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.07, 0.3, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_wvpp3"]
 resource_name = "look_around"
 length = 10.0
@@ -583,6 +695,7 @@ _data = {
 &"blink": SubResource("Animation_lxacm"),
 &"fall": SubResource("Animation_sovmr"),
 &"idle": SubResource("Animation_nvsxg"),
+&"jump": SubResource("Animation_jlmes"),
 &"look_around": SubResource("Animation_wvpp3"),
 &"walk": SubResource("Animation_eapd6")
 }
@@ -592,11 +705,6 @@ animation = &"blink"
 
 [sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_jlmes"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jlmes"]
-animation = &"fall"
-
-[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_qpt1x"]
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lxacm"]
 animation = &"idle"
 
@@ -604,6 +712,28 @@ animation = &"idle"
 animation = &"look_around"
 
 [sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_sovmr"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tik23"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wvpp3"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jlmes"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lxacm"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_tik23")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"fall"
+blend_point_1/node = SubResource("AnimationNodeAnimation_wvpp3")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"jump"
+blend_point_2/node = SubResource("AnimationNodeAnimation_jlmes")
+blend_point_2/pos = 0.0
+blend_point_2/name = &"RESET"
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_qpt1x"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nvsxg"]
 animation = &"walk"
@@ -613,29 +743,29 @@ animation = &"walk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_wvpp3"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nvsxg"]
-graph_offset = Vector2(-213.68988, 43.174103)
-nodes/output/position = Vector2(800, 120)
-nodes/Idle/node = SubResource("AnimationNodeAnimation_lxacm")
-nodes/Idle/position = Vector2(-20, 120)
-nodes/LookAroundAdd/node = SubResource("AnimationNodeAdd2_sovmr")
-nodes/LookAroundAdd/position = Vector2(140, 120)
-nodes/LookAround/node = SubResource("AnimationNodeAnimation_eapd6")
-nodes/LookAround/position = Vector2(140, 380)
-nodes/BlinkAdd/node = SubResource("AnimationNodeAdd2_jlmes")
-nodes/BlinkAdd/position = Vector2(320, 120)
-nodes/Blink/node = SubResource("AnimationNodeAnimation_sovmr")
-nodes/Blink/position = Vector2(320, 380)
-nodes/WalkAdd/node = SubResource("AnimationNodeAdd2_tik23")
-nodes/WalkAdd/position = Vector2(480, 120)
-nodes/Walk/node = SubResource("AnimationNodeAnimation_nvsxg")
-nodes/Walk/position = Vector2(480, 380)
-nodes/WalkSpeed/node = SubResource("AnimationNodeTimeScale_wvpp3")
-nodes/WalkSpeed/position = Vector2(480, 560)
-nodes/FallAdd/node = SubResource("AnimationNodeAdd2_qpt1x")
-nodes/FallAdd/position = Vector2(640, 120)
-nodes/Fall/node = SubResource("AnimationNodeAnimation_jlmes")
-nodes/Fall/position = Vector2(640, 380)
-node_connections = [&"output", 0, &"FallAdd", &"LookAroundAdd", 0, &"Idle", &"LookAroundAdd", 1, &"LookAround", &"BlinkAdd", 0, &"LookAroundAdd", &"BlinkAdd", 1, &"Blink", &"WalkAdd", 0, &"BlinkAdd", &"WalkAdd", 1, &"WalkSpeed", &"WalkSpeed", 0, &"Walk", &"FallAdd", 0, &"WalkAdd", &"FallAdd", 1, &"Fall"]
+graph_offset = Vector2(-27.292786, 47.790924)
+nodes/output/position = Vector2(840, 120)
+nodes/idle/node = SubResource("AnimationNodeAnimation_lxacm")
+nodes/idle/position = Vector2(-20, 120)
+nodes/look_around_add/node = SubResource("AnimationNodeAdd2_sovmr")
+nodes/look_around_add/position = Vector2(140, 120)
+nodes/look_around/node = SubResource("AnimationNodeAnimation_eapd6")
+nodes/look_around/position = Vector2(140, 380)
+nodes/blink_add/node = SubResource("AnimationNodeAdd2_jlmes")
+nodes/blink_add/position = Vector2(320, 120)
+nodes/blink/node = SubResource("AnimationNodeAnimation_sovmr")
+nodes/blink/position = Vector2(320, 380)
+nodes/walk_add/node = SubResource("AnimationNodeAdd2_tik23")
+nodes/walk_add/position = Vector2(480, 120)
+nodes/walk/node = SubResource("AnimationNodeAnimation_nvsxg")
+nodes/walk/position = Vector2(480, 380)
+nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_wvpp3")
+nodes/walk_speed/position = Vector2(480, 560)
+nodes/vertical_movement_add/node = SubResource("AnimationNodeAdd2_qpt1x")
+nodes/vertical_movement_add/position = Vector2(640, -140)
+nodes/vertical_movement/node = SubResource("AnimationNodeBlendSpace1D_lxacm")
+nodes/vertical_movement/position = Vector2(640, 120)
+node_connections = [&"output", 0, &"vertical_movement_add", &"look_around_add", 0, &"idle", &"look_around_add", 1, &"look_around", &"blink_add", 0, &"look_around_add", &"blink_add", 1, &"blink", &"walk_add", 0, &"blink_add", &"walk_add", 1, &"walk_speed", &"walk_speed", 0, &"walk", &"vertical_movement_add", 0, &"walk_add", &"vertical_movement_add", 1, &"vertical_movement"]
 
 [node name="Character" type="Node3D" unique_id=173466900]
 script = ExtResource("1_nvsxg")
@@ -665,7 +795,7 @@ material_override = SubResource("StandardMaterial3D_tik23")
 mesh = SubResource("QuadMesh_3xd07")
 
 [node name="LeftArm" type="Node3D" parent="." unique_id=507167580]
-transform = Transform3D(0.98480767, -0.17364816, 0, 0.17364816, 0.9848076, 0, 0, 0, 0.99999994, 0.125, 0.6, 0)
+transform = Transform3D(0.9848076, -0.17364815, 0, 0.17364816, 0.98480755, 0, 0, 0, 0.99999994, 0.125, 0.6, 0)
 
 [node name="LeftArmMesh" type="MeshInstance3D" parent="LeftArm" unique_id=1682518602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
@@ -673,7 +803,7 @@ material_override = ExtResource("2_rfqar")
 mesh = SubResource("CapsuleMesh_3xd07")
 
 [node name="RightArm" type="Node3D" parent="." unique_id=2003001915]
-transform = Transform3D(0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 0, 0, 0, 1, -0.125, 0.6, 0)
+transform = Transform3D(0.9848076, 0.17364816, 0, -0.17364816, 0.9848076, 0, 0, 0, 1, -0.125, 0.6, 0)
 
 [node name="RightArmMesh" type="MeshInstance3D" parent="RightArm" unique_id=1490000253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
@@ -703,8 +833,9 @@ autoplay = &"idle"
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=720985676]
 tree_root = SubResource("AnimationNodeBlendTree_nvsxg")
 anim_player = NodePath("../AnimationPlayer")
-parameters/LookAroundAdd/add_amount = 1.0
-parameters/BlinkAdd/add_amount = 1.0
-parameters/WalkAdd/add_amount = 0.0
-parameters/WalkSpeed/scale = 3.0
-parameters/FallAdd/add_amount = 0.0
+parameters/look_around_add/add_amount = 1.0
+parameters/blink_add/add_amount = 1.0
+parameters/walk_add/add_amount = 0.0
+parameters/walk_speed/scale = 3.0
+parameters/vertical_movement_add/add_amount = 1.0
+parameters/vertical_movement/blend_position = 0.0

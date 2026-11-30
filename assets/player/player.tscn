@@ -11,6 +11,10 @@ height = 1.0
 script = ExtResource("1_3mip4")
 
 [node name="CharacterMesh" parent="." unique_id=173466900 instance=ExtResource("2_3mip4")]
+top_level = true
+
+[node name="LookAtDirection" type="RayCast3D" parent="." unique_id=541330165]
+target_position = Vector3(0, 0, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313442845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

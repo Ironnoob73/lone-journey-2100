@@ -21,16 +21,8 @@ func set_player(gived_player: Player) -> void:
 	get_window().content_scale_size = Vector2i(450, 800)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("perspective"):
-		player.perspective_from = get_global_mouse_position()
-		player.perspective_in_rotate = true
-	if event.is_action_released("perspective"):
-		player.perspective_in_rotate = false
-		player.perspective_rad = self.global_rotation.y
-		player.perspective_size = player.player_camera.size
-	if event is InputEventMouseMotion and Input.is_action_pressed("perspective"):
-		player.tird_person_setup(get_global_mouse_position())
-		
+	super._input(event)
+	
 	if event is InputEventScreenTouch:
 		var touch_event: InputEventScreenTouch = event
 		if touch_event.is_pressed():
@@ -51,7 +43,7 @@ func _input(event: InputEvent) -> void:
 			elif touch_event.index == touch_cam_index:
 				touch_cam_index = -1
 				touch_position.hide()
-				player.perspective_rad = self.global_rotation.y
+				player.perspective_rad = player.global_rotation.y
 				player.perspective_size = player.player_camera.size
 				player.perspective_from = Vector2.ZERO
 				player.perspective_in_rotate = false
