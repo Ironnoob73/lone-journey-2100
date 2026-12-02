@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bquiv7sbxe6vg"]
+
+[ext_resource type="Script" uid="uid://mn2b0ew2p1ra" path="res://assets/class/game_func_area.gd" id="1_lmc5n"]
+
+[sub_resource type="Gradient" id="Gradient_edm4k"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.9)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tik23"]
+gradient = SubResource("Gradient_edm4k")
+width = 8
+height = 8
+fill = 2
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lmc5n"]
+albedo_texture = SubResource("GradientTexture2D_tik23")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(12, 5, 1)
+
+[node name="Demo" type="Node3D" unique_id=922176600]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2017533570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = SubResource("StandardMaterial3D_lmc5n")
+use_collision = true
+size = Vector3(100, 0.5, 100)
+
+[node name="SidePlatArea" type="Area3D" parent="." unique_id=240437490]
+script = ExtResource("1_lmc5n")
+camera_angle = 0.0
+camera_rotation = 0.0
+allow_camera_rotate = false
+camera_distance = 7.5
+camera_height_range = Vector2(2, 1)
+allow_move_depth = false
+side_scrolling_player_model_rotation = true
+metadata/_custom_type_script = "uid://mn2b0ew2p1ra"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SidePlatArea" unique_id=2143743012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=494069647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1553810601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=343222692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1715595362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 0)
+use_collision = true

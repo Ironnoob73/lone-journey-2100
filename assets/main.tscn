@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8jc0wv6vyugh" path="res://assets/main.gd" id="1_2d37k"]
 [ext_resource type="PackedScene" uid="uid://4xp7hn21m2py" path="res://assets/player/player.tscn" id="1_db5cl"]
+[ext_resource type="PackedScene" uid="uid://bquiv7sbxe6vg" path="res://assets/level/demo.tscn" id="3_2d37k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bblau"]
 sky_top_color = Color(0, 0.49803922, 1, 1)
@@ -18,22 +19,6 @@ sky_material = SubResource("ProceduralSkyMaterial_bblau")
 background_mode = 2
 sky = SubResource("Sky_elpgs")
 
-[sub_resource type="Gradient" id="Gradient_06ig3"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.9)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_tik23"]
-gradient = SubResource("Gradient_06ig3")
-width = 8
-height = 8
-fill = 2
-fill_to = Vector2(1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvsxg"]
-albedo_texture = SubResource("GradientTexture2D_tik23")
-uv1_triplanar = true
-
 [node name="Main" type="Node3D" unique_id=1707385898]
 script = ExtResource("1_2d37k")
 
@@ -43,11 +28,7 @@ environment = SubResource("Environment_7mp4u")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=116122720]
 transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.4330127, 0.75, 0, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1293445112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-material_override = SubResource("StandardMaterial3D_nvsxg")
-use_collision = true
-size = Vector3(100, 0.5, 100)
-
 [node name="Player" parent="." unique_id=77380048 instance=ExtResource("1_db5cl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2205132, 0)
+
+[node name="Demo" parent="." unique_id=922176600 instance=ExtResource("3_2d37k")]

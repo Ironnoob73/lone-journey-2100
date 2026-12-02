@@ -7,6 +7,9 @@
 radius = 0.25
 height = 1.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(0.5, 0.5, 0.5)
+
 [node name="Player" type="CharacterBody3D" unique_id=1585009135]
 script = ExtResource("1_3mip4")
 
@@ -16,14 +19,23 @@ top_level = true
 [node name="LookAtDirection" type="RayCast3D" parent="." unique_id=541330165]
 target_position = Vector3(0, 0, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313442845]
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=313442845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_3xd07")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=923624186]
 
-[node name="Marker3D" type="Marker3D" parent="SubViewport" unique_id=340357549]
+[node name="CameraMarker" type="Marker3D" parent="SubViewport" unique_id=340357549]
 top_level = true
 
-[node name="Camera3D" type="Camera3D" parent="SubViewport/Marker3D" unique_id=1243910532]
+[node name="Camera3D" type="Camera3D" parent="SubViewport/CameraMarker" unique_id=1243910532]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 10, 10)
+
+[node name="GameFuncAreaDector" type="Area3D" parent="." unique_id=1687167082]
+
+[node name="CollisionShape" type="CollisionShape3D" parent="GameFuncAreaDector" unique_id=1798659407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_3xd07")
+
+[connection signal="area_entered" from="GameFuncAreaDector" to="." method="_on_game_func_area_dected"]
+[connection signal="area_exited" from="GameFuncAreaDector" to="." method="_on_game_func_area_exited"]
