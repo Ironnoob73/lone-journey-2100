@@ -39,7 +39,7 @@ func _input(event: InputEvent) -> void:
 			if touch_event.index == knob_finger_index:
 				knob_finger_index = -1
 				knob_drag_from = Vector2.ZERO
-				player.move_velocity = Vector2.ZERO
+				player.controller_horizontal_move_velocity = Vector2.ZERO
 			elif touch_event.index == touch_cam_index:
 				touch_cam_index = -1
 				touch_position.hide()
@@ -50,12 +50,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		var drag_event: InputEventScreenDrag = event
 		if drag_event.index == knob_finger_index:
-			player.move_velocity = drag_event.position - knob_drag_from
+			player.controller_horizontal_move_velocity = drag_event.position - knob_drag_from
 		elif drag_event.index == touch_cam_index:
 			player.tird_person_setup(drag_event.position)
 			touch_position.position = drag_event.position - (touch_position.size / 2)
 		
 func _physics_process(_delta: float) -> void:
+	player.cam_viewport.size = touch_screen_cam.size
 	touch_screen_cam_control.global_position = camera.global_position + (camera.size / 2)
 	var touch_cam_area: RectangleShape2D = touch_screen_cam_control.shape
 	touch_cam_area.size = touch_screen_cam.size

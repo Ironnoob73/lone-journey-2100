@@ -143,7 +143,7 @@ mouse_filter = 2
 
 [node name="TitleString" type="Label" parent="OutBorder/WindowBase/Border/VBox/TitleBar" unique_id=39131396]
 layout_mode = 2
-text = "title"
+text = "game.name"
 
 [node name="MidSpace" type="Control" parent="OutBorder/WindowBase/Border/VBox/TitleBar" unique_id=753316014]
 layout_mode = 2

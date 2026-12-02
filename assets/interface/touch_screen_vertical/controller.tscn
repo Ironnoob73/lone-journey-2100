@@ -55,6 +55,8 @@ theme_override_constants/separation = 0
 [node name="TopPanel" type="PanelContainer" parent="VBoxContainer" unique_id=730334585]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
 
 [node name="TouchScreenCam" type="TextureRect" parent="VBoxContainer" unique_id=632976286]
 layout_mode = 2
@@ -65,8 +67,8 @@ expand_mode = 1
 shape = SubResource("RectangleShape2D_jumf5")
 
 [node name="BottomPanel" type="Panel" parent="VBoxContainer" unique_id=1388056462]
-custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="MovePad" type="Control" parent="VBoxContainer/BottomPanel" unique_id=1300155115]
 layout_mode = 1
@@ -74,6 +76,7 @@ anchors_preset = 0
 
 [node name="Knob" type="TouchScreenButton" parent="VBoxContainer/BottomPanel/MovePad" unique_id=1616496199]
 position = Vector2(32, 0)
+scale = Vector2(4, 4)
 texture_normal = SubResource("GradientTexture2D_ah03f")
 shape = SubResource("CircleShape2D_jumf5")
 
@@ -85,7 +88,8 @@ anchor_right = 1.0
 grow_horizontal = 0
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="VBoxContainer/BottomPanel/ActionPad" unique_id=370802757]
-position = Vector2(-170, 0)
+position = Vector2(-544, 0)
+scale = Vector2(4, 4)
 texture_normal = SubResource("GradientTexture2D_ah03f")
 shape = SubResource("CircleShape2D_16d5g")
 action = "ui_accept"

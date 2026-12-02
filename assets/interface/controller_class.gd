@@ -7,8 +7,9 @@ var player: Player
 
 
 func _physics_process(_delta: float) -> void:
-	if player:
-		player.cam_viewport.size = camera.size * (get_tree().root.size.x / camera.size.x)
+	#if player:
+	#	player.cam_viewport.size = camera.size * (get_tree().root.size.x / camera.size.x)
+	pass
 
 
 func set_player(gived_player: Player) -> void:

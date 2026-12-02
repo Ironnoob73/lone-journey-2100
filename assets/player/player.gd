@@ -15,11 +15,11 @@ const JUMP_VELOCITY = 4.5
 @export var camera_height: float = 0.0
 var allow_camera_rotate: bool = true
 var camera_angle: float = -30
-var camera_distance: float = -1 # 大于等于0时生效并禁止玩家操作相机距离。
-# 相机移动范围限制，均为0值或者范围无效时不限制，限制的是camera_marker而非相机本身。
-var camera_height_range: Vector2 = Vector2.ZERO
-var camera_x_range: Vector2 = Vector2.ZERO
-var camera_z_range: Vector2 = Vector2.ZERO
+var camera_distance: float = NAN
+# 相机移动范围限制，均为NAN值或者范围无效时不限制，限制的是camera_marker而非相机本身。
+var camera_height_range: Vector2 = Vector2(NAN, NAN)
+var camera_x_range: Vector2 = Vector2(NAN, NAN)
+var camera_z_range: Vector2 = Vector2(NAN, NAN)
 
 var controller_horizontal_move_velocity: Vector2
 var expect_horizontal_velocity: Vector2 = Vector2(0, 0)
@@ -38,8 +38,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	camera_marker.global_rotation.y = lerp_angle(camera_marker.global_rotation.y, global_rotation.y, 0.1)
-	player_camera.position.y = lerpf(player_camera.position.y, (player_camera.size if camera_distance < 0 else camera_distance) * (rad_to_deg(player_camera.rotation.x) / -30), 0.1)
-	player_camera.position.z = lerpf(player_camera.position.z, player_camera.size if camera_distance < 0 else camera_distance, 0.1)
+	player_camera.position.y = lerpf(player_camera.position.y, (player_camera.size if is_nan(camera_distance) else camera_distance) * (rad_to_deg(player_camera.rotation.x) / -30), 0.1)
+	player_camera.position.z = lerpf(player_camera.position.z, player_camera.size if is_nan(camera_distance) else camera_distance, 0.1)
 	
 	player_camera.v_offset = lerpf(player_camera.v_offset, camera_height, 0.1)
 	player_camera.rotation.x = ExtendedMath.limited_lerpf(player_camera.rotation.x, deg_to_rad(camera_angle), 0.1, 0.01)
@@ -65,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var direction: Vector3
 	if input_dir:
-		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y * (1 if allow_move_depth else 0))).normalized()
+		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		expect_horizontal_velocity = Vector2(direction.x * SPEED, direction.z * SPEED)
 	elif controller_horizontal_move_velocity:
 		direction = (transform.basis * Vector3(controller_horizontal_move_velocity.x, 0, controller_horizontal_move_velocity.y))
@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 		expect_horizontal_velocity = Vector2(move_toward(velocity.x, 0, SPEED), move_toward(velocity.z, 0, SPEED))
 		
 	velocity.x = lerpf(velocity.x, expect_horizontal_velocity.x, 0.1)
-	velocity.z = lerpf(velocity.z, expect_horizontal_velocity.y, 0.1)
+	velocity.z = lerpf(velocity.z, expect_horizontal_velocity.y, 0.1) * (1 if allow_move_depth else 0)
 
 	move_and_slide()
 	
@@ -94,21 +94,26 @@ func _on_game_func_area_exited(_area: Area3D) -> void:
 	else:
 		camera_angle = -30
 		player_camera.size = camera_distance
-		camera_distance = -1
+		camera_distance = NAN
 		allow_camera_rotate = true
-		camera_height_range = Vector2.ZERO
-		camera_x_range = Vector2.ZERO
-		camera_z_range = Vector2.ZERO
+		camera_height_range = Vector2(NAN,NAN)
+		camera_x_range = Vector2(NAN,NAN)
+		camera_z_range = Vector2(NAN,NAN)
 		allow_move_depth = true
 		side_scrolling_player_model_rotation = false
 
 func load_game_func_area_data(area: Area3D) -> void:
 	if area is GameFuncArea:
+		global_position = Vector3(
+				global_position.x if is_nan(area.teleport_to.x) else area.teleport_to.x,
+				global_position.y if is_nan(area.teleport_to.y) else area.teleport_to.y,
+				global_position.z if is_nan(area.teleport_to.z) else area.teleport_to.z
+			)
 		camera_angle = area.camera_angle
 		camera_distance = area.camera_distance
 		player_camera.size = camera_distance
 		perspective_size = camera_distance
-		if area.camera_rotation >= 0:
+		if not is_nan(area.camera_rotation):
 			rotation.y = area.camera_rotation
 			perspective_rad = area.camera_rotation
 		allow_camera_rotate = area.allow_camera_rotate
@@ -125,24 +130,13 @@ func tird_person_setup(pos: Vector2, not_init: bool = true) -> void:
 	if perspective_in_rotate:
 		if allow_camera_rotate:
 			rotation.y = perspective_rad - deg_to_rad((pos.x if not_init else 0.0) - perspective_from.x)
-		if camera_distance < 0:
+		if is_nan(camera_distance):
 			player_camera.size = clamp(perspective_size + ((pos.y if not_init else 0.0) - perspective_from.y) * 0.1,1,50)
 
+
 func get_limited_camera_position() -> Vector3:
-	var result: Vector3 = global_position
-	if not camera_height_range.is_equal_approx(Vector2.ZERO):
-		if camera_height_range.x > camera_height_range.y:
-			result.y = clamp(result.y, camera_height_range.y, camera_height_range.x)
-		elif camera_height_range.x == camera_height_range.y:
-			result.y = camera_height_range.x
-	if not camera_x_range.is_equal_approx(Vector2.ZERO):
-		if camera_x_range.x < camera_x_range.y:
-			result.x = clamp(result.x, camera_x_range.x, camera_x_range.y)
-		elif camera_x_range.x == camera_x_range.y:
-			result.x = camera_x_range.x
-	if not camera_z_range.is_equal_approx(Vector2.ZERO):
-		if camera_z_range.x < camera_z_range.y:
-			result.z = clamp(result.z, camera_z_range.x, camera_z_range.y)
-		elif camera_z_range.x < camera_z_range.y:
-			result.z = camera_z_range.x
+	var result: Vector3 = global_position + (velocity * 0.25)
+	result.y = ExtendedMath.clamp_range_with_nan(result.y, camera_height_range.y, camera_height_range.x)
+	result.x = ExtendedMath.clamp_range_with_nan(result.x, camera_x_range.x, camera_x_range.y)
+	result.z = ExtendedMath.clamp_range_with_nan(result.z, camera_z_range.x, camera_z_range.y)
 	return result

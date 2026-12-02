@@ -7,3 +7,16 @@ static func limited_lerpf(from: float, to: float, weight: float, max_speed: floa
 		result = from + max_speed * (1 if to > from else -1)
 	return result
 	
+
+static func clamp_range_with_nan(value:float, min_value: float, max_value: float) -> float:
+	var result: float = value
+	if not is_nan(min_value) or not is_nan(max_value):
+		if is_nan(min_value):
+			result = max(result, max_value)
+		elif is_nan(max_value):
+			result = min(result, min_value)
+		elif min_value < max_value:
+			result = clamp(result, min_value, max_value)
+		elif min_value == max_value:
+			result = min_value
+	return result

@@ -30,6 +30,7 @@ window/handheld/orientation=1
 
 folder_colors={
 "res://assets/": "red",
+"res://language/": "green",
 "res://resources/": "blue"
 }
 
@@ -72,6 +73,10 @@ perspective={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":4,"position":Vector2(197, 18),"global_position":Vector2(206, 66),"factor":1.0,"button_index":3,"canceled":false,"pressed":true,"double_click":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://language/en_us.po", "res://language/zh_cn.po")
 
 [physics]
 
