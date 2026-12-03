@@ -57,9 +57,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	#if player:
+	if player:
 	#	player.cam_viewport.size = camera.size * (get_tree().root.size.x / camera.size.x)
-	player.cam_viewport.size = texture_rect.size
+		player.cam_viewport.size = texture_rect.size
 	
 	
 func _process(_delta: float) -> void:

@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="ProjectRuinfall"
-run/main_scene="uid://spmhvrqq5mql"
+config/name_localized={
+"en_US": "Project: Ruinfall",
+"zh_CN": "墟落计划"
+}
+run/main_scene="uid://np36rfybvkay"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
 run/flush_stdout_on_print.debug=false
 boot_splash/bg_color=Color(0, 0, 0, 0)
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="uid://cpg0y13jvoyyj"
 
 [display]
 
