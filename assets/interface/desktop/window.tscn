@@ -94,6 +94,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
 [node name="ResizerTop" type="HBoxContainer" parent="OutBorder/WindowBase/VBox" unique_id=901332491]
 custom_minimum_size = Vector2(0, 5)
@@ -116,7 +117,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 11
 
 [node name="TitleDragBar" type="Control" parent="OutBorder/WindowBase/VBox" unique_id=1506098474]
-custom_minimum_size = Vector2(0, 25)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 6
 

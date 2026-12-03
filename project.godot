@@ -81,6 +81,7 @@ locale/translations=PackedStringArray("res://language/en_us.po", "res://language
 [physics]
 
 3d/physics_engine="Jolt Physics"
+3d/default_gravity=10.0
 
 [rendering]
 

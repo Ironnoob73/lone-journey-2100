@@ -13,10 +13,11 @@ extends PlayerController
 @onready var resizer_right_up: Control = $ResizerH/ResizerVR/ResizerRU
 @onready var resizer_right: Control = $ResizerH/ResizerVR/ResizerR
 @onready var resizer_right_down: Control = $ResizerH/ResizerVR/ResizerRD
-@onready var resizer_top_base: VBoxContainer = $OutBorder/WindowBase/VBox
+@onready var resizer_top_base: HBoxContainer = $OutBorder/WindowBase/VBox/ResizerTop
 @onready var resizer_top_left: Control = $OutBorder/WindowBase/VBox/ResizerTop/ResizerTL
 @onready var resizer_top_middle: Control = $OutBorder/WindowBase/VBox/ResizerTop/ResizerTM
 @onready var resizer_top_right: Control = $OutBorder/WindowBase/VBox/ResizerTop/ResizerTR
+@onready var out_border: MarginContainer = $OutBorder
 
 @onready var maxinum_button: Button = $OutBorder/WindowBase/Border/VBox/TitleBar/MaxinumButton
 
@@ -122,6 +123,26 @@ func _on_minium_button_pressed() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
 
 func _on_maxinum_button_pressed() -> void:
+	swithc_window_maximized()
+
+
+func drag_process(event: InputEvent, node: Control) -> void:
+	if event is InputEventMouseButton:
+		var mouse_event: InputEventMouseButton = event
+		if mouse_event.button_index == 1: 
+			if event.is_pressed():
+				if node == title_drag_bar and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MAXIMIZED:
+					swithc_window_maximized()
+					get_window().position += Vector2i(get_global_mouse_position()) - Vector2i(int(get_window().size.x / 2.0), 15)
+				is_dragging = node
+				start_drag_position = get_window().position
+				window_size_before = get_window().size
+				mouse_start_drag_position = DisplayServer.mouse_get_position()
+			else:
+				is_dragging = null
+
+
+func swithc_window_maximized() -> void:
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
 		maxinum_button.theme_type_variation = "MaxiumButtonAlt"
 		window_size_before = get_window().size
@@ -130,22 +151,16 @@ func _on_maxinum_button_pressed() -> void:
 		resizer_top_base.hide()
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+		out_border.add_theme_constant_override("margin_bottom", 0)
+		out_border.add_theme_constant_override("margin_left", 0)
+		out_border.add_theme_constant_override("margin_right", 0)
 	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MAXIMIZED:
 		maxinum_button.theme_type_variation = "MaxiumButton"
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		out_border.add_theme_constant_override("margin_bottom", 5)
+		out_border.add_theme_constant_override("margin_left", 5)
+		out_border.add_theme_constant_override("margin_right", 5)
 		get_window().size = window_size_before
 		get_window().position = window_pos_before
 		resizer_base.show()
 		resizer_top_base.show()
-
-func drag_process(event: InputEvent, node: Control) -> void:
-	if event is InputEventMouseButton:
-		var mouse_event: InputEventMouseButton = event
-		if mouse_event.button_index == 1: 
-			if event.is_pressed():
-				is_dragging = node
-				start_drag_position = get_window().position
-				window_size_before = get_window().size
-				mouse_start_drag_position = DisplayServer.mouse_get_position()
-			else:
-				is_dragging = null

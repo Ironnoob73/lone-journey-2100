@@ -10,7 +10,7 @@ extends CharacterBody3D
 @onready var look_at_direction: RayCast3D = $LookAtDirection
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 5.0
 
 @export var camera_height: float = 0.0
 var allow_camera_rotate: bool = true
@@ -48,7 +48,7 @@ func _process(_delta: float) -> void:
 	look_at_direction.look_at(velocity + global_position, Vector3(0, 1, 0), true)
 	if not (velocity * Vector3(1, 0, 1)).is_equal_approx(Vector3.ZERO):
 		character_mesh.global_rotation.y = lerp_angle(character_mesh.global_rotation.y, lerp_angle(look_at_direction.global_rotation.y, 0, 0.5) if side_scrolling_player_model_rotation else look_at_direction.global_rotation.y, 0.1)
-	character_mesh.walk = min(velocity.length(), 1)
+	character_mesh.walk = min((velocity * Vector3(1, 0, 1)).length(), 1)
 	character_mesh.vertical_movement = lerpf(character_mesh.vertical_movement, clamp(-1, velocity.y * 0.5, 1), 0.1)
 	
 
@@ -135,7 +135,7 @@ func tird_person_setup(pos: Vector2, not_init: bool = true) -> void:
 
 
 func get_limited_camera_position() -> Vector3:
-	var result: Vector3 = global_position + (velocity * 0.25)
+	var result: Vector3 = global_position + (velocity * 0.15)
 	result.y = ExtendedMath.clamp_range_with_nan(result.y, camera_height_range.y, camera_height_range.x)
 	result.x = ExtendedMath.clamp_range_with_nan(result.x, camera_x_range.x, camera_x_range.y)
 	result.z = ExtendedMath.clamp_range_with_nan(result.z, camera_z_range.x, camera_z_range.y)
