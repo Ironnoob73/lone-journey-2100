@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d4mgdjr3e4328"]
+
+[ext_resource type="Script" uid="uid://hhe00v6kdsqm" path="res://assets/screen/loading/scene.gd" id="1_3sw2p"]
+[ext_resource type="Texture2D" uid="uid://cnf2r8si8bkwg" path="res://assets/screen/loading/loading_circle.png" id="1_ygkgu"]
+
+[sub_resource type="Animation" id="Animation_3sw2p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_kxmee"]
+resource_name = "loading"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gqdwu"]
+_data = {
+&"RESET": SubResource("Animation_3sw2p"),
+&"loading": SubResource("Animation_kxmee")
+}
+
+[node name="Scene" type="ColorRect" unique_id=883305507]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3sw2p")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1253076099]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Center" unique_id=2045520067]
+layout_mode = 2
+
+[node name="LoadingCircle" type="Sprite2D" parent="Center/Control" unique_id=1212218574]
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("1_ygkgu")
+
+[node name="Label" type="Label" parent="Center" unique_id=1362378276]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.49803922, 0.7490196, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.43529412, 0.62352943, 1)
+theme_override_colors/font_outline_color = Color(0.71044064, 0.8646339, 0.9215652, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 10
+text = "100%"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1825373939]
+root_node = NodePath("../Center/Control/LoadingCircle")
+libraries/ = SubResource("AnimationLibrary_gqdwu")
+autoplay = &"loading"

@@ -19,7 +19,7 @@ sky_material = SubResource("ProceduralSkyMaterial_bblau")
 background_mode = 2
 sky = SubResource("Sky_elpgs")
 
-[node name="Main" type="Node3D" unique_id=1707385898]
+[node name="World" type="Node3D" unique_id=1707385898]
 script = ExtResource("1_qx6fs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1602348160]

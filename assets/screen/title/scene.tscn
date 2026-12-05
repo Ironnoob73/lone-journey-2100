@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://c463qug0lk8fi"]
 
-[ext_resource type="Shader" uid="uid://cakx1cnn8euwr" path="res://resources/materials/up_anim_background.tres" id="1_cided"]
-[ext_resource type="Script" uid="uid://d0e0magrqawv0" path="res://assets/interface/title_screen/scene.gd" id="2_fmgoe"]
+[ext_resource type="Shader" uid="uid://cakx1cnn8euwr" path="res://resources/materials/up_anim_background.tres" id="1_tjpkd"]
+[ext_resource type="Script" uid="uid://d0e0magrqawv0" path="res://assets/screen/title/scene.gd" id="2_v00i6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aajna"]
-shader = ExtResource("1_cided")
+shader = ExtResource("1_tjpkd")
 
 [sub_resource type="Gradient" id="Gradient_a6sgj"]
 interpolation_mode = 1
-colors = PackedColorArray(1, 1, 1, 1, 0.10980392, 1, 1, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0.49803922, 0.7490196, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_6fhyq"]
 gradient = SubResource("Gradient_a6sgj")
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_6fhyq")
 stretch_mode = 1
-script = ExtResource("2_fmgoe")
+script = ExtResource("2_v00i6")
 
 [node name="List" type="VBoxContainer" parent="." unique_id=952976373]
 layout_mode = 1
@@ -52,10 +52,10 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 32
 text = "info"
 
-[node name="Main" type="Button" parent="List" unique_id=896669309]
+[node name="Play" type="Button" parent="List" unique_id=896669309]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Main"
+text = "Play"
 alignment = 0
 
 [node name="Editor" type="Button" parent="List" unique_id=185647652]
@@ -64,8 +64,16 @@ theme_override_font_sizes/font_size = 32
 text = "Editor"
 alignment = 0
 
+[node name="Settings" type="Button" parent="List" unique_id=1779475383]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+alignment = 0
+
 [node name="Exit" type="Button" parent="List" unique_id=1785523203]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Exit"
 alignment = 0
+
+[connection signal="pressed" from="List/Play" to="." method="_on_play_pressed"]

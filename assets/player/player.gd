@@ -62,10 +62,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir: Vector2 = Vector2(
+				Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
+				Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+		).limit_length()
 	var direction: Vector3
 	if input_dir:
-		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y))
 		expect_horizontal_velocity = Vector2(direction.x * SPEED, direction.z * SPEED)
 	elif controller_horizontal_move_velocity:
 		direction = (transform.basis * Vector3(controller_horizontal_move_velocity.x, 0, controller_horizontal_move_velocity.y))
@@ -79,6 +82,15 @@ func _physics_process(delta: float) -> void:
 	velocity.z = lerpf(velocity.z, expect_horizontal_velocity.y, 0.1) * (1 if allow_move_depth else 0)
 
 	move_and_slide()
+	
+	if allow_camera_rotate:
+		rotation.y += (
+				Input.get_action_strength("perspective_right")
+				- Input.get_action_strength("perspective_left")) * delta
+	if is_nan(camera_distance):
+		player_camera.size = clamp(player_camera.size
+				+ (Input.get_action_strength("perspective_down")
+				- Input.get_action_strength("perspective_up")) * delta * 5, 1, 50)
 	
 func _on_game_func_area_dected(area: Area3D) -> void:
 	if area is GameFuncArea:

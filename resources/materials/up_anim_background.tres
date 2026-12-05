@@ -23,19 +23,12 @@ input_name = "time"
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_ler0y"]
 
-[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_hru5w"]
-default_input_values = [0, 11.0, 1, 0.0]
-operator = 1
-
-[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_5hxeo"]
-default_input_values = [0, 0.0, 1, 0.5]
-operator = 2
-
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_w148y"]
 expanded_output_ports = [0]
 input_name = "uv"
 
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_fi4rp"]
+output_port_for_preview = 2
 expanded_output_ports = [0]
 input_name = "uv"
 
@@ -63,8 +56,4 @@ nodes/vertex/16/node = SubResource("VisualShaderNodeInput_b8hys")
 nodes/vertex/16/position = Vector2(80, 260)
 nodes/vertex/17/node = SubResource("VisualShaderNodeFloatOp_ler0y")
 nodes/vertex/17/position = Vector2(380, 340)
-nodes/vertex/19/node = SubResource("VisualShaderNodeFloatOp_hru5w")
-nodes/vertex/19/position = Vector2(380, 520)
-nodes/vertex/20/node = SubResource("VisualShaderNodeFloatOp_5hxeo")
-nodes/vertex/20/position = Vector2(160, 560)
-nodes/vertex/connections = PackedInt32Array(7, 1, 10, 0, 10, 0, 11, 0, 7, 2, 11, 1, 3, 2, 12, 0, 3, 1, 13, 0, 12, 0, 13, 1, 14, 0, 0, 1, 13, 0, 15, 0, 15, 0, 14, 0, 16, 0, 15, 1, 17, 0, 14, 1, 16, 0, 17, 0, 11, 0, 17, 1, 20, 0, 19, 1, 7, 2, 20, 0, 19, 0, 0, 2)
+nodes/vertex/connections = PackedInt32Array(7, 1, 10, 0, 10, 0, 11, 0, 7, 2, 11, 1, 3, 2, 12, 0, 3, 1, 13, 0, 12, 0, 13, 1, 14, 0, 0, 1, 13, 0, 15, 0, 15, 0, 14, 0, 16, 0, 15, 1, 17, 0, 14, 1, 16, 0, 17, 0, 11, 0, 17, 1)
