@@ -82,37 +82,77 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="Pen" type="Button" parent="ToolBar" unique_id=523587127]
+[node name="Hammer" type="Button" parent="ToolBar" unique_id=523587127]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "🔨"
+
+[node name="Pickaxe" type="Button" parent="ToolBar" unique_id=1327017507]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "⛏"
+
+[node name="Brush" type="Button" parent="ToolBar" unique_id=678252217]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_agka5")
 text = "🖌"
 
-[node name="Eraser" type="Button" parent="ToolBar" unique_id=1327017507]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-toggle_mode = true
-button_group = ExtResource("2_agka5")
-text = "❌"
-
 [node name="Selector" type="Button" parent="ToolBar" unique_id=355800022]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_agka5")
-text = "✍"
+text = "🔍"
 
-[node name="SpaceM" type="Control" parent="ToolBar" unique_id=637025686]
+[node name="CheckBox" type="CheckBox" parent="ToolBar" unique_id=277127100]
+layout_mode = 2
+flat = true
+
+[node name="SpinBox" type="SpinBox" parent="ToolBar" unique_id=877998474]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ListOrFlow" type="Button" parent="ToolBar" unique_id=1882676381]
+[node name="SpaceR" type="Control" parent="ToolBar" unique_id=86528573]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="PaletteMenu" type="HBoxContainer" parent="." unique_id=1093026049]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SpaceL" type="Control" parent="PaletteMenu" unique_id=316455649]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Pick" type="Button" parent="PaletteMenu" unique_id=2118617688]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "💉"
+
+[node name="SpaceM" type="Control" parent="PaletteMenu" unique_id=667329041]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Filter" type="Button" parent="PaletteMenu" unique_id=510829556]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "📥"
+
+[node name="ListOrFlow" type="Button" parent="PaletteMenu" unique_id=640482285]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "📜"
 
-[node name="SpaceR" type="Control" parent="ToolBar" unique_id=86528573]
+[node name="SpaceR" type="Control" parent="PaletteMenu" unique_id=662278759]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 

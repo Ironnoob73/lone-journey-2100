@@ -276,6 +276,26 @@ gradient = SubResource("Gradient_u6bd3")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u6bd3"]
 texture = SubResource("GradientTexture2D_56kcg")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcxth"]
+bg_color = Color(0, 0.24705882, 0.7490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puoh4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0, 0.49803922, 0.7490196, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_size = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xd07"]
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -325,6 +345,8 @@ MaxiumButtonAlt/styles/hover = SubResource("StyleBoxTexture_uppwj")
 MaxiumButtonAlt/styles/hover_pressed = SubResource("StyleBoxTexture_3aibt")
 MaxiumButtonAlt/styles/normal = SubResource("StyleBoxTexture_t1y05")
 MaxiumButtonAlt/styles/pressed = SubResource("StyleBoxTexture_q61el")
+MenuButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+MenuButton/colors/font_focus_color = Color(0.49803922, 1, 1, 1)
 MiniumButton/base_type = &"Button"
 MiniumButton/styles/disabled = SubResource("StyleBoxTexture_wr50e")
 MiniumButton/styles/hover = SubResource("StyleBoxTexture_qwtvr")
@@ -333,4 +355,7 @@ MiniumButton/styles/normal = SubResource("StyleBoxTexture_u26ro")
 MiniumButton/styles/pressed = SubResource("StyleBoxTexture_nssop")
 Panel/styles/panel = SubResource("StyleBoxTexture_epyx6")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_u6bd3")
+PopupMenu/colors/font_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_tcxth")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_puoh4")
 ScrollContainer/styles/panel = SubResource("StyleBoxFlat_3xd07")

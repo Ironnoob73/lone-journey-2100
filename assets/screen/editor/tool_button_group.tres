@@ -1,3 +1,4 @@
 [gd_resource type="ButtonGroup" format=3 uid="uid://cu7bos8e03dc8"]
 
 [resource]
+allow_unpress = true

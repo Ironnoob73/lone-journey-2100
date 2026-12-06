@@ -22,13 +22,71 @@ layout_mode = 2
 [node name="SpaceL" type="Control" parent="ToolBar/Top" unique_id=472825070]
 layout_mode = 2
 
-[node name="Files" type="Button" parent="ToolBar/Top" unique_id=2002947901]
+[node name="Files" type="MenuButton" parent="ToolBar/Top" unique_id=1182461188]
 layout_mode = 2
+focus_mode = 2
 text = "Files"
+switch_on_hover = true
+item_count = 8
+popup/item_0/text = "New Project"
+popup/item_0/id = 0
+popup/item_1/text = "Open Project"
+popup/item_1/id = 1
+popup/item_2/text = "Project Settings..."
+popup/item_2/id = 2
+popup/item_3/id = 3
+popup/item_3/disabled = true
+popup/item_3/separator = true
+popup/item_4/text = "Save Project as..."
+popup/item_4/id = 4
+popup/item_5/text = "Output Project as..."
+popup/item_5/id = 5
+popup/item_6/id = 6
+popup/item_6/disabled = true
+popup/item_6/separator = true
+popup/item_7/text = "Exit"
+popup/item_7/id = 7
 
-[node name="Project" type="Button" parent="ToolBar/Top" unique_id=683710952]
+[node name="Edit" type="MenuButton" parent="ToolBar/Top" unique_id=1936644416]
 layout_mode = 2
-text = "Project"
+focus_mode = 2
+text = "Edit"
+switch_on_hover = true
+item_count = 6
+popup/item_0/text = "Undo"
+popup/item_0/id = 0
+popup/item_1/text = "Redo"
+popup/item_1/id = 1
+popup/item_2/id = 2
+popup/item_2/disabled = true
+popup/item_2/separator = true
+popup/item_3/text = "Clear"
+popup/item_3/id = 3
+popup/item_4/id = 4
+popup/item_4/disabled = true
+popup/item_4/separator = true
+popup/item_5/text = "Options..."
+popup/item_5/id = 5
+
+[node name="Scene" type="MenuButton" parent="ToolBar/Top" unique_id=1467150238]
+layout_mode = 2
+focus_mode = 2
+text = "Scene"
+switch_on_hover = true
+item_count = 6
+popup/item_0/text = "Scene settings..."
+popup/item_0/id = 0
+popup/item_1/id = 1
+popup/item_1/disabled = true
+popup/item_1/separator = true
+popup/item_2/text = "New Scene"
+popup/item_2/id = 2
+popup/item_3/text = "Open Scene"
+popup/item_3/id = 3
+popup/item_4/text = "Save Scene"
+popup/item_4/id = 4
+popup/item_5/text = "Save scene as..."
+popup/item_5/id = 5
 
 [node name="SpaceM" type="Control" parent="ToolBar/Top" unique_id=245387764]
 layout_mode = 2
@@ -79,6 +137,9 @@ mouse_filter = 2
 [node name="InspectorPanel" type="Panel" parent="Main" unique_id=1306476912]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(1, 0)
+offset_transform_visual_only = false
 
 [node name="Inspector" type="VBoxContainer" parent="Main/InspectorPanel" unique_id=651040562]
 layout_mode = 1
@@ -105,7 +166,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-1, 0)
 offset_transform_visual_only = false
-text = "▶"
+text = "◀"
 
 [node name="Bottom" type="PanelContainer" parent="." unique_id=170168990]
 layout_mode = 2
@@ -126,3 +187,6 @@ text = "0.1"
 
 [node name="SpaceR" type="Control" parent="Bottom/Statue" unique_id=1010413545]
 layout_mode = 2
+
+[connection signal="pressed" from="Main/PalettePanel/Expand" to="." method="_on_palette_expand_pressed"]
+[connection signal="pressed" from="Main/InspectorPanel/Expand" to="." method="_on_inspector_expand_pressed"]

@@ -171,6 +171,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="OutBorder/WindowBase/Border/VBox" unique_id=338666354]
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 texture = SubResource("GradientTexture1D_nj3yw")
