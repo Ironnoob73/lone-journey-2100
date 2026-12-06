@@ -77,3 +77,4 @@ text = "Exit"
 alignment = 0
 
 [connection signal="pressed" from="List/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="List/Editor" to="." method="_on_editor_pressed"]

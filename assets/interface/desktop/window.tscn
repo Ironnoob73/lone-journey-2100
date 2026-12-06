@@ -116,6 +116,11 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 11
 
+[node name="TitleDragBar" type="Control" parent="OutBorder/WindowBase/VBox" unique_id=1506098474]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_default_cursor_shape = 6
+
 [node name="Border" type="MarginContainer" parent="OutBorder/WindowBase" unique_id=924858802]
 layout_mode = 1
 anchors_preset = 15
@@ -181,6 +186,7 @@ expand_mode = 1
 [connection signal="gui_input" from="OutBorder/WindowBase/VBox/ResizerTop/ResizerTL" to="." method="_on_top_left_resizer_drag_input"]
 [connection signal="gui_input" from="OutBorder/WindowBase/VBox/ResizerTop/ResizerTM" to="." method="_on_top_middle_resizer_drag_input"]
 [connection signal="gui_input" from="OutBorder/WindowBase/VBox/ResizerTop/ResizerTR" to="." method="_on_top_right_resizer_drag_input"]
+[connection signal="gui_input" from="OutBorder/WindowBase/VBox/TitleDragBar" to="." method="_on_title_bar_drag_input"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MiniumButton" to="." method="_on_minium_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MaxinumButton" to="." method="_on_maxinum_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/CloseButton" to="." method="_on_close_button_pressed"]

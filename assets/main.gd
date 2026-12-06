@@ -21,15 +21,43 @@ func _ready() -> void:
 			alpha_tween.tween_property(interface, "modulate:a", 1, 0.75)
 			
 	title_screen.play.connect(play_game)
+	title_screen.editor.connect(open_editor)
 			
 
 func play_game() -> void:
-	loading_request()
+	loading_request("res://assets/world.tscn")
+	loading_screen.load_done.connect(world_loaded)
 	
-func loading_request() -> void:
-	var state: Error = ResourceLoader.load_threaded_request("res://assets/world.tscn", "PackedScene", true)
+func world_loaded(scene: PackedScene) -> void:
+	world = scene.instantiate()
+	add_child(world)
+	match OS.get_name():
+		"Android", "iOS":
+			interface = preload("res://assets/interface/touch_screen_vertical/controller.tscn").instantiate()
+			add_child(interface)
+	interface.set_player(world.player)
+	load_done()
+
+
+func open_editor() -> void:
+	loading_request("res://assets/screen/editor/scene.tscn")
+	loading_screen.load_done.connect(editor_loaded)
+	
+func editor_loaded(scene: PackedScene) -> void:
+	match OS.get_name():
+		"Android", "iOS":
+			add_child(scene.instantiate())
+		_:
+			if interface is DesktopController:
+				var desktop_interface: DesktopController = interface
+				desktop_interface.texture_rect.add_child(scene.instantiate())
+	load_done()
+	
+	
+func loading_request(path: String) -> void:
+	var state: Error = ResourceLoader.load_threaded_request(path, "PackedScene", true)
 	if state == OK:
-		loading_screen.loading_resource_path = "res://assets/world.tscn"
+		loading_screen.loading_resource_path = path
 	else:
 		loading_screen.progress_text.text = str(state, ".", error_string(state))
 			
@@ -41,17 +69,8 @@ func loading_request() -> void:
 		add_child(loading_screen)
 	var alpha_tween: Tween = get_tree().create_tween()
 	alpha_tween.tween_property(loading_screen, "modulate:a", 1, 0.75)
-	
-	loading_screen.load_done.connect(world_loaded)
 
-func world_loaded(scene: PackedScene) -> void:
-	world = scene.instantiate()
-	add_child(world)
-	match OS.get_name():
-		"Android", "iOS":
-			interface = preload("res://assets/interface/touch_screen_vertical/controller.tscn").instantiate()
-			add_child(interface)
-	interface.set_player(world.player)
+func load_done() -> void:
 	title_screen.queue_free()
 	
 	var alpha_tween: Tween = get_tree().create_tween()

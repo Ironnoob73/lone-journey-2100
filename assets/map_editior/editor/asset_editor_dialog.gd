@@ -553,6 +553,3 @@ func _option(items: Array, selected_value: String) -> OptionButton:
 	if not items.is_empty():
 		option.select(index)
 	return option
-
-
-

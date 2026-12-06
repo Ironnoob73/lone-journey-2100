@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://s8ndpx1cy8ed"]
+
+[ext_resource type="Theme" uid="uid://rgjs44g45ell" path="res://resources/interface/theme/default_theme.tres" id="1_a1e21"]
+[ext_resource type="Script" uid="uid://d2qreayoioueq" path="res://assets/screen/editor/scene.gd" id="2_puoh4"]
+[ext_resource type="PackedScene" uid="uid://c30hqb105xhij" path="res://assets/screen/editor/palette.tscn" id="2_u7hhs"]
+
+[node name="Scene" type="VBoxContainer" unique_id=1030404343]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_a1e21")
+script = ExtResource("2_puoh4")
+
+[node name="ToolBar" type="PanelContainer" parent="." unique_id=1581331779]
+layout_mode = 2
+
+[node name="Top" type="HBoxContainer" parent="ToolBar" unique_id=1203411834]
+layout_mode = 2
+
+[node name="SpaceL" type="Control" parent="ToolBar/Top" unique_id=472825070]
+layout_mode = 2
+
+[node name="Files" type="Button" parent="ToolBar/Top" unique_id=2002947901]
+layout_mode = 2
+text = "Files"
+
+[node name="Project" type="Button" parent="ToolBar/Top" unique_id=683710952]
+layout_mode = 2
+text = "Project"
+
+[node name="SpaceM" type="Control" parent="ToolBar/Top" unique_id=245387764]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Run" type="Button" parent="ToolBar/Top" unique_id=1065581165]
+layout_mode = 2
+text = "▶"
+
+[node name="SpaceR" type="Control" parent="ToolBar/Top" unique_id=285744954]
+layout_mode = 2
+
+[node name="Main" type="HBoxContainer" parent="." unique_id=24824453]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PalettePanel" type="Panel" parent="Main" unique_id=544010031]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="Palette" parent="Main/PalettePanel" unique_id=1784962281 instance=ExtResource("2_u7hhs")]
+layout_mode = 1
+
+[node name="Expand" type="Button" parent="Main/PalettePanel" unique_id=964526783]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(1, 0)
+offset_transform_visual_only = false
+text = "◀"
+
+[node name="Space" type="Control" parent="Main" unique_id=189598653]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="InspectorPanel" type="Panel" parent="Main" unique_id=1306476912]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Inspector" type="VBoxContainer" parent="Main/InspectorPanel" unique_id=651040562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Main/InspectorPanel/Inspector" unique_id=60932492]
+layout_mode = 2
+text = "Properties"
+horizontal_alignment = 1
+
+[node name="Expand" type="Button" parent="Main/InspectorPanel" unique_id=559989251]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = 20.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-1, 0)
+offset_transform_visual_only = false
+text = "▶"
+
+[node name="Bottom" type="PanelContainer" parent="." unique_id=170168990]
+layout_mode = 2
+
+[node name="Statue" type="HBoxContainer" parent="Bottom" unique_id=734525364]
+layout_mode = 2
+
+[node name="SpaceL" type="Control" parent="Bottom/Statue" unique_id=2037451260]
+layout_mode = 2
+
+[node name="SpaceM" type="Control" parent="Bottom/Statue" unique_id=3494606]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Versions" type="Label" parent="Bottom/Statue" unique_id=379226216]
+layout_mode = 2
+text = "0.1"
+
+[node name="SpaceR" type="Control" parent="Bottom/Statue" unique_id=1010413545]
+layout_mode = 2

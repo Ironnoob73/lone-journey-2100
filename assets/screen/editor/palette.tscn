@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://c30hqb105xhij"]
+
+[ext_resource type="ButtonGroup" uid="uid://vr2ra02j155r" path="res://assets/screen/editor/layer_button_group.tres" id="1_cuqdl"]
+[ext_resource type="ButtonGroup" uid="uid://cu7bos8e03dc8" path="res://assets/screen/editor/tool_button_group.tres" id="2_agka5"]
+
+[sub_resource type="Gradient" id="Gradient_puoh4"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3xd07"]
+gradient = SubResource("Gradient_puoh4")
+
+[node name="Palette" type="VBoxContainer" unique_id=1784962281]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=1423966897]
+layout_mode = 2
+text = "Palette"
+horizontal_alignment = 1
+
+[node name="LayerBar" type="HBoxContainer" parent="." unique_id=1594423372]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="MultiBlockLayer" type="Button" parent="LayerBar" unique_id=1150585959]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🎲"
+
+[node name="SingleBlockLayer" type="Button" parent="LayerBar" unique_id=1065116225]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🧱"
+
+[node name="BuildingLayer" type="Button" parent="LayerBar" unique_id=1107124527]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🏠"
+
+[node name="DecoLayer" type="Button" parent="LayerBar" unique_id=1017213389]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🎈"
+
+[node name="AreaLayer" type="Button" parent="LayerBar" unique_id=2027203426]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🧊"
+
+[node name="EventLayer" type="Button" parent="LayerBar" unique_id=530364113]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🏃‍♂️"
+
+[node name="GroundLayer" type="Button" parent="LayerBar" unique_id=93709621]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "⛰"
+
+[node name="ToolBar" type="HBoxContainer" parent="." unique_id=496340790]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SpaceL" type="Control" parent="ToolBar" unique_id=269014187]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="Pen" type="Button" parent="ToolBar" unique_id=523587127]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "🖌"
+
+[node name="Eraser" type="Button" parent="ToolBar" unique_id=1327017507]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "❌"
+
+[node name="Selector" type="Button" parent="ToolBar" unique_id=355800022]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "✍"
+
+[node name="SpaceM" type="Control" parent="ToolBar" unique_id=637025686]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ListOrFlow" type="Button" parent="ToolBar" unique_id=1882676381]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "📜"
+
+[node name="SpaceR" type="Control" parent="ToolBar" unique_id=86528573]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="MainPalette" type="HBoxContainer" parent="." unique_id=38354907]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SpaceL" type="Control" parent="MainPalette" unique_id=148800517]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="MainPalette" unique_id=312302236]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="MainPalette/Scroll" unique_id=2029627921]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HFlow" type="HFlowContainer" parent="MainPalette/Scroll/Margin" unique_id=1570268423]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=2047784244]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect2" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=390465992]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect3" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=506995001]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect4" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=163641517]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect5" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1644663456]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect6" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=329195182]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect7" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1236548144]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="TextureRect8" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=2065227678]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="SpaceR" type="Control" parent="MainPalette" unique_id=809003056]
+layout_mode = 2
+
+[node name="SpaceD" type="Control" parent="." unique_id=587497406]
+layout_mode = 2
