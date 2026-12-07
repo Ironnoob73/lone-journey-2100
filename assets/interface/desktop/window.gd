@@ -56,12 +56,6 @@ func _ready() -> void:
 	resizer_top_right.add_to_group("resizer_up")
 
 
-func _physics_process(_delta: float) -> void:
-	if player:
-	#	player.cam_viewport.size = camera.size * (get_tree().root.size.x / camera.size.x)
-		player.cam_viewport.size = texture_rect.size
-	
-	
 func _process(_delta: float) -> void:
 	if is_dragging != null:
 		if is_dragging == title_drag_bar:
@@ -78,8 +72,6 @@ func _process(_delta: float) -> void:
 				get_window().position.y = start_drag_position.y + (DisplayServer.mouse_get_position().y - mouse_start_drag_position.y)
 		if is_dragging.is_in_group("resizer_down"):
 			get_window().size.y = window_size_before.y + (DisplayServer.mouse_get_position().y - mouse_start_drag_position.y)
-		
-	#title_string.text = get_window().title
 
 
 func _on_title_bar_drag_input(event: InputEvent) -> void:
@@ -114,6 +106,12 @@ func _on_top_middle_resizer_drag_input(event: InputEvent) -> void:
 	
 func _on_top_right_resizer_drag_input(event: InputEvent) -> void:
 	drag_process(event, resizer_top_right)
+
+
+func _on_sub_viewport_gui_input(event: InputEvent) -> void:
+	if viewport and event is InputEventMouse:
+		viewport.use_mouse_input = true
+		viewport.push_input(event)
 
 
 func _on_close_button_pressed() -> void:

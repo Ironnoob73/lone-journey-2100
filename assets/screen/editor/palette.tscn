@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c30hqb105xhij"]
 
+[ext_resource type="Script" uid="uid://cavhm6nso3e78" path="res://assets/screen/editor/palette.gd" id="1_agka5"]
 [ext_resource type="ButtonGroup" uid="uid://vr2ra02j155r" path="res://assets/screen/editor/layer_button_group.tres" id="1_cuqdl"]
 [ext_resource type="ButtonGroup" uid="uid://cu7bos8e03dc8" path="res://assets/screen/editor/tool_button_group.tres" id="2_agka5"]
 
@@ -14,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_agka5")
 
 [node name="Title" type="Label" parent="." unique_id=1423966897]
 layout_mode = 2
@@ -103,7 +105,7 @@ toggle_mode = true
 button_group = ExtResource("2_agka5")
 text = "🖌"
 
-[node name="Selector" type="Button" parent="ToolBar" unique_id=355800022]
+[node name="Select" type="Button" parent="ToolBar" unique_id=355800022]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 toggle_mode = true

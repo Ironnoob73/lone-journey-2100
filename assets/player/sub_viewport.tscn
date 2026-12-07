@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dsui70thhdkn7"]
+
+[ext_resource type="Script" uid="uid://v65atykm13ku" path="res://assets/player/sub_viewport.gd" id="1_a0406"]
+[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://assets/screen/editor/cursor.tres" id="2_qwa0k"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_531ip"]
+radius = 0.05
+height = 0.1
+
+[node name="SubViewport" type="SubViewport" unique_id=964844089]
+script = ExtResource("1_a0406")
+
+[node name="CameraMarker" type="Marker3D" parent="." unique_id=257666298]
+top_level = true
+
+[node name="Camera3D" type="Camera3D" parent="CameraMarker" unique_id=748078433]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 10, 10)
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraMarker/Camera3D" unique_id=1683952578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 10)
+top_level = true
+
+[node name="CamCursor" type="MeshInstance3D" parent="." unique_id=961563261]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 10, 10)
+material_override = ExtResource("2_qwa0k")
+mesh = SubResource("SphereMesh_531ip")

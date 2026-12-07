@@ -9,7 +9,7 @@
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_nj3yw"]
 gradient = SubResource("Gradient_bhsec")
 
-[node name="Main" type="Control" unique_id=1715518987]
+[node name="DesktopWindow" type="Control" unique_id=1715518987]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -191,3 +191,4 @@ expand_mode = 1
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MiniumButton" to="." method="_on_minium_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MaxinumButton" to="." method="_on_maxinum_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="gui_input" from="OutBorder/WindowBase/Border/VBox/TextureRect" to="." method="_on_sub_viewport_gui_input"]

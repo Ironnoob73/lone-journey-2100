@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0wiieau6vxpv" path="res://assets/player/player.gd" id="1_3mip4"]
 [ext_resource type="PackedScene" uid="uid://pebrg1eldheb" path="res://assets/character/character.tscn" id="2_3mip4"]
+[ext_resource type="PackedScene" uid="uid://dsui70thhdkn7" path="res://assets/player/sub_viewport.tscn" id="3_v2miy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3xd07"]
 radius = 0.25
@@ -23,19 +24,13 @@ target_position = Vector3(0, 0, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_3xd07")
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=923624186]
-
-[node name="CameraMarker" type="Marker3D" parent="SubViewport" unique_id=340357549]
-top_level = true
-
-[node name="Camera3D" type="Camera3D" parent="SubViewport/CameraMarker" unique_id=1243910532]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 10, 10)
-
 [node name="GameFuncAreaDector" type="Area3D" parent="." unique_id=1687167082]
 
 [node name="CollisionShape" type="CollisionShape3D" parent="GameFuncAreaDector" unique_id=1798659407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_3xd07")
+
+[node name="SubViewport" parent="." unique_id=964844089 instance=ExtResource("3_v2miy")]
 
 [connection signal="area_entered" from="GameFuncAreaDector" to="." method="_on_game_func_area_dected"]
 [connection signal="area_exited" from="GameFuncAreaDector" to="." method="_on_game_func_area_exited"]

@@ -1,6 +1,7 @@
 extends Node
 
 var interface: PlayerController
+var editor_interface: EditorMainInterface
 var world: World
 
 var title_screen: TitleScreen = preload("res://assets/screen/title/scene.tscn").instantiate()
@@ -35,7 +36,12 @@ func world_loaded(scene: PackedScene) -> void:
 		"Android", "iOS":
 			interface = preload("res://assets/interface/touch_screen_vertical/controller.tscn").instantiate()
 			add_child(interface)
-	interface.set_player(world.player)
+	if editor_interface != null:
+		world.is_in_editor = true
+		interface.set_editor(editor_interface)
+	else:
+		world.add_player()
+		interface.set_player(world.player)
 	load_done()
 
 
@@ -43,15 +49,19 @@ func open_editor() -> void:
 	loading_request("res://assets/screen/editor/scene.tscn")
 	loading_screen.load_done.connect(editor_loaded)
 	
+	
 func editor_loaded(scene: PackedScene) -> void:
+	editor_interface = scene.instantiate()
 	match OS.get_name():
 		"Android", "iOS":
-			add_child(scene.instantiate())
+			add_child(editor_interface)
 		_:
 			if interface is DesktopController:
 				var desktop_interface: DesktopController = interface
-				desktop_interface.texture_rect.add_child(scene.instantiate())
-	load_done()
+				desktop_interface.texture_rect.add_child(editor_interface)
+	loading_request("res://assets/world.tscn")
+	loading_screen.load_done.disconnect(editor_loaded)
+	loading_screen.load_done.connect(world_loaded)
 	
 	
 func loading_request(path: String) -> void:

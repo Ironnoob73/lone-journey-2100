@@ -3,13 +3,26 @@
 [ext_resource type="Theme" uid="uid://rgjs44g45ell" path="res://resources/interface/theme/default_theme.tres" id="1_a1e21"]
 [ext_resource type="Script" uid="uid://d2qreayoioueq" path="res://assets/screen/editor/scene.gd" id="2_puoh4"]
 [ext_resource type="PackedScene" uid="uid://c30hqb105xhij" path="res://assets/screen/editor/palette.tscn" id="2_u7hhs"]
+[ext_resource type="PackedScene" uid="uid://dsui70thhdkn7" path="res://assets/player/sub_viewport.tscn" id="4_tcxth"]
+[ext_resource type="Material" uid="uid://c4wv81j0fuxi2" path="res://assets/screen/editor/preview_inner.tres" id="5_vow6o"]
+[ext_resource type="Material" uid="uid://cfc0hlwf1ghl5" path="res://assets/screen/editor/preview_outline.tres" id="6_mbwgx"]
+[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://assets/screen/editor/cursor.tres" id="7_mbwgx"]
 
-[node name="Scene" type="VBoxContainer" unique_id=1030404343]
+[sub_resource type="BoxMesh" id="BoxMesh_t7n2i"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tcxth"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3xd07"]
+radius = 0.05
+height = 0.1
+
+[node name="EditorScreen" type="VBoxContainer" unique_id=1030404343]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_behavior_recursive = 1
 theme = ExtResource("1_a1e21")
 script = ExtResource("2_puoh4")
 
@@ -87,6 +100,10 @@ popup/item_4/text = "Save Scene"
 popup/item_4/id = 4
 popup/item_5/text = "Save scene as..."
 popup/item_5/id = 5
+
+[node name="MenuButton" type="MenuButton" parent="ToolBar/Top" unique_id=801129928]
+layout_mode = 2
+text = "View"
 
 [node name="SpaceM" type="Control" parent="ToolBar/Top" unique_id=245387764]
 layout_mode = 2
@@ -188,5 +205,23 @@ text = "0.1"
 [node name="SpaceR" type="Control" parent="Bottom/Statue" unique_id=1010413545]
 layout_mode = 2
 
+[node name="SubViewport" parent="." unique_id=964844089 instance=ExtResource("4_tcxth")]
+
+[node name="Preview" type="MeshInstance3D" parent="SubViewport" unique_id=1330838316]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)
+material_override = ExtResource("5_vow6o")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_t7n2i")
+
+[node name="Outline" type="MeshInstance3D" parent="SubViewport/Preview" unique_id=765867843]
+material_override = ExtResource("6_mbwgx")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_tcxth")
+
+[node name="Cursor" type="MeshInstance3D" parent="SubViewport" unique_id=1159379683]
+material_override = ExtResource("7_mbwgx")
+mesh = SubResource("SphereMesh_3xd07")
+
+[connection signal="mode_switch" from="Main/PalettePanel/Palette" to="." method="_on_palette_mode_switch"]
 [connection signal="pressed" from="Main/PalettePanel/Expand" to="." method="_on_palette_expand_pressed"]
 [connection signal="pressed" from="Main/InspectorPanel/Expand" to="." method="_on_inspector_expand_pressed"]

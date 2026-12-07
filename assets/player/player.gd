@@ -1,9 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@onready var cam_viewport: SubViewport = $SubViewport
-@onready var player_camera: Camera3D = $SubViewport/CameraMarker/Camera3D
-@onready var camera_marker: Marker3D = $SubViewport/CameraMarker
+@onready var viewport: GameViewport = $SubViewport
 @onready var game_func_area_dector: Area3D = $GameFuncAreaDector
 
 @onready var character_mesh: CharacterMesh = $CharacterMesh
@@ -28,21 +26,14 @@ var expect_horizontal_velocity: Vector2 = Vector2(0, 0)
 var allow_move_depth: bool = true
 var side_scrolling_player_model_rotation: bool = false
 
-var perspective_in_rotate: bool = false
-var perspective_rad: float = 0
-var perspective_size: float = 10
-var perspective_from: Vector2
-
-func _ready() -> void:
-	player_camera.size = 10
 
 func _process(_delta: float) -> void:
-	camera_marker.global_rotation.y = lerp_angle(camera_marker.global_rotation.y, global_rotation.y, 0.1)
-	player_camera.position.y = lerpf(player_camera.position.y, (player_camera.size if is_nan(camera_distance) else camera_distance) * (rad_to_deg(player_camera.rotation.x) / -30), 0.1)
-	player_camera.position.z = lerpf(player_camera.position.z, player_camera.size if is_nan(camera_distance) else camera_distance, 0.1)
+	viewport.marker.global_rotation.y = lerp_angle(viewport.marker.global_rotation.y, global_rotation.y, 0.1)
+	viewport.camera.position.y = lerpf(viewport.camera.position.y, (viewport.camera.size if is_nan(camera_distance) else camera_distance) * (rad_to_deg(viewport.camera.rotation.x) / -30), 0.1)
+	viewport.camera.position.z = lerpf(viewport.camera.position.z, viewport.camera.size if is_nan(camera_distance) else camera_distance, 0.1)
 	
-	player_camera.v_offset = lerpf(player_camera.v_offset, camera_height, 0.1)
-	player_camera.rotation.x = ExtendedMath.limited_lerpf(player_camera.rotation.x, deg_to_rad(camera_angle), 0.1, 0.01)
+	viewport.camera.v_offset = lerpf(viewport.camera.v_offset, camera_height, 0.1)
+	viewport.camera.rotation.x = ExtendedMath.limited_lerpf(viewport.camera.rotation.x, deg_to_rad(camera_angle), 0.1, 0.01)
 	
 	# Character animation
 	look_at_direction.look_at(velocity + global_position, Vector3(0, 1, 0), true)
@@ -53,18 +44,18 @@ func _process(_delta: float) -> void:
 	
 
 func _physics_process(delta: float) -> void:
-	camera_marker.global_position = lerp(camera_marker.global_position, get_limited_camera_position(), 0.1)
+	viewport.marker.global_position = lerp(viewport.marker.global_position, get_limited_camera_position(), 0.1)
 	character_mesh.global_position = global_position
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 	var input_dir: Vector2 = Vector2(
-				Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
-				Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+				Input.get_axis("ui_right", "ui_left"),
+				Input.get_axis("ui_down", "ui_up")
 		).limit_length()
 	var direction: Vector3
 	if input_dir:
@@ -88,9 +79,10 @@ func _physics_process(delta: float) -> void:
 				Input.get_action_strength("perspective_right")
 				- Input.get_action_strength("perspective_left")) * delta
 	if is_nan(camera_distance):
-		player_camera.size = clamp(player_camera.size
+		viewport.camera.size = clamp(viewport.camera.size
 				+ (Input.get_action_strength("perspective_down")
 				- Input.get_action_strength("perspective_up")) * delta * 5, 1, 50)
+	
 	
 func _on_game_func_area_dected(area: Area3D) -> void:
 	if area is GameFuncArea:
@@ -105,7 +97,7 @@ func _on_game_func_area_exited(_area: Area3D) -> void:
 				return
 	else:
 		camera_angle = -30
-		player_camera.size = camera_distance
+		viewport.camera.size = camera_distance
 		camera_distance = NAN
 		allow_camera_rotate = true
 		camera_height_range = Vector2(NAN,NAN)
@@ -123,11 +115,11 @@ func load_game_func_area_data(area: Area3D) -> void:
 			)
 		camera_angle = area.camera_angle
 		camera_distance = area.camera_distance
-		player_camera.size = camera_distance
-		perspective_size = camera_distance
+		viewport.camera.size = camera_distance
+		viewport.perspective_size = camera_distance
 		if not is_nan(area.camera_rotation):
 			rotation.y = area.camera_rotation
-			perspective_rad = area.camera_rotation
+			viewport.perspective_rad = area.camera_rotation
 		allow_camera_rotate = area.allow_camera_rotate
 		camera_height_range = area.camera_height_range
 		camera_x_range = area.camera_x_range
@@ -139,11 +131,11 @@ func load_game_func_area_data(area: Area3D) -> void:
 
 
 func tird_person_setup(pos: Vector2, not_init: bool = true) -> void:
-	if perspective_in_rotate:
+	if viewport.perspective_in_rotate:
 		if allow_camera_rotate:
-			rotation.y = perspective_rad - deg_to_rad((pos.x if not_init else 0.0) - perspective_from.x)
+			rotation.y = viewport.perspective_rad - deg_to_rad((pos.x if not_init else 0.0) - viewport.perspective_from.x)
 		if is_nan(camera_distance):
-			player_camera.size = clamp(perspective_size + ((pos.y if not_init else 0.0) - perspective_from.y) * 0.1,1,50)
+			viewport.camera.size = clamp(viewport.perspective_size + ((pos.y if not_init else 0.0) - viewport.perspective_from.y) * 0.1,1,50)
 
 
 func get_limited_camera_position() -> Vector3:

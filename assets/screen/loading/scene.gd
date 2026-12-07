@@ -27,5 +27,6 @@ func _process(_delta: float) -> void:
 		ResourceLoader.THREAD_LOAD_LOADED:
 			var loaded_resource: PackedScene = ResourceLoader.load_threaded_get(loading_resource_path)
 			progress_text.text = "100%"
+			loading_resource_path = ""
 			load_done.emit(loaded_resource)
 		
