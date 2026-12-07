@@ -6,6 +6,7 @@ var world: World
 
 var title_screen: TitleScreen = preload("res://assets/screen/title/scene.tscn").instantiate()
 var loading_screen: LoadingScreen = preload("res://assets/screen/loading/scene.tscn").instantiate()
+var hud_screen: HudScreen = preload("res://assets/screen/hud/scene.tscn").instantiate()
 
 func _ready() -> void:
 	match OS.get_name():
@@ -29,6 +30,7 @@ func play_game() -> void:
 	loading_request("res://assets/world.tscn")
 	loading_screen.load_done.connect(world_loaded)
 	
+	
 func world_loaded(scene: PackedScene) -> void:
 	world = scene.instantiate()
 	add_child(world)
@@ -36,9 +38,14 @@ func world_loaded(scene: PackedScene) -> void:
 		"Android", "iOS":
 			interface = preload("res://assets/interface/touch_screen_vertical/controller.tscn").instantiate()
 			add_child(interface)
+	interface.camera.add_child(hud_screen)
 	if editor_interface != null:
 		world.is_in_editor = true
 		interface.set_editor(editor_interface)
+		editor_interface.set_block.connect(world.set_block)
+		editor_interface.remove_block.connect(world.remove_block)
+		hud_screen.top.offset_transform_position_ratio.y = -1.5
+		hud_screen.hide()
 	else:
 		world.add_player()
 		interface.set_player(world.player)
@@ -62,6 +69,8 @@ func editor_loaded(scene: PackedScene) -> void:
 	loading_request("res://assets/world.tscn")
 	loading_screen.load_done.disconnect(editor_loaded)
 	loading_screen.load_done.connect(world_loaded)
+	editor_interface.on_running.connect(on_editor_project_run)
+	hud_screen.pause.connect(on_editor_project_run_end)
 	
 	
 func loading_request(path: String) -> void:
@@ -80,9 +89,24 @@ func loading_request(path: String) -> void:
 	var alpha_tween: Tween = get_tree().create_tween()
 	alpha_tween.tween_property(loading_screen, "modulate:a", 1, 0.75)
 
+
 func load_done() -> void:
 	title_screen.queue_free()
 	
 	var alpha_tween: Tween = get_tree().create_tween()
 	alpha_tween.tween_property(loading_screen, "modulate:a", 0, 0.75)
 	alpha_tween.tween_callback(loading_screen.queue_free)
+
+
+func on_editor_project_run() -> void:
+	world.add_player()
+	world.player.viewport.camera.global_transform = editor_interface.viewport.camera.global_transform
+	interface.set_player(world.player)
+	hud_screen.show_anim()
+
+func on_editor_project_run_end() -> void:
+	editor_interface.viewport.camera.global_transform = world.player.viewport.camera.global_transform
+	interface.set_editor(editor_interface)
+	world.remove_player()
+	hud_screen.hide_anim()
+	editor_interface.on_run_ending()

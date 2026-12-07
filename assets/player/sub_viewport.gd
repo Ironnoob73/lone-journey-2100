@@ -8,7 +8,7 @@ extends SubViewport
 
 var perspective_in_rotate: bool = false
 var perspective_rad: float = 0
-var perspective_angle: float = 0 # For editor only
+var perspective_angle: float = deg_to_rad(-30) # For editor only
 var perspective_size: float = 10
 var perspective_from: Vector2
 

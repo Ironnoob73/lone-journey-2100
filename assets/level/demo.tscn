@@ -24,7 +24,7 @@ size = Vector3(12, 5, 1)
 [node name="Demo" type="Node3D" unique_id=922176600]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2017533570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
 material_override = SubResource("StandardMaterial3D_lmc5n")
 use_collision = true
 size = Vector3(100, 0.5, 100)
@@ -58,5 +58,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
 use_collision = true
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1715595362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 use_collision = true

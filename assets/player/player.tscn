@@ -32,5 +32,10 @@ shape = SubResource("BoxShape3D_3xd07")
 
 [node name="SubViewport" parent="." unique_id=964844089 instance=ExtResource("3_v2miy")]
 
+[node name="CamCursor" parent="SubViewport" index="1" unique_id=961563261]
+visible = false
+
 [connection signal="area_entered" from="GameFuncAreaDector" to="." method="_on_game_func_area_dected"]
 [connection signal="area_exited" from="GameFuncAreaDector" to="." method="_on_game_func_area_exited"]
+
+[editable path="SubViewport"]

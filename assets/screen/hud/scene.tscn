@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bc220cmaxxesu"]
+
+[ext_resource type="Script" uid="uid://b3abnwdis5end" path="res://assets/screen/hud/scene.gd" id="1_80ork"]
+
+[node name="Hud" type="VBoxContainer" unique_id=1201138733]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+script = ExtResource("1_80ork")
+
+[node name="Top" type="HBoxContainer" parent="." unique_id=700224620]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="SpaceM" type="Control" parent="Top" unique_id=1216446986]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pause" type="Button" parent="Top" unique_id=1158134594]
+layout_mode = 2
+text = "⏸"
+
+[connection signal="pressed" from="Top/Pause" to="." method="_on_pause_pressed"]

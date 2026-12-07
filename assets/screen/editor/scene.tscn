@@ -28,6 +28,8 @@ script = ExtResource("2_puoh4")
 
 [node name="ToolBar" type="PanelContainer" parent="." unique_id=1581331779]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
 
 [node name="Top" type="HBoxContainer" parent="ToolBar" unique_id=1203411834]
 layout_mode = 2
@@ -185,24 +187,26 @@ offset_transform_position_ratio = Vector2(-1, 0)
 offset_transform_visual_only = false
 text = "◀"
 
-[node name="Bottom" type="PanelContainer" parent="." unique_id=170168990]
+[node name="BottomBar" type="PanelContainer" parent="." unique_id=170168990]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="Statue" type="HBoxContainer" parent="BottomBar" unique_id=734525364]
 layout_mode = 2
 
-[node name="Statue" type="HBoxContainer" parent="Bottom" unique_id=734525364]
+[node name="SpaceL" type="Control" parent="BottomBar/Statue" unique_id=2037451260]
 layout_mode = 2
 
-[node name="SpaceL" type="Control" parent="Bottom/Statue" unique_id=2037451260]
-layout_mode = 2
-
-[node name="SpaceM" type="Control" parent="Bottom/Statue" unique_id=3494606]
+[node name="SpaceM" type="Control" parent="BottomBar/Statue" unique_id=3494606]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Versions" type="Label" parent="Bottom/Statue" unique_id=379226216]
+[node name="Versions" type="Label" parent="BottomBar/Statue" unique_id=379226216]
 layout_mode = 2
 text = "0.1"
 
-[node name="SpaceR" type="Control" parent="Bottom/Statue" unique_id=1010413545]
+[node name="SpaceR" type="Control" parent="BottomBar/Statue" unique_id=1010413545]
 layout_mode = 2
 
 [node name="SubViewport" parent="." unique_id=964844089 instance=ExtResource("4_tcxth")]
@@ -222,6 +226,7 @@ mesh = SubResource("ArrayMesh_tcxth")
 material_override = ExtResource("7_mbwgx")
 mesh = SubResource("SphereMesh_3xd07")
 
+[connection signal="pressed" from="ToolBar/Top/Run" to="." method="_on_run_pressed"]
 [connection signal="mode_switch" from="Main/PalettePanel/Palette" to="." method="_on_palette_mode_switch"]
 [connection signal="pressed" from="Main/PalettePanel/Expand" to="." method="_on_palette_expand_pressed"]
 [connection signal="pressed" from="Main/InspectorPanel/Expand" to="." method="_on_inspector_expand_pressed"]
