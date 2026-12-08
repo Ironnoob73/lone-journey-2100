@@ -131,6 +131,22 @@ left_click={
 
 locale/translations=PackedStringArray("res://language/en_us.po", "res://language/zh_cn.po")
 
+[layer_names]
+
+3d_render/layer_1="Main"
+3d_render/layer_5="EditorMultiBlockLayer"
+3d_render/layer_6="EditorSingleBlockLayer"
+3d_render/layer_7="EditorBuildingLayer"
+3d_render/layer_8="EditorDecoLayer"
+3d_render/layer_9="EditorEventLayer"
+3d_render/layer_10="EditorAreaLayer"
+3d_render/layer_11="EditorGroundLayer"
+3d_physics/layer_1="Main"
+3d_physics/layer_2="Building"
+3d_physics/layer_3="Player"
+3d_physics/layer_4="Event"
+3d_physics/layer_5="EditorYLimit"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

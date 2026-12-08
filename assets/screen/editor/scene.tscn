@@ -16,6 +16,8 @@
 radius = 0.05
 height = 0.1
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3xd07"]
+
 [node name="EditorScreen" type="VBoxContainer" unique_id=1030404343]
 anchors_preset = 15
 anchor_right = 1.0
@@ -226,7 +228,16 @@ mesh = SubResource("ArrayMesh_tcxth")
 material_override = ExtResource("7_mbwgx")
 mesh = SubResource("SphereMesh_3xd07")
 
+[node name="YLevelLimit" type="StaticBody3D" parent="SubViewport" unique_id=125670576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 16
+
+[node name="CollisionShape" type="CollisionShape3D" parent="SubViewport/YLevelLimit" unique_id=1681997861]
+shape = SubResource("WorldBoundaryShape3D_3xd07")
+
 [connection signal="pressed" from="ToolBar/Top/Run" to="." method="_on_run_pressed"]
+[connection signal="do_limit_y" from="Main/PalettePanel/Palette" to="." method="_on_palette_do_limit_y"]
+[connection signal="limited_y_level" from="Main/PalettePanel/Palette" to="." method="_on_palette_limited_y_level"]
 [connection signal="mode_switch" from="Main/PalettePanel/Palette" to="." method="_on_palette_mode_switch"]
 [connection signal="pressed" from="Main/PalettePanel/Expand" to="." method="_on_palette_expand_pressed"]
 [connection signal="pressed" from="Main/InspectorPanel/Expand" to="." method="_on_inspector_expand_pressed"]

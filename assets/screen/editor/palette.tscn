@@ -55,19 +55,19 @@ toggle_mode = true
 button_group = ExtResource("1_cuqdl")
 text = "🎈"
 
-[node name="AreaLayer" type="Button" parent="LayerBar" unique_id=2027203426]
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-toggle_mode = true
-button_group = ExtResource("1_cuqdl")
-text = "🧊"
-
 [node name="EventLayer" type="Button" parent="LayerBar" unique_id=530364113]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("1_cuqdl")
 text = "🏃‍♂️"
+
+[node name="AreaLayer" type="Button" parent="LayerBar" unique_id=2027203426]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_cuqdl")
+text = "🧊"
 
 [node name="GroundLayer" type="Button" parent="LayerBar" unique_id=93709621]
 custom_minimum_size = Vector2(40, 0)
@@ -112,13 +112,12 @@ toggle_mode = true
 button_group = ExtResource("2_agka5")
 text = "🔍"
 
-[node name="CheckBox" type="CheckBox" parent="ToolBar" unique_id=277127100]
+[node name="Pick" type="Button" parent="ToolBar" unique_id=2118617688]
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-flat = true
-
-[node name="SpinBox" type="SpinBox" parent="ToolBar" unique_id=877998474]
-layout_mode = 2
-size_flags_horizontal = 3
+toggle_mode = true
+button_group = ExtResource("2_agka5")
+text = "💉"
 
 [node name="SpaceR" type="Control" parent="ToolBar" unique_id=86528573]
 custom_minimum_size = Vector2(10, 0)
@@ -132,12 +131,17 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="Pick" type="Button" parent="PaletteMenu" unique_id=2118617688]
-custom_minimum_size = Vector2(40, 0)
+[node name="LimitY" type="CheckBox" parent="PaletteMenu" unique_id=277127100]
 layout_mode = 2
-toggle_mode = true
-button_group = ExtResource("2_agka5")
-text = "💉"
+flat = true
+
+[node name="CurrentY" type="SpinBox" parent="PaletteMenu" unique_id=877998474]
+layout_mode = 2
+min_value = -1024.0
+max_value = 1024.0
+rounded = true
+allow_greater = true
+allow_lesser = true
 
 [node name="SpaceM" type="Control" parent="PaletteMenu" unique_id=667329041]
 custom_minimum_size = Vector2(10, 0)
@@ -216,3 +220,6 @@ layout_mode = 2
 
 [node name="SpaceD" type="Control" parent="." unique_id=587497406]
 layout_mode = 2
+
+[connection signal="toggled" from="PaletteMenu/LimitY" to="." method="_on_limit_y_toggled"]
+[connection signal="value_changed" from="PaletteMenu/CurrentY" to="." method="_on_current_y_value_changed"]

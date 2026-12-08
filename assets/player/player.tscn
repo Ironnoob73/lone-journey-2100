@@ -12,6 +12,8 @@ height = 1.0
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Player" type="CharacterBody3D" unique_id=1585009135]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_3mip4")
 
 [node name="CharacterMesh" parent="." unique_id=173466900 instance=ExtResource("2_3mip4")]

@@ -18,6 +18,8 @@ extends VBoxContainer
 @onready var preview_outline: MeshInstance3D = $SubViewport/Preview/Outline
 @onready var cursor: MeshInstance3D = $SubViewport/Cursor
 
+@onready var y_level_limit: StaticBody3D = $SubViewport/YLevelLimit
+
 var _palette_expanded: bool = true
 var _inspector_expanded: bool = false
 
@@ -137,12 +139,23 @@ func _on_inspector_expand_pressed() -> void:
 		_inspector_expanded = true
 
 
+func _on_palette_do_limit_y(toggle: bool) -> void:
+	viewport.ray_cast.set_collision_mask_value(1, not toggle)
+	viewport.ray_cast.set_collision_mask_value(5, toggle)
+	mouse_cursor_depth_offset = 0.01 if toggle else mouse_cursor_depth_match_mode(palette.mode)
+	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == "pickaxe"
+
+
+func _on_palette_limited_y_level(value: int) -> void:
+	y_level_limit.position.y = value - 0.5
+
+
 func _on_palette_mode_switch(mode_name: String) -> void:
-	match mode_name:
-		"hammer":
-			mouse_cursor_depth_offset = 0.01
-		_:
-			mouse_cursor_depth_offset = -0.01
+	if viewport.ray_cast.get_collision_mask_value(5):
+		mouse_cursor_depth_offset = 0.01
+		viewport.ray_cast.hit_from_inside = false
+		return
+	mouse_cursor_depth_offset = mouse_cursor_depth_match_mode(mode_name)
 	viewport.ray_cast.hit_from_inside = mode_name == "pickaxe"
 
 
@@ -150,6 +163,14 @@ func view_setup(pos: Vector2, not_init: bool = true) -> void:
 	if viewport.perspective_in_rotate:
 		viewport.marker.rotation.y = viewport.perspective_rad - deg_to_rad((pos.x if not_init else 0.0) - viewport.perspective_from.x)
 		viewport.camera.rotation.x = clamp(viewport.perspective_angle - deg_to_rad((pos.y if not_init else -30.0) - viewport.perspective_from.y), deg_to_rad(-90), deg_to_rad(90))
+
+
+func mouse_cursor_depth_match_mode(mode_name) -> float:
+	match mode_name:
+		"hammer":
+			return 0.01
+		_:
+			return -0.01
 
 
 func build() -> void:
