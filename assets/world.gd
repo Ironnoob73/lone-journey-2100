@@ -18,17 +18,33 @@ func remove_player() -> void:
 	player.queue_free()
 
 
-func set_block(pos: Vector3i) -> void:
+func operate_object_process(layer: String, obj: Node3D, pos: Vector3i, action: String) -> void:
+	match layer:
+		"multi_block":
+			match action:
+				"set":
+					set_multi_block(pos)
+				"remove":
+					if obj is MultiBlock:
+						obj.queue_free()
+		"single_block":
+			match action:
+				"set":
+					set_single_block(pos)
+				"remove":
+					if obj is CSGBox3D:
+						obj.queue_free()
+
+
+func set_multi_block(pos: Vector3i) -> void:
+	var block: MultiBlock = MultiBlock.new()
+	block.position = pos
+	demo.add_child(block)
+
+
+func set_single_block(pos: Vector3i) -> void:
 	var block: CSGBox3D = CSGBox3D.new()
 	block.use_collision = true
-	block.global_position = pos
+	block.position = pos
 	demo.add_child(block)
 	
-	
-func remove_block(pos: Vector3i) -> void:
-	for obj in demo.get_children():
-		if obj is CSGBox3D:
-			var block: CSGBox3D = obj
-			if block.global_position.is_equal_approx(pos):
-				block.queue_free()
-				return

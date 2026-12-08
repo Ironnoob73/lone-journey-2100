@@ -10,17 +10,11 @@
 gradient = SubResource("Gradient_puoh4")
 
 [node name="Palette" type="VBoxContainer" unique_id=1784962281]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_agka5")
-
-[node name="Title" type="Label" parent="." unique_id=1423966897]
-layout_mode = 2
-text = "Palette"
-horizontal_alignment = 1
 
 [node name="LayerBar" type="HBoxContainer" parent="." unique_id=1594423372]
 layout_mode = 2
@@ -80,10 +74,6 @@ text = "⛰"
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="SpaceL" type="Control" parent="ToolBar" unique_id=269014187]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-
 [node name="Hammer" type="Button" parent="ToolBar" unique_id=523587127]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
@@ -119,17 +109,9 @@ toggle_mode = true
 button_group = ExtResource("2_agka5")
 text = "💉"
 
-[node name="SpaceR" type="Control" parent="ToolBar" unique_id=86528573]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-
 [node name="PaletteMenu" type="HBoxContainer" parent="." unique_id=1093026049]
 layout_mode = 2
 theme_override_constants/separation = 0
-
-[node name="SpaceL" type="Control" parent="PaletteMenu" unique_id=316455649]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
 
 [node name="LimitY" type="CheckBox" parent="PaletteMenu" unique_id=277127100]
 layout_mode = 2
@@ -158,16 +140,9 @@ custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "📜"
 
-[node name="SpaceR" type="Control" parent="PaletteMenu" unique_id=662278759]
-custom_minimum_size = Vector2(10, 0)
-layout_mode = 2
-
 [node name="MainPalette" type="HBoxContainer" parent="." unique_id=38354907]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="SpaceL" type="Control" parent="MainPalette" unique_id=148800517]
-layout_mode = 2
 
 [node name="Scroll" type="ScrollContainer" parent="MainPalette" unique_id=312302236]
 layout_mode = 2
@@ -214,12 +189,6 @@ texture = SubResource("GradientTexture2D_3xd07")
 [node name="TextureRect8" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=2065227678]
 layout_mode = 2
 texture = SubResource("GradientTexture2D_3xd07")
-
-[node name="SpaceR" type="Control" parent="MainPalette" unique_id=809003056]
-layout_mode = 2
-
-[node name="SpaceD" type="Control" parent="." unique_id=587497406]
-layout_mode = 2
 
 [connection signal="toggled" from="PaletteMenu/LimitY" to="." method="_on_limit_y_toggled"]
 [connection signal="value_changed" from="PaletteMenu/CurrentY" to="." method="_on_current_y_value_changed"]

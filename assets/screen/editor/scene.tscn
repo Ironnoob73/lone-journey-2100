@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://rgjs44g45ell" path="res://resources/interface/theme/default_theme.tres" id="1_a1e21"]
 [ext_resource type="Script" uid="uid://d2qreayoioueq" path="res://assets/screen/editor/scene.gd" id="2_puoh4"]
 [ext_resource type="PackedScene" uid="uid://c30hqb105xhij" path="res://assets/screen/editor/palette.tscn" id="2_u7hhs"]
+[ext_resource type="PackedScene" uid="uid://c7m314bjegyfg" path="res://assets/screen/editor/inspector.tscn" id="4_o1n7p"]
 [ext_resource type="PackedScene" uid="uid://dsui70thhdkn7" path="res://assets/player/sub_viewport.tscn" id="4_tcxth"]
 [ext_resource type="Material" uid="uid://c4wv81j0fuxi2" path="res://assets/screen/editor/preview_inner.tres" id="5_vow6o"]
 [ext_resource type="Material" uid="uid://cfc0hlwf1ghl5" path="res://assets/screen/editor/preview_outline.tres" id="6_mbwgx"]
@@ -130,8 +131,26 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_visual_only = false
 
-[node name="Palette" parent="Main/PalettePanel" unique_id=1784962281 instance=ExtResource("2_u7hhs")]
+[node name="VBox" type="VBoxContainer" parent="Main/PalettePanel" unique_id=70929321]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Main/PalettePanel/VBox" unique_id=266558084]
+layout_mode = 2
+text = "Palette"
+horizontal_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="Main/PalettePanel/VBox" unique_id=1295164535]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Palette" parent="Main/PalettePanel/VBox/Margin" unique_id=1784962281 instance=ExtResource("2_u7hhs")]
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="Expand" type="Button" parent="Main/PalettePanel" unique_id=964526783]
 layout_mode = 1
@@ -174,6 +193,13 @@ grow_vertical = 2
 layout_mode = 2
 text = "Properties"
 horizontal_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="Main/InspectorPanel/Inspector" unique_id=333099101]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Inspector" parent="Main/InspectorPanel/Inspector/Margin" unique_id=1396523029 instance=ExtResource("4_o1n7p")]
+layout_mode = 2
 
 [node name="Expand" type="Button" parent="Main/InspectorPanel" unique_id=559989251]
 layout_mode = 1
@@ -236,8 +262,8 @@ collision_layer = 16
 shape = SubResource("WorldBoundaryShape3D_3xd07")
 
 [connection signal="pressed" from="ToolBar/Top/Run" to="." method="_on_run_pressed"]
-[connection signal="do_limit_y" from="Main/PalettePanel/Palette" to="." method="_on_palette_do_limit_y"]
-[connection signal="limited_y_level" from="Main/PalettePanel/Palette" to="." method="_on_palette_limited_y_level"]
-[connection signal="mode_switch" from="Main/PalettePanel/Palette" to="." method="_on_palette_mode_switch"]
+[connection signal="do_limit_y" from="Main/PalettePanel/VBox/Margin/Palette" to="." method="_on_palette_do_limit_y"]
+[connection signal="limited_y_level" from="Main/PalettePanel/VBox/Margin/Palette" to="." method="_on_palette_limited_y_level"]
+[connection signal="mode_switch" from="Main/PalettePanel/VBox/Margin/Palette" to="." method="_on_palette_mode_switch"]
 [connection signal="pressed" from="Main/PalettePanel/Expand" to="." method="_on_palette_expand_pressed"]
 [connection signal="pressed" from="Main/InspectorPanel/Expand" to="." method="_on_inspector_expand_pressed"]

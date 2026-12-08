@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://c7m314bjegyfg"]
+
+[ext_resource type="Script" uid="uid://cquvgri310vml" path="res://assets/screen/editor/inspector.gd" id="1_nbl56"]
+
+[sub_resource type="Gradient" id="Gradient_mbwgx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3xd07"]
+gradient = SubResource("Gradient_mbwgx")
+
+[node name="Inspector" type="VBoxContainer" unique_id=1396523029]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nbl56")
+
+[node name="NoObjNote" type="Label" parent="." unique_id=306742237]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Please select an object first."
+autowrap_mode = 2
+
+[node name="ObjInfo" type="HBoxContainer" parent="." unique_id=1005375448]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="ObjInfo" unique_id=1356508670]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_3xd07")
+
+[node name="Texts" type="VBoxContainer" parent="ObjInfo" unique_id=450633263]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="LineEdit" parent="ObjInfo/Texts" unique_id=1657680267]
+layout_mode = 2
+focus_behavior_recursive = 2
+
+[node name="Class" type="Label" parent="ObjInfo/Texts" unique_id=103155678]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=56408626]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=353227729]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]

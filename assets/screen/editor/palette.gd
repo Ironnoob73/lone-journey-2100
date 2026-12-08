@@ -48,8 +48,9 @@ func _on_current_y_value_changed(value: float) -> void:
 	current_y_level = round(value)
 	limited_y_level.emit(current_y_level)
 
+
 func switch_layer() -> void:
-	match mode_button_group.get_pressed_button():
+	match layer_button_group.get_pressed_button():
 		multi_block_layer_button:
 			layer = "multi_block"
 		single_block_layer_button:

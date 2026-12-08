@@ -5,9 +5,10 @@ extends VBoxContainer
 @onready var bottom_bar: PanelContainer = $BottomBar
 
 @onready var palette_panel: Panel = $Main/PalettePanel
-@onready var palette: PalettePanel = $Main/PalettePanel/Palette
+@onready var palette: PalettePanel = $Main/PalettePanel/VBox/Margin/Palette
 @onready var palette_expand_button: Button = $Main/PalettePanel/Expand
 @onready var inspector_panel: Panel = $Main/InspectorPanel
+@onready var inspector: InspectorPanel = $Main/InspectorPanel/Inspector/Margin/Inspector
 @onready var inspector_expand_button: Button = $Main/InspectorPanel/Expand
 
 @onready var viewport: GameViewport = $SubViewport
@@ -23,14 +24,13 @@ extends VBoxContainer
 var _palette_expanded: bool = true
 var _inspector_expanded: bool = false
 
-var mouse_cursor_depth_offset: float = 0
+var mouse_cursor_depth_offset: float = 0.01
 
 var is_running: bool = false
 
 signal on_running
 
-signal set_block(pos: Vector3i)
-signal remove_block(pos: Vector3i)
+signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
 
 func _ready() -> void:
 	# Mesh Generator by Deepseek V4.1-1017
@@ -90,9 +90,9 @@ func _input(event: InputEvent) -> void:
 		var mouse_button: InputEventMouseButton = event
 		if mouse_button.button_index == MouseButton.MOUSE_BUTTON_LEFT and mouse_button.pressed:
 			if get_viewport().gui_get_hovered_control() == viewport_mouse_input:
-				build()
+				click_on_obj()
 	if event.is_action_pressed("left_click"):
-		build()
+		click_on_obj()
 
 
 func _on_run_pressed() -> void:
@@ -173,12 +173,14 @@ func mouse_cursor_depth_match_mode(mode_name) -> float:
 			return -0.01
 
 
-func build() -> void:
+func click_on_obj() -> void:
 	match palette.mode:
 		"hammer":
-			set_block.emit(Vector3i(preview.global_position))
+			operate_object.emit(palette.layer, viewport.ray_cast.get_collider(), Vector3i(preview.global_position), "set")
 		"pickaxe":
-			remove_block.emit(Vector3i(preview.global_position))
+			operate_object.emit(palette.layer, viewport.ray_cast.get_collider(), Vector3i(preview.global_position), "remove")
+		"select":
+			inspector.select_an_object(viewport.ray_cast.get_collider())
 
 
 func on_run_ending() -> void:

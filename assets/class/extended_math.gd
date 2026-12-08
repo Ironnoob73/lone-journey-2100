@@ -20,3 +20,9 @@ static func clamp_range_with_nan(value:float, min_value: float, max_value: float
 		elif min_value == max_value:
 			result = min_value
 	return result
+
+
+static func even_offset(value: int) -> float:
+	if value % 2 == 0:
+		return value + 0.5
+	return value

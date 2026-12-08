@@ -42,8 +42,7 @@ func world_loaded(scene: PackedScene) -> void:
 	if editor_interface != null:
 		world.is_in_editor = true
 		interface.set_editor(editor_interface)
-		editor_interface.set_block.connect(world.set_block)
-		editor_interface.remove_block.connect(world.remove_block)
+		editor_interface.operate_object.connect(world.operate_object_process)
 		hud_screen.top.offset_transform_position_ratio.y = -1.5
 		hud_screen.hide()
 	else:
