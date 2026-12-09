@@ -9,6 +9,9 @@
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_nj3yw"]
 gradient = SubResource("Gradient_bhsec")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_3xd07"]
+viewport_path = NodePath("OutBorder/WindowBase/Border/VBox/Viewport/Overlay/Viewport")
+
 [node name="DesktopWindow" type="Control" unique_id=1715518987]
 layout_mode = 3
 anchors_preset = 15
@@ -170,12 +173,30 @@ theme_type_variation = &"CloseButton"
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="OutBorder/WindowBase/Border/VBox" unique_id=338666354]
+[node name="Viewport" type="TextureRect" parent="OutBorder/WindowBase/Border/VBox" unique_id=338666354]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 1
 texture = SubResource("GradientTexture1D_nj3yw")
 expand_mode = 1
+
+[node name="Overlay" type="TextureRect" parent="OutBorder/WindowBase/Border/VBox/Viewport" unique_id=1681409925]
+visible = false
+modulate = Color(1, 1, 1, 0.49803922)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_3xd07")
+
+[node name="Viewport" type="SubViewport" parent="OutBorder/WindowBase/Border/VBox/Viewport/Overlay" unique_id=648465810]
+transparent_bg = true
+
+[node name="Camera" type="Camera3D" parent="OutBorder/WindowBase/Border/VBox/Viewport/Overlay/Viewport" unique_id=259020630]
+cull_mask = 8128
 
 [connection signal="gui_input" from="ResizerH/ResizerVL/ResizerLU" to="." method="_on_left_up_resizer_drag_input"]
 [connection signal="gui_input" from="ResizerH/ResizerVL/ResizerL" to="." method="_on_left_resizer_drag_input"]
@@ -191,4 +212,4 @@ expand_mode = 1
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MiniumButton" to="." method="_on_minium_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/MaxinumButton" to="." method="_on_maxinum_button_pressed"]
 [connection signal="pressed" from="OutBorder/WindowBase/Border/VBox/TitleBar/CloseButton" to="." method="_on_close_button_pressed"]
-[connection signal="gui_input" from="OutBorder/WindowBase/Border/VBox/TextureRect" to="." method="_on_sub_viewport_gui_input"]
+[connection signal="gui_input" from="OutBorder/WindowBase/Border/VBox/Viewport" to="." method="_on_sub_viewport_gui_input"]

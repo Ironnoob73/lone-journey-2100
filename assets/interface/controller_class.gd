@@ -6,11 +6,11 @@ var player: Player
 var editor: EditorMainInterface
 
 var viewport: GameViewport
-var camera: TextureRect
+var viewport_container: TextureRect
 
 func _physics_process(_delta: float) -> void:
 	if viewport:
-		viewport.size = camera.size
+		viewport.size = viewport_container.size
 
 
 func set_player(gived_player: Player) -> void:
@@ -23,7 +23,7 @@ func set_editor(gived_editor: EditorMainInterface) -> void:
 
 func set_viewport(gived_viewport: SubViewport) -> void:
 	viewport = gived_viewport
-	camera.texture = viewport.get_texture()
+	viewport_container.texture = viewport.get_texture()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("perspective"):

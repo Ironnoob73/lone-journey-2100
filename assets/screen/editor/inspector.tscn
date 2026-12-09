@@ -34,7 +34,6 @@ size_flags_horizontal = 3
 
 [node name="Name" type="LineEdit" parent="ObjInfo/Texts" unique_id=1657680267]
 layout_mode = 2
-focus_behavior_recursive = 2
 
 [node name="Class" type="Label" parent="ObjInfo/Texts" unique_id=103155678]
 layout_mode = 2

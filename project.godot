@@ -23,6 +23,10 @@ boot_splash/bg_color=Color(0, 0, 0, 0)
 boot_splash/show_image=false
 config/icon="uid://cpg0y13jvoyyj"
 
+[autoload]
+
+Global="*uid://1pv1cnhtfpvc"
+
 [display]
 
 window/size/borderless=true
@@ -134,18 +138,31 @@ locale/translations=PackedStringArray("res://language/en_us.po", "res://language
 [layer_names]
 
 3d_render/layer_1="Main"
-3d_render/layer_5="EditorMultiBlockLayer"
-3d_render/layer_6="EditorSingleBlockLayer"
-3d_render/layer_7="EditorBuildingLayer"
-3d_render/layer_8="EditorDecoLayer"
-3d_render/layer_9="EditorEventLayer"
-3d_render/layer_10="EditorAreaLayer"
-3d_render/layer_11="EditorGroundLayer"
+3d_render/layer_2="Building"
+3d_render/layer_3="Player"
+3d_render/layer_4="Event"
+3d_render/layer_5="EditorElement"
+3d_render/layer_6="EditorYLimit"
+3d_render/layer_7="EditorMultiBlockLayer"
+3d_render/layer_8="EditorSingleBlockLayer"
+3d_render/layer_9="EditorBuildingLayer"
+3d_render/layer_10="EditorDecoLayer"
+3d_render/layer_11="EditorEventLayer"
+3d_render/layer_12="EditorAreaLayer"
+3d_render/layer_13="EditorGroundLayer"
 3d_physics/layer_1="Main"
 3d_physics/layer_2="Building"
 3d_physics/layer_3="Player"
 3d_physics/layer_4="Event"
-3d_physics/layer_5="EditorYLimit"
+3d_physics/layer_5="EditorElement"
+3d_physics/layer_6="EditorYLimit"
+3d_physics/layer_7="EditorMultiBlockLayer"
+3d_physics/layer_8="EditorSingleBlockLayer"
+3d_physics/layer_9="EditorBuildingLayer"
+3d_physics/layer_10="EditorDecoLayer"
+3d_physics/layer_11="EditorEventLayer"
+3d_physics/layer_12="EditorAreaLayer"
+3d_physics/layer_13="EditorGroundLayer"
 
 [physics]
 

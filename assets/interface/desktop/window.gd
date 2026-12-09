@@ -21,7 +21,11 @@ extends PlayerController
 
 @onready var maxinum_button: Button = $OutBorder/WindowBase/Border/VBox/TitleBar/MaxinumButton
 
-@onready var texture_rect: TextureRect = $OutBorder/WindowBase/Border/VBox/TextureRect
+@onready var desktop_viewport_container: TextureRect = $OutBorder/WindowBase/Border/VBox/Viewport
+
+@onready var viewport_overlay: TextureRect = $OutBorder/WindowBase/Border/VBox/Viewport/Overlay
+@onready var viewport_over_viewport: SubViewport = $OutBorder/WindowBase/Border/VBox/Viewport/Overlay/Viewport
+@onready var viewport_over_cam: Camera3D = $OutBorder/WindowBase/Border/VBox/Viewport/Overlay/Viewport/Camera
 
 var is_focus: bool
 var is_dragging: Control
@@ -31,8 +35,9 @@ var mouse_start_drag_position: Vector2i
 var window_size_before: Vector2i
 var window_pos_before: Vector2i
 
+
 func _ready() -> void:
-	camera = texture_rect
+	viewport_container = desktop_viewport_container
 	
 	get_window().borderless = true
 	get_window().min_size = Vector2i(160, 90)
@@ -54,7 +59,7 @@ func _ready() -> void:
 	resizer_top_left.add_to_group("resizer_up")
 	resizer_top_right.add_to_group("resizer_right")
 	resizer_top_right.add_to_group("resizer_up")
-
+	
 
 func _process(_delta: float) -> void:
 	if is_dragging != null:
@@ -72,7 +77,19 @@ func _process(_delta: float) -> void:
 				get_window().position.y = start_drag_position.y + (DisplayServer.mouse_get_position().y - mouse_start_drag_position.y)
 		if is_dragging.is_in_group("resizer_down"):
 			get_window().size.y = window_size_before.y + (DisplayServer.mouse_get_position().y - mouse_start_drag_position.y)
-
+	
+	#if viewport_overlay.visible:
+	#	viewport_over_viewport.size = viewport_overlay.size
+	
+	
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if viewport_overlay.visible:
+		viewport_over_viewport.size = viewport_overlay.size
+		if Global.editor_interface:
+			viewport_over_cam.global_rotation = Global.editor_interface.viewport.camera.global_rotation
+			viewport_over_cam.global_position = Global.editor_interface.viewport.camera.global_position
+	
 
 func _on_title_bar_drag_input(event: InputEvent) -> void:
 	drag_process(event, title_drag_bar)
@@ -162,3 +179,10 @@ func swithc_window_maximized() -> void:
 		get_window().position = window_pos_before
 		resizer_base.show()
 		resizer_top_base.show()
+
+
+func switch_overlay_viewport(switch: bool) -> void:
+	if switch:
+		viewport_overlay.show()
+	else:
+		viewport_overlay.hide()

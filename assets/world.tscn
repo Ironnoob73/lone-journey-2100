@@ -26,6 +26,7 @@ environment = SubResource("Environment_7mp4u")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=116122720]
 transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.4330127, 0.75, 0, 0, 0)
+layers = 16321
 shadow_enabled = true
 
 [node name="Demo" parent="." unique_id=922176600 instance=ExtResource("3_3qq62")]

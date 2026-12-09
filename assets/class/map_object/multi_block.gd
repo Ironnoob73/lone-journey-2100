@@ -47,6 +47,8 @@ func set_size(value: Vector3i) -> void:
 	var mesh_instance: MeshInstance3D = MeshInstance3D.new()
 	var box_mesh: BoxMesh = BoxMesh.new()
 	box_mesh.size = value
+	mesh_instance.set_layer_mask_value(Layer3DName.MAIN, false)
+	mesh_instance.set_layer_mask_value(Layer3DName.EDITOR_MULTI_BLOCK, true)
 	mesh_instance.mesh = box_mesh
 	collision.add_child(mesh_instance)
 		

@@ -28,9 +28,11 @@ var mouse_cursor_depth_offset: float = 0.01
 
 var is_running: bool = false
 
-signal on_running
 
+signal on_running
+signal switch_overlay_viewport(switch: bool)
 signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
+
 
 func _ready() -> void:
 	# Mesh Generator by Deepseek V4.1-1017
@@ -61,24 +63,25 @@ func _process(delta: float) -> void:
 	viewport.camera.position.y = viewport.camera.size * sin(- viewport.camera.rotation.x)
 	viewport.camera.position.z = viewport.camera.size * cos(viewport.camera.rotation.x)
 	
-	viewport.marker.rotation.y += (
-			Input.get_action_strength("perspective_right")
-			- Input.get_action_strength("perspective_left")) * delta
-	viewport.camera.size += (
-			Input.get_action_strength("perspective_down")
-			- Input.get_action_strength("perspective_up")) * delta * 5
+	if Global.viewport_has_focus():
+		viewport.marker.rotation.y += (
+				Input.get_action_strength("perspective_right")
+				- Input.get_action_strength("perspective_left")) * delta
+		viewport.camera.size += (
+				Input.get_action_strength("perspective_down")
+				- Input.get_action_strength("perspective_up")) * delta * 5
 				
-	viewport.marker.global_position += (
-			(viewport.camera.global_position.direction_to(viewport.marker.global_position)
-					* Vector3(1, 0, 1)
-			).normalized() * Input.get_axis("ui_down", "ui_up") +
-			(viewport.camera.global_position.direction_to(viewport.marker.global_position)
-					* Vector3(1, 0, 1)).rotated(Vector3(0, 1, 0), deg_to_rad(90)
-			).normalized() * Input.get_axis("ui_right", "ui_left") +
-			Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
-		) * delta * 5
+		viewport.marker.global_position += (
+				(viewport.camera.global_position.direction_to(viewport.marker.global_position)
+						* Vector3(1, 0, 1)
+				).normalized() * Input.get_axis("ui_down", "ui_up") +
+				(viewport.camera.global_position.direction_to(viewport.marker.global_position)
+						* Vector3(1, 0, 1)).rotated(Vector3(0, 1, 0), deg_to_rad(90)
+				).normalized() * Input.get_axis("ui_right", "ui_left") +
+				Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
+			) * delta * 5
 	
-	if viewport.use_mouse_input:
+	if viewport.use_mouse_input and Global.viewport_has_focus():
 		preview.global_position = round(viewport.cursor.global_position + (viewport.ray_cast.get_collision_point().direction_to(camera.global_position) * mouse_cursor_depth_offset))
 	else:
 		preview.global_position = round(viewport.marker.global_position)
@@ -86,7 +89,7 @@ func _process(delta: float) -> void:
 	
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and Global.viewport_has_focus():
 		var mouse_button: InputEventMouseButton = event
 		if mouse_button.button_index == MouseButton.MOUSE_BUTTON_LEFT and mouse_button.pressed:
 			if get_viewport().gui_get_hovered_control() == viewport_mouse_input:
@@ -140,14 +143,28 @@ func _on_inspector_expand_pressed() -> void:
 
 
 func _on_palette_do_limit_y(toggle: bool) -> void:
-	viewport.ray_cast.set_collision_mask_value(1, not toggle)
-	viewport.ray_cast.set_collision_mask_value(5, toggle)
+	viewport.ray_cast.set_collision_mask_value(Layer3DName.MAIN, not toggle)
+	viewport.ray_cast.set_collision_mask_value(Layer3DName.EDITOR_Y_LIMIT, toggle)
 	mouse_cursor_depth_offset = 0.01 if toggle else mouse_cursor_depth_match_mode(palette.mode)
 	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == "pickaxe"
 
 
 func _on_palette_limited_y_level(value: int) -> void:
 	y_level_limit.position.y = value - 0.5
+
+
+func _on_palette_layer_switch(layer_n: String) -> void:
+	var off_bool: bool = layer_n == "none"
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_MULTI_BLOCK, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_SINGLE_BLOCK, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_BUILDING, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_DECO, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_EVENT, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_AREA, off_bool)
+	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_GROUND, off_bool)
+	if not off_bool:
+		viewport.camera.set_cull_mask_value(Layer3DName.match_editor_layer(layer_n), true)
+	switch_overlay_viewport.emit(not off_bool)
 
 
 func _on_palette_mode_switch(mode_name: String) -> void:

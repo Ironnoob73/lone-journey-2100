@@ -1,7 +1,7 @@
 class_name TouchScreenController
 extends PlayerController
 
-@onready var touch_screen_cam: TextureRect = $VBoxContainer/TouchScreenCam
+@onready var touch_screen_viewport_container: TextureRect = $VBoxContainer/TouchScreenCam
 @onready var touch_position: TextureRect = $TouchPosition
 @onready var touch_screen_cam_control: TouchScreenButton = $VBoxContainer/TouchScreenCam/TouchScreenCamControl
 var touch_cam_index: int = -1
@@ -11,7 +11,7 @@ var knob_finger_index: int = -1
 var knob_drag_from: Vector2
 
 func _ready() -> void:
-	camera = touch_screen_cam
+	viewport_container = touch_screen_viewport_container
 
 func set_player(gived_player: Player) -> void:
 	super.set_player(gived_player)
@@ -56,7 +56,7 @@ func _input(event: InputEvent) -> void:
 			touch_position.position = drag_event.position - (touch_position.size / 2)
 		
 func _physics_process(_delta: float) -> void:
-	player.cam_viewport.size = touch_screen_cam.size
-	touch_screen_cam_control.global_position = camera.global_position + (camera.size / 2)
+	player.cam_viewport.size = viewport_container.size
+	touch_screen_cam_control.global_position = viewport_container.global_position + (viewport_container.size / 2)
 	var touch_cam_area: RectangleShape2D = touch_screen_cam_control.shape
-	touch_cam_area.size = touch_screen_cam.size
+	touch_cam_area.size = viewport_container.size

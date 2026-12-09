@@ -14,6 +14,7 @@ var perspective_from: Vector2
 
 var use_mouse_input: bool = false
 
+
 func _ready() -> void:
 	camera.size = 10
 

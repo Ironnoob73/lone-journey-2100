@@ -65,6 +65,8 @@ func switch_layer() -> void:
 			layer = "area"
 		ground_layer_button:
 			layer = "ground"
+		_:
+			layer = "none"
 	layer_switch.emit(layer)
 
 func switch_mode() -> void:

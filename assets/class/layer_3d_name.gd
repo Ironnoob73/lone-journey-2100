@@ -1,0 +1,36 @@
+class_name Layer3DName
+extends Node
+
+const MAIN: int = 1
+const BUILDING: int = 2
+const PLAYER: int = 3
+const EVENT: int = 4
+
+const EDITOR_ELEMENT: int = 5
+const EDITOR_Y_LIMIT: int = 6
+
+const EDITOR_MULTI_BLOCK: int = 7
+const EDITOR_SINGLE_BLOCK: int = 8
+const EDITOR_BUILDING: int = 9
+const EDITOR_DECO: int = 10
+const EDITOR_EVENT: int = 11
+const EDITOR_AREA: int = 12
+const EDITOR_GROUND: int = 13
+
+static func match_editor_layer(layer_name: String) -> int:
+	match layer_name:
+		"multi_block":
+			return EDITOR_MULTI_BLOCK
+		"single_block":
+			return EDITOR_SINGLE_BLOCK
+		"building":
+			return EDITOR_BUILDING
+		"deco":
+			return EDITOR_DECO
+		"event":
+			return EDITOR_EVENT
+		"area":
+			return EDITOR_AREA
+		"ground":
+			return EDITOR_GROUND
+	return 0
