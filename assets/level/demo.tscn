@@ -25,11 +25,14 @@ size = Vector3(12, 5, 1)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2017533570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+layers = 4099
 material_override = SubResource("StandardMaterial3D_lmc5n")
 use_collision = true
+collision_layer = 4099
 size = Vector3(100, 0.5, 100)
 
 [node name="SidePlatArea" type="Area3D" parent="." unique_id=240437490]
+collision_layer = 2049
 script = ExtResource("1_lmc5n")
 teleport_to = Vector3(nan, nan, 0)
 camera_angle = 0.0
@@ -47,16 +50,24 @@ shape = SubResource("BoxShape3D_3xd07")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=494069647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+layers = 131
 use_collision = true
+collision_layer = 131
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1553810601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
+layers = 131
 use_collision = true
+collision_layer = 131
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=343222692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
+layers = 131
 use_collision = true
+collision_layer = 131
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1715595362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+layers = 131
 use_collision = true
+collision_layer = 131

@@ -14,6 +14,9 @@ extends VBoxContainer
 @onready var area_layer_button: Button = $LayerBar/AreaLayer
 @onready var ground_layer_button: Button = $LayerBar/GroundLayer
 
+@onready var always_use_cursor: Button = $ToolBar/AlwaysUseCursor
+@onready var use_other_layer_collision: Button = $ToolBar/UseOtherLayerCollision
+
 @onready var hammer_button: Button = $ToolBar/Hammer
 @onready var pickaxe_button: Button = $ToolBar/Pickaxe
 @onready var brush_button: Button = $ToolBar/Brush

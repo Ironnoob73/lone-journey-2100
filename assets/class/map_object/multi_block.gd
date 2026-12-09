@@ -15,6 +15,8 @@ var collision: CollisionShape3D
 
 func _ready() -> void:
 	refresh()
+	set_collision_layer_value(Layer3DName.BUILDING, true)
+	set_collision_layer_value(Layer3DName.EDITOR_MULTI_BLOCK, true)
 
 
 func refresh() -> void:
@@ -47,7 +49,7 @@ func set_size(value: Vector3i) -> void:
 	var mesh_instance: MeshInstance3D = MeshInstance3D.new()
 	var box_mesh: BoxMesh = BoxMesh.new()
 	box_mesh.size = value
-	mesh_instance.set_layer_mask_value(Layer3DName.MAIN, false)
+	mesh_instance.set_layer_mask_value(Layer3DName.BUILDING, true)
 	mesh_instance.set_layer_mask_value(Layer3DName.EDITOR_MULTI_BLOCK, true)
 	mesh_instance.mesh = box_mesh
 	collision.add_child(mesh_instance)

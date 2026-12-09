@@ -20,6 +20,7 @@ extends VBoxContainer
 @onready var cursor: MeshInstance3D = $SubViewport/Cursor
 
 @onready var y_level_limit: StaticBody3D = $SubViewport/YLevelLimit
+@onready var y_level_grid: MeshInstance3D = $SubViewport/YLevelLimit/Grid
 
 var _palette_expanded: bool = true
 var _inspector_expanded: bool = false
@@ -36,9 +37,11 @@ signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
 
 func _ready() -> void:
 	# Mesh Generator by Deepseek V4.1-1017
-	var mesh := ArrayMesh.new()
+	
+	# Preview Outline
+	var outline_mesh := ArrayMesh.new()
 	var vertices := PackedVector3Array()
-	var corners := [
+	var outline_corners := [
 		Vector3(-0.5, -0.5, -0.5), Vector3(0.5, -0.5, -0.5),
 		Vector3(0.5, -0.5, 0.5), Vector3(-0.5, -0.5, 0.5),
 		Vector3(-0.5, 0.5, -0.5), Vector3(0.5, 0.5, -0.5),
@@ -49,14 +52,37 @@ func _ready() -> void:
 		[0, 4], [1, 5], [2, 6], [3, 7],
 	]
 	for edge in edges:
-		vertices.append(corners[edge[0]])
-		vertices.append(corners[edge[1]])
+		vertices.append(outline_corners[edge[0]])
+		vertices.append(outline_corners[edge[1]])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
+	outline_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
 	
-	preview_outline.mesh = mesh
+	preview_outline.mesh = outline_mesh
+	
+	# Y Level Grid
+	var grid_mesh := ImmediateMesh.new()
+	grid_mesh.surface_begin(Mesh.PRIMITIVE_LINES, null)
+	var y := palette.current_y_level
+	var width: int = 15
+	var depth: int = 15
+	for x in width + 1:
+		grid_mesh.surface_add_vertex(Vector3(float(x), y, 0.0))
+		grid_mesh.surface_add_vertex(Vector3(float(x), y, float(depth)))
+	for z in depth + 1:
+		grid_mesh.surface_add_vertex(Vector3(0.0, y, float(z)))
+		grid_mesh.surface_add_vertex(Vector3(float(width), y, float(z)))
+	# 当前层外框。
+	var grid_corners := [
+		Vector3(0.0, y, 0.0), Vector3(float(width), y, 0.0),
+		Vector3(float(width), y, float(depth)), Vector3(0.0, y, float(depth)),
+	]
+	for i in 4:
+		grid_mesh.surface_add_vertex(grid_corners[i])
+		grid_mesh.surface_add_vertex(grid_corners[(i + 1) % 4])
+	grid_mesh.surface_end()
+	y_level_grid.mesh = grid_mesh
 
 
 func _process(delta: float) -> void:
@@ -81,15 +107,16 @@ func _process(delta: float) -> void:
 				Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
 			) * delta * 5
 	
-	if viewport.use_mouse_input and Global.viewport_has_focus():
+	if palette.always_use_cursor.button_pressed:
 		preview.global_position = round(viewport.cursor.global_position + (viewport.ray_cast.get_collision_point().direction_to(camera.global_position) * mouse_cursor_depth_offset))
 	else:
 		preview.global_position = round(viewport.marker.global_position)
 	cursor.global_position = viewport.marker.global_position
-	
+	y_level_limit.position.x = preview.position.x
+	y_level_limit.position.z = preview.position.z
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and Global.viewport_has_focus():
+	if event is InputEventMouseButton:
 		var mouse_button: InputEventMouseButton = event
 		if mouse_button.button_index == MouseButton.MOUSE_BUTTON_LEFT and mouse_button.pressed:
 			if get_viewport().gui_get_hovered_control() == viewport_mouse_input:
@@ -143,7 +170,7 @@ func _on_inspector_expand_pressed() -> void:
 
 
 func _on_palette_do_limit_y(toggle: bool) -> void:
-	viewport.ray_cast.set_collision_mask_value(Layer3DName.MAIN, not toggle)
+	y_level_limit.visible = toggle
 	viewport.ray_cast.set_collision_mask_value(Layer3DName.EDITOR_Y_LIMIT, toggle)
 	mouse_cursor_depth_offset = 0.01 if toggle else mouse_cursor_depth_match_mode(palette.mode)
 	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == "pickaxe"
@@ -154,24 +181,20 @@ func _on_palette_limited_y_level(value: int) -> void:
 
 
 func _on_palette_layer_switch(layer_n: String) -> void:
-	var off_bool: bool = layer_n == "none"
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_MULTI_BLOCK, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_SINGLE_BLOCK, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_BUILDING, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_DECO, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_EVENT, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_AREA, off_bool)
-	viewport.camera.set_cull_mask_value(Layer3DName.EDITOR_GROUND, off_bool)
+	var off_bool: bool = layer_n == "none" or palette.use_other_layer_collision.button_pressed
+	for i in Layer3DName.GAME_SCOPE:
+		viewport.camera.set_cull_mask_value(i, off_bool)
+		viewport.ray_cast.set_collision_mask_value(i, off_bool)
+	for i in Layer3DName.EDITOR_SCOPE:
+		viewport.camera.set_cull_mask_value(i, off_bool)
+		viewport.ray_cast.set_collision_mask_value(i, off_bool)
 	if not off_bool:
 		viewport.camera.set_cull_mask_value(Layer3DName.match_editor_layer(layer_n), true)
+		viewport.ray_cast.set_collision_mask_value(Layer3DName.match_editor_layer(layer_n), true)
 	switch_overlay_viewport.emit(not off_bool)
 
 
 func _on_palette_mode_switch(mode_name: String) -> void:
-	if viewport.ray_cast.get_collision_mask_value(5):
-		mouse_cursor_depth_offset = 0.01
-		viewport.ray_cast.hit_from_inside = false
-		return
 	mouse_cursor_depth_offset = mouse_cursor_depth_match_mode(mode_name)
 	viewport.ray_cast.hit_from_inside = mode_name == "pickaxe"
 

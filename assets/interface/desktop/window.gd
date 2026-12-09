@@ -78,12 +78,6 @@ func _process(_delta: float) -> void:
 		if is_dragging.is_in_group("resizer_down"):
 			get_window().size.y = window_size_before.y + (DisplayServer.mouse_get_position().y - mouse_start_drag_position.y)
 	
-	#if viewport_overlay.visible:
-	#	viewport_over_viewport.size = viewport_overlay.size
-	
-	
-func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
 	if viewport_overlay.visible:
 		viewport_over_viewport.size = viewport_overlay.size
 		if Global.editor_interface:

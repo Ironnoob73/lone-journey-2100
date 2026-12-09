@@ -196,7 +196,7 @@ texture = SubResource("ViewportTexture_3xd07")
 transparent_bg = true
 
 [node name="Camera" type="Camera3D" parent="OutBorder/WindowBase/Border/VBox/Viewport/Overlay/Viewport" unique_id=259020630]
-cull_mask = 8128
+cull_mask = 8176
 
 [connection signal="gui_input" from="ResizerH/ResizerVL/ResizerLU" to="." method="_on_left_up_resizer_drag_input"]
 [connection signal="gui_input" from="ResizerH/ResizerVL/ResizerL" to="." method="_on_left_resizer_drag_input"]

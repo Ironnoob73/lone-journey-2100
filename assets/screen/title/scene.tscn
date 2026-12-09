@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://cakx1cnn8euwr" path="res://resources/materials/up_anim_background.tres" id="1_tjpkd"]
 [ext_resource type="Script" uid="uid://d0e0magrqawv0" path="res://assets/screen/title/scene.gd" id="2_v00i6"]
+[ext_resource type="Texture2D" uid="uid://5jm46uqdmy46" path="res://assets/screen/title/title.png" id="3_0fxx6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aajna"]
 shader = ExtResource("1_tjpkd")
@@ -40,11 +41,11 @@ offset_bottom = 173.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="List" unique_id=150164107]
+[node name="Title" type="TextureRect" parent="List" unique_id=603287528]
 layout_mode = 2
-theme_override_constants/outline_size = 9
-theme_override_font_sizes/font_size = 128
-text = "game.name"
+offset_transform_enabled = true
+texture = ExtResource("3_0fxx6")
+stretch_mode = 2
 
 [node name="InfoLabel" type="Label" parent="List" unique_id=2130243505]
 layout_mode = 2

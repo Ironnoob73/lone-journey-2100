@@ -46,7 +46,9 @@ func set_single_block(pos: Vector3i) -> void:
 	var block: CSGBox3D = CSGBox3D.new()
 	block.use_collision = true
 	block.position = pos
-	block.set_layer_mask_value(Layer3DName.MAIN, false)
+	block.set_layer_mask_value(Layer3DName.BUILDING, true)
+	block.set_collision_layer_value(Layer3DName.BUILDING, true)
 	block.set_layer_mask_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
+	block.set_collision_layer_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
 	demo.add_child(block)
 	
