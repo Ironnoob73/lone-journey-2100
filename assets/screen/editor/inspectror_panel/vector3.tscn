@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://d08thjag1js4u"]
+
+[ext_resource type="Script" uid="uid://doidd7nuupnkw" path="res://assets/screen/editor/inspectror_panel/vector_3.gd" id="1_mqwqf"]
+
+[node name="Vec3Editor" type="VBoxContainer" unique_id=1713756001]
+script = ExtResource("1_mqwqf")
+
+[node name="Title" type="Label" parent="." unique_id=928745086]
+layout_mode = 2
+
+[node name="XSpin" type="SpinBox" parent="." unique_id=1281594033]
+layout_mode = 2
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "X:"
+
+[node name="YSpin" type="SpinBox" parent="." unique_id=1070985026]
+layout_mode = 2
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "Y:"
+
+[node name="ZSpin" type="SpinBox" parent="." unique_id=553251326]
+layout_mode = 2
+rounded = true
+allow_greater = true
+allow_lesser = true
+prefix = "Z:"
+
+[connection signal="value_changed" from="XSpin" to="." method="_on_value_changed"]
+[connection signal="value_changed" from="YSpin" to="." method="_on_value_changed"]
+[connection signal="value_changed" from="ZSpin" to="." method="_on_value_changed"]

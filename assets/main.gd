@@ -101,11 +101,19 @@ func on_editor_project_run() -> void:
 	Global.world.add_player()
 	Global.world.player.viewport.camera.global_transform = Global.editor_interface.viewport.camera.global_transform
 	Global.interface.set_player(Global.world.player)
+	Global.editor_interface.viewport.process_mode = Node.PROCESS_MODE_DISABLED
+	if Global.interface is DesktopController:
+		var desktop_interface: DesktopController = Global.interface
+		desktop_interface.viewport_overlay.hide()
 	hud_screen.show_anim()
 
 func on_editor_project_run_end() -> void:
 	Global.editor_interface.viewport.camera.global_transform = Global.world.player.viewport.camera.global_transform
+	Global.editor_interface.viewport.process_mode = Node.PROCESS_MODE_INHERIT
 	Global.interface.set_editor(Global.editor_interface)
 	Global.world.remove_player()
+	if Global.interface is DesktopController:
+		var desktop_interface: DesktopController = Global.interface
+		desktop_interface.viewport_overlay.show()
 	hud_screen.hide_anim()
 	Global.editor_interface.on_run_ending()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7m314bjegyfg"]
 
 [ext_resource type="Script" uid="uid://cquvgri310vml" path="res://assets/screen/editor/inspector.gd" id="1_nbl56"]
+[ext_resource type="PackedScene" uid="uid://d08thjag1js4u" path="res://assets/screen/editor/inspectror_panel/vector3.tscn" id="2_wmrvx"]
 
 [sub_resource type="Gradient" id="Gradient_mbwgx"]
 
@@ -25,6 +26,7 @@ autowrap_mode = 2
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="ObjInfo" unique_id=1356508670]
+visible = false
 layout_mode = 2
 texture = SubResource("GradientTexture2D_3xd07")
 
@@ -40,13 +42,20 @@ layout_mode = 2
 size_flags_horizontal = 3
 autowrap_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=56408626]
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=56408626]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=353227729]
+[node name="Margin" type="MarginContainer" parent="Scroll" unique_id=353227729]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="PropertiesList" type="VBoxContainer" parent="Scroll/Margin" unique_id=1711537709]
+layout_mode = 2
+
+[node name="Position" parent="Scroll/Margin/PropertiesList" unique_id=1713756001 instance=ExtResource("2_wmrvx")]
+layout_mode = 2
+panel_title = "Position:"
 
 [connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]

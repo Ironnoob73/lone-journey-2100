@@ -18,6 +18,7 @@ extends VBoxContainer
 @onready var preview: MeshInstance3D = $SubViewport/Preview
 @onready var preview_outline: MeshInstance3D = $SubViewport/Preview/Outline
 @onready var cursor: MeshInstance3D = $SubViewport/Cursor
+@onready var cursor_area: Area3D = $SubViewport/Preview/Area
 
 @onready var y_level_limit: StaticBody3D = $SubViewport/YLevelLimit
 @onready var y_level_grid: MeshInstance3D = $SubViewport/YLevelLimit/Grid
@@ -89,7 +90,7 @@ func _process(delta: float) -> void:
 	viewport.camera.position.y = viewport.camera.size * sin(- viewport.camera.rotation.x)
 	viewport.camera.position.z = viewport.camera.size * cos(viewport.camera.rotation.x)
 	
-	if Global.viewport_has_focus():
+	if Global.viewport_has_focus() or get_viewport().gui_get_focus_owner() == null:
 		viewport.marker.rotation.y += (
 				Input.get_action_strength("perspective_right")
 				- Input.get_action_strength("perspective_left")) * delta
@@ -107,13 +108,14 @@ func _process(delta: float) -> void:
 				Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
 			) * delta * 5
 	
-	if palette.always_use_cursor.button_pressed:
+	if palette.always_use_cursor.button_pressed and viewport.ray_cast.is_colliding():
 		preview.global_position = round(viewport.cursor.global_position + (viewport.ray_cast.get_collision_point().direction_to(camera.global_position) * mouse_cursor_depth_offset))
 	else:
 		preview.global_position = round(viewport.marker.global_position)
 	cursor.global_position = viewport.marker.global_position
 	y_level_limit.position.x = preview.position.x
 	y_level_limit.position.z = preview.position.z
+
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -214,13 +216,19 @@ func mouse_cursor_depth_match_mode(mode_name) -> float:
 
 
 func click_on_obj() -> void:
+	var obj: Node3D = null
+	if viewport.ray_cast.is_colliding() and palette.always_use_cursor.button_pressed:
+		obj = viewport.ray_cast.get_collider()
+	elif cursor_area.has_overlapping_bodies():
+		obj = ExtendedMath.area_get_nearest_obj(cursor_area, cursor_area.get_overlapping_bodies())
+	
 	match palette.mode:
 		"hammer":
-			operate_object.emit(palette.layer, viewport.ray_cast.get_collider(), Vector3i(preview.global_position), "set")
+			operate_object.emit(palette.layer, obj, Vector3i(preview.global_position), "set")
 		"pickaxe":
-			operate_object.emit(palette.layer, viewport.ray_cast.get_collider(), Vector3i(preview.global_position), "remove")
+			operate_object.emit(palette.layer, obj, Vector3i(preview.global_position), "remove")
 		"select":
-			inspector.select_an_object(viewport.ray_cast.get_collider())
+			inspector.select_an_object(obj)
 
 
 func on_run_ending() -> void:

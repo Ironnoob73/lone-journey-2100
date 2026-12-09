@@ -42,8 +42,9 @@ func _process(_delta: float) -> void:
 		viewport.camera.rotation.z = ExtendedMath.limited_lerpf(viewport.camera.rotation.z, 0, 0.1)
 	
 	# Character animation
-	look_at_direction.look_at(velocity + global_position, Vector3(0, 1, 0), true)
-	if not (velocity * Vector3(1, 0, 1)).is_equal_approx(Vector3.ZERO):
+	if not look_at_direction.global_position.is_equal_approx((velocity * Vector3(1, 0, 1)) + global_position):
+		look_at_direction.look_at((velocity * Vector3(1, 0, 1)) + global_position, Vector3(0, 1, 0), true)
+	if not (velocity * Vector3(1, 0, 1)).is_zero_approx():
 		character_mesh.global_rotation.y = lerp_angle(character_mesh.global_rotation.y, lerp_angle(look_at_direction.global_rotation.y, 0, 0.5) if side_scrolling_player_model_rotation else look_at_direction.global_rotation.y, 0.1)
 	character_mesh.walk = min((velocity * Vector3(1, 0, 1)).length(), 1)
 	character_mesh.vertical_movement = lerpf(character_mesh.vertical_movement, clamp(-1, velocity.y * 0.5, 1), 0.1)

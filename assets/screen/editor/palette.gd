@@ -21,7 +21,7 @@ extends VBoxContainer
 @onready var pickaxe_button: Button = $ToolBar/Pickaxe
 @onready var brush_button: Button = $ToolBar/Brush
 @onready var select_button: Button = $ToolBar/Select
-@onready var pick_button: Button = $PaletteMenu/Pick
+@onready var pick_button: Button = $ToolBar/Pick
 
 var layer_button_group: ButtonGroup
 var mode_button_group: ButtonGroup

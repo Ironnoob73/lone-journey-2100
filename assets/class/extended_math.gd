@@ -26,3 +26,14 @@ static func even_offset(value: int) -> float:
 	if value % 2 == 0:
 		return value + 0.5
 	return value
+
+
+static func area_get_nearest_obj(area: Area3D, bodies: Array[Node3D]) -> Node3D:
+	var distance: float = INF
+	var result: Node3D = null
+	for body in bodies:
+		if body.global_position.distance_to(area.global_position) < distance:
+			distance = body.global_position.distance_to(area.global_position)
+			result = body
+	return result
+	

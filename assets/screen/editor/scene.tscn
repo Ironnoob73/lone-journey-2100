@@ -14,6 +14,9 @@
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tcxth"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xd07"]
+size = Vector3(0.99, 0.99, 0.99)
+
 [sub_resource type="SphereMesh" id="SphereMesh_3xd07"]
 radius = 0.05
 height = 0.1
@@ -255,6 +258,11 @@ layers = 16
 material_override = ExtResource("6_mbwgx")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tcxth")
+
+[node name="Area" type="Area3D" parent="SubViewport/Preview" unique_id=1109457405]
+
+[node name="Col" type="CollisionShape3D" parent="SubViewport/Preview/Area" unique_id=1674568768]
+shape = SubResource("BoxShape3D_3xd07")
 
 [node name="Cursor" type="MeshInstance3D" parent="SubViewport" unique_id=1159379683]
 layers = 16
