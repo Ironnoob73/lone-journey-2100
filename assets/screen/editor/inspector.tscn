@@ -58,4 +58,8 @@ layout_mode = 2
 layout_mode = 2
 panel_title = "Position:"
 
+[node name="Size" parent="Scroll/Margin/PropertiesList" unique_id=1306002156 instance=ExtResource("2_wmrvx")]
+layout_mode = 2
+panel_title = "Size:"
+
 [connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]

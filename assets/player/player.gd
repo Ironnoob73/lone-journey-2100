@@ -29,17 +29,17 @@ var side_scrolling_player_model_rotation: bool = false
 
 func _process(_delta: float) -> void:
 	viewport.marker.global_rotation.y = lerp_angle(viewport.marker.global_rotation.y, global_rotation.y, 0.1)
-	if not is_zero_approx(viewport.camera.position.x):
-		viewport.camera.position.x = lerpf(viewport.camera.position.x, 0, 0.1)
-	viewport.camera.position.y = lerpf(viewport.camera.position.y, (viewport.camera.size if is_nan(camera_distance) else camera_distance) * (rad_to_deg(viewport.camera.rotation.x) / -30), 0.1)
-	viewport.camera.position.z = lerpf(viewport.camera.position.z, viewport.camera.size if is_nan(camera_distance) else camera_distance, 0.1)
+	if not is_zero_approx(viewport.camera_pos_marker.position.x):
+		viewport.camera_pos_marker.position.x = lerpf(viewport.camera_pos_marker.position.x, 0, 0.1)
+	viewport.camera_pos_marker.position.y = lerpf(viewport.camera_pos_marker.position.y, (viewport.camera.size if is_nan(camera_distance) else camera_distance) * (rad_to_deg(viewport.camera_pos_marker.rotation.x) / -30), 0.1)
+	viewport.camera_pos_marker.position.z = lerpf(viewport.camera_pos_marker.position.z, viewport.camera.size if is_nan(camera_distance) else camera_distance, 0.1)
 	
 	viewport.camera.v_offset = lerpf(viewport.camera.v_offset, camera_height, 0.1)
-	viewport.camera.rotation.x = ExtendedMath.limited_lerpf(viewport.camera.rotation.x, deg_to_rad(camera_angle), 0.1, 0.01)
-	if not is_zero_approx(viewport.camera.rotation.y):
-		viewport.camera.rotation.y = ExtendedMath.limited_lerpf(viewport.camera.rotation.y, 0, 0.1)
-	if not is_zero_approx(viewport.camera.rotation.z):
-		viewport.camera.rotation.z = ExtendedMath.limited_lerpf(viewport.camera.rotation.z, 0, 0.1)
+	viewport.camera_pos_marker.rotation.x = ExtendedMath.limited_lerpf(viewport.camera_pos_marker.rotation.x, deg_to_rad(camera_angle), 0.1, 0.01)
+	if not is_zero_approx(viewport.camera_pos_marker.rotation.y):
+		viewport.camera_pos_marker.rotation.y = ExtendedMath.limited_lerpf(viewport.camera_pos_marker.rotation.y, 0, 0.1)
+	if not is_zero_approx(viewport.camera_pos_marker.rotation.z):
+		viewport.camera_pos_marker.rotation.z = ExtendedMath.limited_lerpf(viewport.camera_pos_marker.rotation.z, 0, 0.1)
 	
 	# Character animation
 	if not look_at_direction.global_position.is_equal_approx((velocity * Vector3(1, 0, 1)) + global_position):

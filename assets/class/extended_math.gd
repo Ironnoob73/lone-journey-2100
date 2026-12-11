@@ -37,3 +37,8 @@ static func area_get_nearest_obj(area: Area3D, bodies: Array[Node3D]) -> Node3D:
 			result = body
 	return result
 	
+
+static func signal_disconnect_all(sig: Signal) -> void:
+	for connection: Dictionary in sig.get_connections():
+		var called: Callable = connection["callable"]
+		sig.disconnect(called)

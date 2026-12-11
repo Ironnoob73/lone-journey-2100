@@ -2,6 +2,7 @@ class_name GameViewport
 extends SubViewport
 
 @onready var marker: Marker3D = $CameraMarker
+@onready var camera_pos_marker: Marker3D = $CameraMarker/CameraPosMarker
 @onready var camera: Camera3D = $CameraMarker/Camera3D
 @onready var ray_cast: RayCast3D = $CameraMarker/Camera3D/RayCast3D
 @onready var cursor: MeshInstance3D = $CamCursor
@@ -17,6 +18,9 @@ var use_mouse_input: bool = false
 
 func _ready() -> void:
 	camera.size = 10
+
+func _process(_delta: float) -> void:
+	camera.global_transform = camera_pos_marker.global_transform
 
 
 func _physics_process(_delta: float) -> void:

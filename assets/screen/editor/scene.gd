@@ -87,8 +87,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	viewport.camera.position.y = viewport.camera.size * sin(- viewport.camera.rotation.x)
-	viewport.camera.position.z = viewport.camera.size * cos(viewport.camera.rotation.x)
+	viewport.camera_pos_marker.position.y = viewport.camera.size * sin(- viewport.camera_pos_marker.rotation.x)
+	viewport.camera_pos_marker.position.z = viewport.camera.size * cos(viewport.camera_pos_marker.rotation.x)
 	
 	if Global.viewport_has_focus() or get_viewport().gui_get_focus_owner() == null:
 		viewport.marker.rotation.y += (
@@ -99,10 +99,10 @@ func _process(delta: float) -> void:
 				- Input.get_action_strength("perspective_up")) * delta * 5
 				
 		viewport.marker.global_position += (
-				(viewport.camera.global_position.direction_to(viewport.marker.global_position)
+				(viewport.camera_pos_marker.global_position.direction_to(viewport.marker.global_position)
 						* Vector3(1, 0, 1)
 				).normalized() * Input.get_axis("ui_down", "ui_up") +
-				(viewport.camera.global_position.direction_to(viewport.marker.global_position)
+				(viewport.camera_pos_marker.global_position.direction_to(viewport.marker.global_position)
 						* Vector3(1, 0, 1)).rotated(Vector3(0, 1, 0), deg_to_rad(90)
 				).normalized() * Input.get_axis("ui_right", "ui_left") +
 				Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
@@ -204,7 +204,7 @@ func _on_palette_mode_switch(mode_name: String) -> void:
 func view_setup(pos: Vector2, not_init: bool = true) -> void:
 	if viewport.perspective_in_rotate:
 		viewport.marker.rotation.y = viewport.perspective_rad - deg_to_rad((pos.x if not_init else 0.0) - viewport.perspective_from.x)
-		viewport.camera.rotation.x = clamp(viewport.perspective_angle - deg_to_rad((pos.y if not_init else -30.0) - viewport.perspective_from.y), deg_to_rad(-90), deg_to_rad(90))
+		viewport.camera_pos_marker.rotation.x = clamp(viewport.perspective_angle - deg_to_rad((pos.y if not_init else -30.0) - viewport.perspective_from.y), deg_to_rad(-90), deg_to_rad(90))
 
 
 func mouse_cursor_depth_match_mode(mode_name) -> float:
@@ -243,7 +243,7 @@ func on_run_ending() -> void:
 	tween.parallel().tween_property(bottom_bar, "offset_transform_position_ratio:y", 0, bottom_bar.offset_transform_position_ratio.y * 0.1)
 	tween.parallel().tween_property(palette_panel, "offset_transform_position_ratio:x", 0 if _palette_expanded else -1, abs(palette_panel.offset_transform_position_ratio.x) * 0.1)
 	tween.parallel().tween_property(inspector_panel, "offset_transform_position_ratio:x", 0 if _inspector_expanded else 1, inspector_panel.offset_transform_position_ratio.x * 0.1)
-	tween.parallel().tween_property(viewport.camera, "position:x", 0, 0.1)
-	tween.parallel().tween_property(viewport.camera, "rotation:x", viewport.perspective_angle, 0.1)
-	tween.parallel().tween_property(viewport.camera, "rotation:y", 0, 0.1)
-	tween.parallel().tween_property(viewport.camera, "rotation:z", 0, 0.1)
+	tween.parallel().tween_property(viewport.camera_pos_marker, "position:x", 0, 0.1)
+	tween.parallel().tween_property(viewport.camera_pos_marker, "rotation:x", viewport.perspective_angle, 0.1)
+	tween.parallel().tween_property(viewport.camera_pos_marker, "rotation:y", 0, 0.1)
+	tween.parallel().tween_property(viewport.camera_pos_marker, "rotation:z", 0, 0.1)

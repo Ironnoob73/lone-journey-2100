@@ -30,5 +30,5 @@ func data(vec: Vector3) -> void:
 	z_spin.value = vec.z
 
 
-func _on_value_changed(value: float) -> void:
+func _on_value_changed(_value: float) -> void:
 	setting_vector.emit(Vector3(x_spin.value, y_spin.value, z_spin.value))

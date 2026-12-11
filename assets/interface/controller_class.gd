@@ -40,7 +40,7 @@ func _input(event: InputEvent) -> void:
 			viewport.perspective_size = viewport.camera.size
 		elif editor != null:
 			viewport.perspective_rad = viewport.marker.rotation.y
-			viewport.perspective_angle = viewport.camera.rotation.x
+			viewport.perspective_angle = viewport.camera_pos_marker.rotation.x
 	if event is InputEventMouseMotion and Input.is_action_pressed("perspective"):
 		if player != null:
 			player.tird_person_setup(get_global_mouse_position())

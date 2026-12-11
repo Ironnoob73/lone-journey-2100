@@ -4,8 +4,8 @@ extends StaticBody3D
 
 @export var size: Vector3i = Vector3(1, 1, 1):
 	set(value):
-		set_size(value)
 		size = value
+		set_size(value)
 
 @export_tool_button("Refresh") var refresh_button: Callable = refresh
 
