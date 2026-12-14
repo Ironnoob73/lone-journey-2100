@@ -125,6 +125,11 @@ func _input(event: InputEvent) -> void:
 				click_on_obj()
 	if event.is_action_pressed("left_click"):
 		click_on_obj()
+		
+	if event.is_action_pressed("ui_undo"):
+		Global.undo_redo.undo()
+	if event.is_action_pressed("ui_redo"):
+		Global.undo_redo.redo()
 
 
 func _on_run_pressed() -> void:

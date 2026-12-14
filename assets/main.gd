@@ -49,7 +49,7 @@ func world_loaded(scene: PackedScene) -> void:
 
 
 func open_editor() -> void:
-	loading_request("res://assets/screen/editor/scene.tscn")
+	loading_request("res://assets/screen/editor/_scene.tscn")
 	loading_screen.load_done.connect(editor_loaded)
 	
 	
@@ -99,7 +99,7 @@ func load_done() -> void:
 
 func on_editor_project_run() -> void:
 	Global.world.add_player()
-	Global.world.player.viewport.camera.global_transform = Global.editor_interface.viewport.camera.global_transform
+	Global.world.player.viewport.camera_pos_marker.global_transform = Global.editor_interface.viewport.camera.global_transform
 	Global.interface.set_player(Global.world.player)
 	Global.editor_interface.viewport.process_mode = Node.PROCESS_MODE_DISABLED
 	if Global.interface is DesktopController:
@@ -108,7 +108,7 @@ func on_editor_project_run() -> void:
 	hud_screen.show_anim()
 
 func on_editor_project_run_end() -> void:
-	Global.editor_interface.viewport.camera.global_transform = Global.world.player.viewport.camera.global_transform
+	Global.editor_interface.viewport.camera_pos_marker.global_transform = Global.world.player.viewport.camera.global_transform
 	Global.editor_interface.viewport.process_mode = Node.PROCESS_MODE_INHERIT
 	Global.interface.set_editor(Global.editor_interface)
 	Global.world.remove_player()

@@ -54,4 +54,3 @@ func _input(event: InputEvent) -> void:
 				viewport.camera.size = max(0.01, viewport.camera.size - 1)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				viewport.camera.size += 1
-		

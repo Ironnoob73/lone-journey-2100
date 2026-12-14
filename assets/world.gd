@@ -39,7 +39,11 @@ func operate_object_process(layer: String, obj: Node3D, pos: Vector3i, action: S
 func set_multi_block(pos: Vector3i) -> void:
 	var block: MultiBlock = MultiBlock.new()
 	block.position = pos
-	demo.add_child(block)
+	Global.undo_redo.create_action("set_multi_block")
+	Global.undo_redo.add_do_method(demo.add_child.bind(block))
+	Global.undo_redo.add_do_reference(block)
+	Global.undo_redo.add_undo_method(demo.remove_child.bind(block))
+	Global.undo_redo.commit_action()
 
 
 func set_single_block(pos: Vector3i) -> void:
