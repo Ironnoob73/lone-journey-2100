@@ -16,15 +16,22 @@ func _ready() -> void:
 	obj_info.hide()
 	scroll_container.hide()
 	
+
+func _on_name_text_submitted(new_text: String) -> void:
+	Global.undo_redo.create_action("set_obj_name")
+	Global.undo_redo.add_do_property(_selected_object, "name", new_text)
+	Global.undo_redo.add_do_method(refresh_panel)
+	Global.undo_redo.add_undo_property(_selected_object, "name", _selected_object.name)
+	Global.undo_redo.add_undo_method(refresh_panel)
+	Global.undo_redo.commit_action()
+	
 	
 func select_an_object(obj: Node3D) -> void:
 	ExtendedMath.signal_disconnect_all(position_panel.setting_vector)
 	ExtendedMath.signal_disconnect_all(size_panel.setting_vector)
 	
 	if not obj is Node3D:
-		no_obj_note.show()
-		obj_info.hide()
-		scroll_container.hide()
+		no_obj_select()
 		return
 		
 	no_obj_note.hide()
@@ -32,20 +39,54 @@ func select_an_object(obj: Node3D) -> void:
 	obj_info.show()
 	scroll_container.show()
 	
-	obj_name.text = obj.name
-	obj_class.text = obj.to_string().split(":")[1]
+	refresh_panel()
+
+
+func refresh_panel() -> void:
+	if _selected_object == null or not _selected_object.get_parent():
+		no_obj_select()
+		return
+		
+	obj_name.text = _selected_object.name
+	obj_class.text = _selected_object.to_string().split(":")[1]
+
+	position_panel.data(_selected_object.position)
+	if not position_panel.setting_vector.is_connected(move_object):
+		position_panel.setting_vector.connect(move_object)
 	
-	position_panel.data(obj.position)
-	position_panel.setting_vector.connect(obj.set_position)
-	
-	if obj is MultiBlock:
+	if _selected_object is MultiBlock:
 		size_panel.show()
-		var multi_block: MultiBlock = obj
+		var multi_block: MultiBlock = _selected_object
 		size_panel.data(multi_block.size)
-		size_panel.setting_vector.connect(func(size_in: Vector3)->void: multi_block.size = size_in)
+		if not size_panel.setting_vector.is_connected(set_object_size):
+			size_panel.setting_vector.connect(set_object_size)
 	else:
 		size_panel.hide()
 
 
-func _on_name_text_submitted(new_text: String) -> void:
-	_selected_object.name = new_text
+func no_obj_select() -> void:
+	no_obj_note.show()
+	obj_info.hide()
+	scroll_container.hide()
+
+
+func move_object(vec: Vector3) -> void:
+	if _selected_object == null or not _selected_object.get_parent():
+		refresh_panel()
+		return
+	Global.undo_redo.create_action("set_obj_pos")
+	Global.undo_redo.add_do_property(_selected_object, "position", vec)
+	Global.undo_redo.add_undo_property(_selected_object, "position", _selected_object.position)
+	Global.undo_redo.commit_action()
+	
+	
+func set_object_size(vec: Vector3) -> void:
+	if _selected_object == null or not _selected_object.get_parent():
+		refresh_panel()
+		return
+	Global.undo_redo.create_action("set_obj_size")
+	if _selected_object is MultiBlock:
+		var m_block: MultiBlock = _selected_object
+		Global.undo_redo.add_do_property(m_block, "size", vec)
+		Global.undo_redo.add_undo_property(m_block, "size", m_block.size)
+	Global.undo_redo.commit_action()

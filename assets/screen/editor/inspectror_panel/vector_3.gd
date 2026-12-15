@@ -9,6 +9,8 @@ extends VBoxContainer
 
 @export var panel_title: String = "":
 	set(string):
+		if string == null:
+			string = ""
 		panel_title = string
 		if Engine.is_editor_hint():
 			title.text = string
@@ -25,9 +27,15 @@ func set_title(string: String) -> void:
 
 
 func data(vec: Vector3) -> void:
-	x_spin.value = vec.x
-	y_spin.value = vec.y
-	z_spin.value = vec.z
+	x_spin.set_value_no_signal(vec.x)
+	if get_viewport().gui_get_focus_owner() == x_spin.get_line_edit():
+		x_spin.get_line_edit().text = str(vec.x)
+	y_spin.set_value_no_signal(vec.y)
+	if get_viewport().gui_get_focus_owner() == y_spin.get_line_edit():
+		y_spin.get_line_edit().text = str(vec.y)
+	z_spin.set_value_no_signal(vec.z)
+	if get_viewport().gui_get_focus_owner() == z_spin.get_line_edit():
+		z_spin.get_line_edit().text = str(vec.z)
 
 
 func _on_value_changed(_value: float) -> void:

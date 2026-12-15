@@ -126,10 +126,14 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_click"):
 		click_on_obj()
 		
-	if event.is_action_pressed("ui_undo"):
+	if event.is_action_released("ui_undo", true):
+		print("Undo ", Global.undo_redo.get_current_action_name())
 		Global.undo_redo.undo()
-	if event.is_action_pressed("ui_redo"):
+		inspector.refresh_panel()
+	if event.is_action_released("ui_redo", true):
 		Global.undo_redo.redo()
+		inspector.refresh_panel()
+		print("Redo ", Global.undo_redo.get_current_action_name())
 
 
 func _on_run_pressed() -> void:

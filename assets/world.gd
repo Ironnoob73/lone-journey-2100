@@ -26,14 +26,14 @@ func operate_object_process(layer: String, obj: Node3D, pos: Vector3i, action: S
 					set_multi_block(pos)
 				"remove":
 					if obj is MultiBlock:
-						obj.queue_free()
+						remove_obj(obj)
 		"single_block":
 			match action:
 				"set":
 					set_single_block(pos)
 				"remove":
 					if obj is CSGBox3D:
-						obj.queue_free()
+						remove_obj(obj)
 
 
 func set_multi_block(pos: Vector3i) -> void:
@@ -54,5 +54,16 @@ func set_single_block(pos: Vector3i) -> void:
 	block.set_collision_layer_value(Layer3DName.BUILDING, true)
 	block.set_layer_mask_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
 	block.set_collision_layer_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
-	demo.add_child(block)
+	Global.undo_redo.create_action("set_single_block")
+	Global.undo_redo.add_do_method(demo.add_child.bind(block))
+	Global.undo_redo.add_do_reference(block)
+	Global.undo_redo.add_undo_method(demo.remove_child.bind(block))
+	Global.undo_redo.commit_action()
 	
+
+func remove_obj(obj: Object) -> void:
+	Global.undo_redo.create_action("remove_multi_block")
+	Global.undo_redo.add_do_method(demo.remove_child.bind(obj))
+	Global.undo_redo.add_undo_method(demo.add_child.bind(obj))
+	Global.undo_redo.add_undo_reference(obj)
+	Global.undo_redo.commit_action()

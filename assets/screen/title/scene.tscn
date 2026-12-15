@@ -45,7 +45,7 @@ grow_vertical = 2
 layout_mode = 2
 offset_transform_enabled = true
 texture = ExtResource("3_0fxx6")
-stretch_mode = 2
+stretch_mode = 3
 
 [node name="InfoLabel" type="Label" parent="List" unique_id=2130243505]
 layout_mode = 2

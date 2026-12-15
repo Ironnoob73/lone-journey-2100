@@ -63,3 +63,5 @@ layout_mode = 2
 panel_title = "Size:"
 
 [connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]
+[connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Position" to="." method="refresh_panel"]
+[connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Size" to="." method="refresh_panel"]

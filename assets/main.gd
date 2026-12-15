@@ -82,9 +82,11 @@ func loading_request(path: String) -> void:
 	loading_screen.modulate.a = 0
 	if Global.interface is DesktopController:
 		var desktop_interface: DesktopController = Global.interface
-		desktop_interface.viewport_container.add_child(loading_screen)
+		if not loading_screen.get_parent():
+			desktop_interface.viewport_container.add_child(loading_screen)
 	else:
-		add_child(loading_screen)
+		if not loading_screen.get_parent():
+			add_child(loading_screen)
 	var alpha_tween: Tween = get_tree().create_tween()
 	alpha_tween.tween_property(loading_screen, "modulate:a", 1, 0.75)
 
