@@ -7,3 +7,37 @@ msgstr ""
 
 msgid "game.name"
 msgstr "Project: Ruinfall"
+
+#-----Editor-----#
+msgid "editor.files"
+msgstr "Files"
+
+msgid "editor.edit"
+msgstr "Edit"
+
+msgid "editor.edit.undo"
+msgstr "Undo"
+
+msgid "editor.edit.redo"
+msgstr "Redo"
+
+msgid "editor.scene"
+msgstr "Scene"
+
+msgid "editor.view"
+msgstr "View"
+
+msgid "editor.palette"
+msgstr "Palette"
+
+msgid "editor.properties"
+msgstr "Properties"
+
+msgid "editor.properties.no_obj"
+msgstr "Please select an object first."
+
+msgid "editor.properties.position"
+msgstr "Position:"
+
+msgid "editor.properties.size"
+msgstr "Size:"

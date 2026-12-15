@@ -2,6 +2,11 @@ class_name EditorMainInterface
 extends VBoxContainer
 
 @onready var tool_bar: PanelContainer = $ToolBar
+@onready var files_menu: MenuButton = $ToolBar/Top/Files
+@onready var edit_menu: MenuButton = $ToolBar/Top/Edit
+@onready var scene_menu: MenuButton = $ToolBar/Top/Scene
+@onready var view_menu: MenuButton = $ToolBar/Top/View
+
 @onready var bottom_bar: PanelContainer = $BottomBar
 
 @onready var palette_panel: Panel = $Main/PalettePanel
@@ -37,6 +42,9 @@ signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
 
 
 func _ready() -> void:
+	var edit_pop: PopupMenu= edit_menu.get_popup()
+	edit_pop.index_pressed.connect(_on_edit_menu_opt_pressed)
+	
 	# Mesh Generator by Deepseek V4.1-1017
 	
 	# Preview Outline
@@ -134,6 +142,16 @@ func _input(event: InputEvent) -> void:
 		Global.undo_redo.redo()
 		inspector.refresh_panel()
 		print("Redo ", Global.undo_redo.get_current_action_name())
+
+
+func _on_edit_menu_opt_pressed(index: int) -> void:
+	var pop: PopupMenu = edit_menu.get_popup()
+	match pop.get_item_text(index):
+		"editor.edit.undo":
+			Global.undo_redo.undo()
+		"editor.edit.redo":
+			Global.undo_redo.redo()
+	inspector.refresh_panel()
 
 
 func _on_run_pressed() -> void:

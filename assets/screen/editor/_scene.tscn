@@ -48,7 +48,7 @@ layout_mode = 2
 [node name="Files" type="MenuButton" parent="ToolBar/Top" unique_id=1182461188]
 layout_mode = 2
 focus_mode = 2
-text = "Files"
+text = "editor.files"
 switch_on_hover = true
 item_count = 8
 popup/item_0/text = "New Project"
@@ -73,12 +73,12 @@ popup/item_7/id = 7
 [node name="Edit" type="MenuButton" parent="ToolBar/Top" unique_id=1936644416]
 layout_mode = 2
 focus_mode = 2
-text = "Edit"
+text = "editor.edit"
 switch_on_hover = true
 item_count = 6
-popup/item_0/text = "Undo"
+popup/item_0/text = "editor.edit.undo"
 popup/item_0/id = 0
-popup/item_1/text = "Redo"
+popup/item_1/text = "editor.edit.redo"
 popup/item_1/id = 1
 popup/item_2/id = 2
 popup/item_2/disabled = true
@@ -94,7 +94,7 @@ popup/item_5/id = 5
 [node name="Scene" type="MenuButton" parent="ToolBar/Top" unique_id=1467150238]
 layout_mode = 2
 focus_mode = 2
-text = "Scene"
+text = "editor.scene"
 switch_on_hover = true
 item_count = 6
 popup/item_0/text = "Scene settings..."
@@ -111,9 +111,10 @@ popup/item_4/id = 4
 popup/item_5/text = "Save scene as..."
 popup/item_5/id = 5
 
-[node name="MenuButton" type="MenuButton" parent="ToolBar/Top" unique_id=801129928]
+[node name="View" type="MenuButton" parent="ToolBar/Top" unique_id=801129928]
 layout_mode = 2
-text = "View"
+text = "editor.view"
+switch_on_hover = true
 
 [node name="SpaceM" type="Control" parent="ToolBar/Top" unique_id=245387764]
 layout_mode = 2
@@ -146,7 +147,7 @@ grow_vertical = 2
 
 [node name="Title" type="Label" parent="Main/PalettePanel/VBox" unique_id=266558084]
 layout_mode = 2
-text = "Palette"
+text = "editor.palette"
 horizontal_alignment = 1
 
 [node name="Margin" type="MarginContainer" parent="Main/PalettePanel/VBox" unique_id=1295164535]
@@ -198,7 +199,7 @@ grow_vertical = 2
 
 [node name="Title" type="Label" parent="Main/InspectorPanel/Inspector" unique_id=60932492]
 layout_mode = 2
-text = "Properties"
+text = "editor.properties"
 horizontal_alignment = 1
 
 [node name="Margin" type="MarginContainer" parent="Main/InspectorPanel/Inspector" unique_id=333099101]

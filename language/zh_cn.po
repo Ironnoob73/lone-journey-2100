@@ -7,3 +7,37 @@ msgstr ""
 
 msgid "game.name"
 msgstr "墟落计划"
+
+#-----Editor-----#
+msgid "editor.files"
+msgstr "文件"
+
+msgid "editor.edit"
+msgstr "编辑"
+
+msgid "editor.edit.undo"
+msgstr "撤销"
+
+msgid "editor.edit.redo"
+msgstr "重做"
+
+msgid "editor.scene"
+msgstr "场景"
+
+msgid "editor.view"
+msgstr "视图"
+
+msgid "editor.palette"
+msgstr "调色盘"
+
+msgid "editor.properties"
+msgstr "属性"
+
+msgid "editor.properties.no_obj"
+msgstr "请先选择一个对象。"
+
+msgid "editor.properties.position"
+msgstr "位置："
+
+msgid "editor.properties.size"
+msgstr "尺寸："
