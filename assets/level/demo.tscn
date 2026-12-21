@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bquiv7sbxe6vg"]
 
 [ext_resource type="Script" uid="uid://mn2b0ew2p1ra" path="res://assets/class/game_func_area.gd" id="1_lmc5n"]
+[ext_resource type="Script" uid="uid://d1kqcstvpqq2v" path="res://assets/class/map_object/multi_block.gd" id="2_ulep8"]
 
 [sub_resource type="Gradient" id="Gradient_edm4k"]
 interpolation_mode = 1
@@ -71,3 +72,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 layers = 131
 use_collision = true
 collision_layer = 131
+
+[node name="MultiBlock" type="StaticBody3D" parent="." unique_id=947263974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+collision_layer = 67
+script = ExtResource("2_ulep8")
+size = Vector3i(2, 2, 1)
+metadata/_custom_type_script = "uid://d1kqcstvpqq2v"

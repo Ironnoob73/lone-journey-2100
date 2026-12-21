@@ -17,6 +17,12 @@ func _ready() -> void:
 	scroll_container.hide()
 	
 
+func _on_mb_add_tex_test_pressed() -> void:
+	if _selected_object is MultiBlock:
+		var m_block: MultiBlock = _selected_object
+		#m_block.set_tile_material(MultiBlock.Face.POS_Y, Vector2(0,0), preload("uid://rrwx7jdexeyt"))
+
+
 func _on_name_text_submitted(new_text: String) -> void:
 	Global.undo_redo.create_action("set_obj_name")
 	Global.undo_redo.add_do_property(_selected_object, "name", new_text)

@@ -62,6 +62,11 @@ panel_title = "editor.properties.position"
 layout_mode = 2
 panel_title = "editor.properties.size"
 
+[node name="MbAddTexTest" type="Button" parent="Scroll/Margin/PropertiesList" unique_id=1069941746]
+layout_mode = 2
+text = "AddTexture"
+
 [connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]
 [connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Position" to="." method="refresh_panel"]
 [connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Size" to="." method="refresh_panel"]
+[connection signal="pressed" from="Scroll/Margin/PropertiesList/MbAddTexTest" to="." method="_on_mb_add_tex_test_pressed"]
