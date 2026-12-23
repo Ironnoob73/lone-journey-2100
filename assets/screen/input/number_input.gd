@@ -25,8 +25,20 @@ const NUMBER_INPUT_SCREEN: Resource = preload("res://assets/screen/input/number_
 
 signal value_submit(val: float)
 
+
 func _on_edit_pressed() -> void:
-	Global.get_screen_view().add_child(NUMBER_INPUT_SCREEN.instantiate())
+	Global.interface.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	var nis: NumberInputScreen = NUMBER_INPUT_SCREEN.instantiate()
+	nis.is_float = is_float
+	nis.value = value
+	Global.get_screen_view().add_child(nis)
+	nis.refresh()
+	nis.number_edit.grab_focus()
+	nis.confirm_value.connect(_set_value)
+
+
+func _set_value(val: float) -> void:
+	value = val
 
 
 func _on_add_pressed() -> void:

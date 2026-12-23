@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cavhm6nso3e78" path="res://assets/screen/editor/palette.gd" id="1_agka5"]
 [ext_resource type="ButtonGroup" uid="uid://vr2ra02j155r" path="res://assets/screen/editor/layer_button_group.tres" id="1_cuqdl"]
 [ext_resource type="ButtonGroup" uid="uid://cu7bos8e03dc8" path="res://assets/screen/editor/tool_button_group.tres" id="2_agka5"]
+[ext_resource type="PackedScene" uid="uid://ok8pcwww31qn" path="res://assets/screen/input/number_input.tscn" id="4_exbjh"]
 
 [sub_resource type="Gradient" id="Gradient_puoh4"]
 
@@ -133,18 +134,15 @@ theme_override_constants/separation = 0
 layout_mode = 2
 flat = true
 
-[node name="CurrentY" type="SpinBox" parent="PaletteMenu" unique_id=877998474]
+[node name="CurrentY" parent="PaletteMenu" unique_id=2077693561 instance=ExtResource("4_exbjh")]
 layout_mode = 2
-min_value = -1024.0
-max_value = 1024.0
-rounded = true
-allow_greater = true
-allow_lesser = true
+size_flags_horizontal = 3
+is_float = false
+prefix = "Y:"
 
 [node name="SpaceM" type="Control" parent="PaletteMenu" unique_id=667329041]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="Filter" type="Button" parent="PaletteMenu" unique_id=510829556]
 custom_minimum_size = Vector2(40, 0)
@@ -208,4 +206,4 @@ texture = SubResource("GradientTexture2D_3xd07")
 
 [connection signal="pressed" from="ToolBar/UseOtherLayerCollision" to="." method="switch_layer"]
 [connection signal="toggled" from="PaletteMenu/LimitY" to="." method="_on_limit_y_toggled"]
-[connection signal="value_changed" from="PaletteMenu/CurrentY" to="." method="_on_current_y_value_changed"]
+[connection signal="value_submit" from="PaletteMenu/CurrentY" to="." method="_on_current_y_value_changed"]

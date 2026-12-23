@@ -23,6 +23,8 @@ extends VBoxContainer
 @onready var select_button: Button = $ToolBar/Select
 @onready var pick_button: Button = $ToolBar/Pick
 
+@onready var current_y_edit: NumberInput = $PaletteMenu/CurrentY
+
 var layer_button_group: ButtonGroup
 var mode_button_group: ButtonGroup
 
@@ -40,6 +42,8 @@ func _ready() -> void:
 	mode_button_group = hammer_button.button_group
 	for button in mode_button_group.get_buttons():
 		button.pressed.connect(switch_mode)
+
+	current_y_edit.refresh()
 
 
 func _on_limit_y_toggled(toggled_on: bool) -> void:
