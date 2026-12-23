@@ -12,6 +12,15 @@ msgstr "Project: Ruinfall"
 msgid "editor.files"
 msgstr "Files"
 
+msgid "editor.files.new_proj"
+msgstr "New Project"
+
+msgid "editor.files.open_proj"
+msgstr "Open Project"
+
+msgid "editor.files.save_proj"
+msgstr "Save Project"
+
 msgid "editor.edit"
 msgstr "Edit"
 

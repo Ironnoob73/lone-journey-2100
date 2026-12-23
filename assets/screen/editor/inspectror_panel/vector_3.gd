@@ -3,9 +3,10 @@ class_name Vector3EditorPanel
 extends VBoxContainer
 
 @onready var title: Label = $Title
-@onready var x_spin: SpinBox = $XSpin
-@onready var y_spin: SpinBox = $YSpin
-@onready var z_spin: SpinBox = $ZSpin
+@onready var number_input_x: NumberInput = $NumberInputX
+@onready var number_input_y: NumberInput = $NumberInputY
+@onready var number_input_z: NumberInput = $NumberInputZ
+
 
 @export var panel_title: String = "":
 	set(string):
@@ -27,16 +28,10 @@ func set_title(string: String) -> void:
 
 
 func data(vec: Vector3) -> void:
-	x_spin.set_value_no_signal(vec.x)
-	if get_viewport().gui_get_focus_owner() == x_spin.get_line_edit():
-		x_spin.get_line_edit().text = str(vec.x)
-	y_spin.set_value_no_signal(vec.y)
-	if get_viewport().gui_get_focus_owner() == y_spin.get_line_edit():
-		y_spin.get_line_edit().text = str(vec.y)
-	z_spin.set_value_no_signal(vec.z)
-	if get_viewport().gui_get_focus_owner() == z_spin.get_line_edit():
-		z_spin.get_line_edit().text = str(vec.z)
+	number_input_x.value = vec.x
+	number_input_y.value = vec.y
+	number_input_z.value = vec.z
 
 
 func _on_value_changed(_value: float) -> void:
-	setting_vector.emit(Vector3(x_spin.value, y_spin.value, z_spin.value))
+	setting_vector.emit(Vector3(number_input_x.value, number_input_y.value, number_input_z.value))

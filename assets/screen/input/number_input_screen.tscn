@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://bqb3o1gowvarl"]
+
+[ext_resource type="Theme" uid="uid://cb77aphgfkq23" path="res://assets/screen/input/input_theme.tres" id="1_fgxn6"]
+
+[sub_resource type="Animation" id="Animation_1n12p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pannel:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s11e8"]
+resource_name = "show"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pannel:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6soni"]
+_data = {
+&"RESET": SubResource("Animation_1n12p"),
+&"show": SubResource("Animation_s11e8")
+}
+
+[node name="NumberInputScreen" type="ColorRect" unique_id=438660705]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fgxn6")
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="Pannel" type="VBoxContainer" parent="." unique_id=859001596]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -191.0
+offset_right = 128.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+alignment = 1
+
+[node name="NumberEdit" type="LineEdit" parent="Pannel" unique_id=189085653]
+layout_mode = 2
+text = "00000"
+alignment = 1
+
+[node name="ButtonRow1" type="HBoxContainer" parent="Pannel" unique_id=214799105]
+layout_mode = 2
+alignment = 1
+
+[node name="7" type="Button" parent="Pannel/ButtonRow1" unique_id=73585094]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "7"
+
+[node name="8" type="Button" parent="Pannel/ButtonRow1" unique_id=605432422]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "8"
+
+[node name="9" type="Button" parent="Pannel/ButtonRow1" unique_id=1842784903]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "9"
+
+[node name="ButtonRow2" type="HBoxContainer" parent="Pannel" unique_id=811171717]
+layout_mode = 2
+alignment = 1
+
+[node name="4" type="Button" parent="Pannel/ButtonRow2" unique_id=1489184863]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "4"
+
+[node name="5" type="Button" parent="Pannel/ButtonRow2" unique_id=1991551475]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "5"
+
+[node name="6" type="Button" parent="Pannel/ButtonRow2" unique_id=980923603]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "6"
+
+[node name="ButtonRow3" type="HBoxContainer" parent="Pannel" unique_id=603266951]
+layout_mode = 2
+alignment = 1
+
+[node name="1" type="Button" parent="Pannel/ButtonRow3" unique_id=1483838047]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1"
+
+[node name="2" type="Button" parent="Pannel/ButtonRow3" unique_id=1449787962]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2"
+
+[node name="3" type="Button" parent="Pannel/ButtonRow3" unique_id=1091844377]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3"
+
+[node name="ButtonRow4" type="HBoxContainer" parent="Pannel" unique_id=1293196047]
+layout_mode = 2
+alignment = 1
+
+[node name="Point" type="Button" parent="Pannel/ButtonRow4" unique_id=695903714]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "."
+
+[node name="0" type="Button" parent="Pannel/ButtonRow4" unique_id=2056277150]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+
+[node name="BackSp" type="Button" parent="Pannel/ButtonRow4" unique_id=490077515]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "⌫"
+
+[node name="ButtonRow5" type="HBoxContainer" parent="Pannel" unique_id=41067679]
+layout_mode = 2
+alignment = 1
+
+[node name="Cancel" type="Button" parent="Pannel/ButtonRow5" unique_id=161712650]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "❌"
+
+[node name="Apply" type="Button" parent="Pannel/ButtonRow5" unique_id=1776063704]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "✔"
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=920949862]
+libraries/ = SubResource("AnimationLibrary_6soni")

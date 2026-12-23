@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d08thjag1js4u"]
 
 [ext_resource type="Script" uid="uid://doidd7nuupnkw" path="res://assets/screen/editor/inspectror_panel/vector_3.gd" id="1_mqwqf"]
+[ext_resource type="PackedScene" uid="uid://ok8pcwww31qn" path="res://assets/screen/input/number_input.tscn" id="2_r30ns"]
 
 [node name="Vec3Editor" type="VBoxContainer" unique_id=1713756001]
 script = ExtResource("1_mqwqf")
@@ -8,27 +9,21 @@ script = ExtResource("1_mqwqf")
 [node name="Title" type="Label" parent="." unique_id=928745086]
 layout_mode = 2
 
-[node name="XSpin" type="SpinBox" parent="." unique_id=1281594033]
+[node name="NumberInputX" parent="." unique_id=2077693561 instance=ExtResource("2_r30ns")]
 layout_mode = 2
-rounded = true
-allow_greater = true
-allow_lesser = true
+is_float = false
 prefix = "X:"
 
-[node name="YSpin" type="SpinBox" parent="." unique_id=1070985026]
+[node name="NumberInputY" parent="." unique_id=1528205930 instance=ExtResource("2_r30ns")]
 layout_mode = 2
-rounded = true
-allow_greater = true
-allow_lesser = true
+is_float = false
 prefix = "Y:"
 
-[node name="ZSpin" type="SpinBox" parent="." unique_id=553251326]
+[node name="NumberInputZ" parent="." unique_id=935011449 instance=ExtResource("2_r30ns")]
 layout_mode = 2
-rounded = true
-allow_greater = true
-allow_lesser = true
+is_float = false
 prefix = "Z:"
 
-[connection signal="value_changed" from="XSpin" to="." method="_on_value_changed"]
-[connection signal="value_changed" from="YSpin" to="." method="_on_value_changed"]
-[connection signal="value_changed" from="ZSpin" to="." method="_on_value_changed"]
+[connection signal="value_submit" from="NumberInputX" to="." method="_on_value_changed"]
+[connection signal="value_submit" from="NumberInputY" to="." method="_on_value_changed"]
+[connection signal="value_submit" from="NumberInputZ" to="." method="_on_value_changed"]

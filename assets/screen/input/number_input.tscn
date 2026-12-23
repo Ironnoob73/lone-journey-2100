@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ok8pcwww31qn"]
+
+[ext_resource type="Script" uid="uid://dauqo2d0sl4n" path="res://assets/screen/input/number_input.gd" id="1_ovwn6"]
+
+[node name="NumberInput" type="HBoxContainer" unique_id=2077693561]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("1_ovwn6")
+
+[node name="Name" type="Label" parent="." unique_id=2018822994]
+layout_mode = 2
+
+[node name="Edit" type="Button" parent="." unique_id=77027096]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.0"
+
+[node name="Add" type="Button" parent="." unique_id=784143014]
+layout_mode = 2
+text = "➕"
+
+[node name="Minus" type="Button" parent="." unique_id=621598205]
+layout_mode = 2
+text = "➖"
+
+[connection signal="pressed" from="Edit" to="." method="_on_edit_pressed"]
+[connection signal="pressed" from="Add" to="." method="_on_add_pressed"]
+[connection signal="pressed" from="Minus" to="." method="_on_minus_pressed"]

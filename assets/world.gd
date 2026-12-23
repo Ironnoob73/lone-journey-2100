@@ -1,6 +1,8 @@
 class_name World
 extends Node3D
 
+@export var scene_data: SceneDataResource
+
 @onready var player: Player
 
 @onready var demo: Node3D = $Demo
@@ -16,6 +18,17 @@ func add_player() -> void:
 
 func remove_player() -> void:
 	player.queue_free()
+
+
+func import_scene(scene_data_in: SceneDataResource) -> void:
+	for i in demo.get_children():
+		i.queue_free()
+	scene_data = scene_data_in
+	scene_data.multi_block_layer_data.all(serialiaztion_multi_block_layer)
+		
+		
+func serialiaztion_multi_block_layer(multi_block_data: MultiBlockDataResource) -> void:
+	set_multi_block(multi_block_data.position)
 
 
 func operate_object_process(layer: String, obj: Node3D, pos: Vector3i, action: String) -> void:

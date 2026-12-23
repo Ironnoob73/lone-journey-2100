@@ -12,6 +12,15 @@ msgstr "墟落计划"
 msgid "editor.files"
 msgstr "文件"
 
+msgid "editor.files.new_proj"
+msgstr "新建工程"
+
+msgid "editor.files.open_proj"
+msgstr "打开工程"
+
+msgid "editor.files.save_proj"
+msgstr "保存工程"
+
 msgid "editor.edit"
 msgstr "编辑"
 

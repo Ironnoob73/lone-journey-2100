@@ -1,0 +1,2 @@
+class_name MultiBlockDataResource
+extends SizeableObjectDataResource

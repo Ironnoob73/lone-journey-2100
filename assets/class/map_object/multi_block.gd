@@ -2,6 +2,7 @@
 class_name MultiBlock
 extends StaticBody3D
 
+## Rewrite by Deepseek V4.1 flash 1214
 ## 多格矩形体：碰撞盒 + 自动生成的倒角矩形网格体。
 ##
 ## 每个面在虚拟平面上都是 size 大小的矩形，按 1 米见方切成小块（tile）。

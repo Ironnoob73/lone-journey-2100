@@ -42,6 +42,8 @@ signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
 
 
 func _ready() -> void:
+	var files_pop: PopupMenu= files_menu.get_popup()
+	files_pop.index_pressed.connect(_on_files_menu_opt_pressed)
 	var edit_pop: PopupMenu= edit_menu.get_popup()
 	edit_pop.index_pressed.connect(_on_edit_menu_opt_pressed)
 	
@@ -142,6 +144,15 @@ func _input(event: InputEvent) -> void:
 		Global.undo_redo.redo()
 		inspector.refresh_panel()
 		print("Redo ", Global.undo_redo.get_current_action_name())
+
+
+func _on_files_menu_opt_pressed(index: int) -> void:
+	var pop: PopupMenu = files_menu.get_popup()
+	match pop.get_item_text(index):
+		"editor.files.new_proj":
+			Global.world.import_scene(SceneDataResource.new_scene())
+		"editor.files.save_proj":
+			ResourceSaver.save(Global.world.scene_data, "user://scene_file.tres")
 
 
 func _on_edit_menu_opt_pressed(index: int) -> void:
