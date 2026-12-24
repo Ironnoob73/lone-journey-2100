@@ -124,6 +124,12 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 alignment = 1
+caret_blink = true
+caret_blink_interval = 0.5
+caret_force_displayed = true
+
+[node name="Note" type="Label" parent="Pannel" unique_id=868095564]
+layout_mode = 2
 
 [node name="ButtonRow0" type="HBoxContainer" parent="Pannel" unique_id=1937241113]
 layout_mode = 2

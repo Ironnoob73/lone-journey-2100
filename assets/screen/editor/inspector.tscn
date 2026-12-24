@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7m314bjegyfg"]
 
 [ext_resource type="Script" uid="uid://cquvgri310vml" path="res://assets/screen/editor/inspector.gd" id="1_nbl56"]
+[ext_resource type="PackedScene" uid="uid://c7t2o0sjobrf" path="res://assets/screen/input/text_input.tscn" id="2_1mlmc"]
 [ext_resource type="PackedScene" uid="uid://d08thjag1js4u" path="res://assets/screen/editor/inspectror_panel/vector3.tscn" id="2_wmrvx"]
 
 [sub_resource type="Gradient" id="Gradient_mbwgx"]
@@ -34,8 +35,9 @@ texture = SubResource("GradientTexture2D_3xd07")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Name" type="LineEdit" parent="ObjInfo/Texts" unique_id=1657680267]
+[node name="TextInput" parent="ObjInfo/Texts" unique_id=793292084 instance=ExtResource("2_1mlmc")]
 layout_mode = 2
+text_overrun_behavior = 1
 
 [node name="Class" type="Label" parent="ObjInfo/Texts" unique_id=103155678]
 layout_mode = 2
@@ -66,7 +68,7 @@ panel_title = "editor.properties.size"
 layout_mode = 2
 text = "AddTexture"
 
-[connection signal="text_submitted" from="ObjInfo/Texts/Name" to="." method="_on_name_text_submitted"]
+[connection signal="text_submit" from="ObjInfo/Texts/TextInput" to="." method="_on_text_input_text_submit"]
 [connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Position" to="." method="refresh_panel"]
 [connection signal="setting_vector" from="Scroll/Margin/PropertiesList/Size" to="." method="refresh_panel"]
 [connection signal="pressed" from="Scroll/Margin/PropertiesList/MbAddTexTest" to="." method="_on_mb_add_tex_test_pressed"]

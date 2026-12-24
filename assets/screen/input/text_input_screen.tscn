@@ -1,0 +1,828 @@
+[gd_scene format=3 uid="uid://bevjwesf44m8r"]
+
+[ext_resource type="Theme" uid="uid://cb77aphgfkq23" path="res://assets/screen/input/input_theme.tres" id="1_6mof7"]
+[ext_resource type="Script" uid="uid://bmdmsm8k6k815" path="res://assets/screen/input/text_input_screen.gd" id="2_t05x8"]
+
+[sub_resource type="Animation" id="Animation_o08cv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pannel:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pannel/TextEdit:theme_override_colors/font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.875, 0.875, 0.875, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ndfrw"]
+resource_name = "invalid_text"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pannel/TextEdit:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.49803922, 0.49803922, 1), Color(0.875, 0.875, 0.875, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y8t2c"]
+resource_name = "show"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pannel:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ukafa"]
+_data = {
+&"RESET": SubResource("Animation_o08cv"),
+&"invalid_text": SubResource("Animation_ndfrw"),
+&"show": SubResource("Animation_y8t2c")
+}
+
+[node name="TextInputScreen" type="ColorRect" unique_id=1226900797]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_6mof7")
+color = Color(0, 0, 0, 0.49803922)
+script = ExtResource("2_t05x8")
+
+[node name="Pannel" type="VBoxContainer" parent="." unique_id=147079804]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -191.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+alignment = 1
+
+[node name="TextEdit" type="LineEdit" parent="Pannel" unique_id=1163413279]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+alignment = 1
+caret_blink = true
+caret_blink_interval = 0.5
+caret_force_displayed = true
+
+[node name="Note" type="Label" parent="Pannel" unique_id=1898875439]
+layout_mode = 2
+
+[node name="ButtonRow0" type="HBoxContainer" parent="Pannel" unique_id=1580629579]
+layout_mode = 2
+alignment = 1
+
+[node name="Quote" type="Button" parent="Pannel/ButtonRow0" unique_id=592929779]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../1")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/Tab")
+focus_next = NodePath("../1")
+text = "`"
+
+[node name="1" type="Button" parent="Pannel/ButtonRow0" unique_id=940054247]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Quote")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../2")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/Q")
+focus_next = NodePath("../2")
+focus_previous = NodePath("../Quote")
+text = "1"
+
+[node name="2" type="Button" parent="Pannel/ButtonRow0" unique_id=1966065910]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../1")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../3")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/W")
+focus_next = NodePath("../3")
+focus_previous = NodePath("../1")
+text = "2"
+
+[node name="3" type="Button" parent="Pannel/ButtonRow0" unique_id=409132004]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../2")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../4")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/E")
+focus_next = NodePath("../4")
+focus_previous = NodePath("../2")
+text = "3"
+
+[node name="4" type="Button" parent="Pannel/ButtonRow0" unique_id=1741322376]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../3")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../5")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/R")
+focus_next = NodePath("../5")
+focus_previous = NodePath("../3")
+text = "4"
+
+[node name="5" type="Button" parent="Pannel/ButtonRow0" unique_id=1368533510]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../4")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../6")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/T")
+focus_next = NodePath("../6")
+focus_previous = NodePath("../4")
+text = "5"
+
+[node name="6" type="Button" parent="Pannel/ButtonRow0" unique_id=2088664744]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../5")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../7")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/Y")
+focus_next = NodePath("../7")
+focus_previous = NodePath("../5")
+text = "6"
+
+[node name="7" type="Button" parent="Pannel/ButtonRow0" unique_id=1871188457]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../6")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../8")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/U")
+focus_next = NodePath("../8")
+focus_previous = NodePath("../6")
+text = "7"
+
+[node name="8" type="Button" parent="Pannel/ButtonRow0" unique_id=1337744592]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../7")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../9")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/I")
+focus_next = NodePath("../9")
+focus_previous = NodePath("../7")
+text = "8"
+
+[node name="9" type="Button" parent="Pannel/ButtonRow0" unique_id=1266055030]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../8")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../0")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/O")
+focus_next = NodePath("../0")
+focus_previous = NodePath("../8")
+text = "9"
+
+[node name="0" type="Button" parent="Pannel/ButtonRow0" unique_id=1415050244]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../9")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../Minus")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/P")
+focus_next = NodePath("../Minus")
+focus_previous = NodePath("../9")
+text = "0"
+
+[node name="Minus" type="Button" parent="Pannel/ButtonRow0" unique_id=1416500478]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../0")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../Equal")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/BracketLeft")
+focus_next = NodePath("../Equal")
+focus_previous = NodePath("../0")
+text = "-"
+
+[node name="Equal" type="Button" parent="Pannel/ButtonRow0" unique_id=974691713]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Minus")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../Backspace")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/BracketRight")
+focus_next = NodePath("../Backspace")
+focus_previous = NodePath("../Minus")
+text = "="
+
+[node name="Backspace" type="Button" parent="Pannel/ButtonRow0" unique_id=350871055]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+focus_neighbor_left = NodePath("../Equal")
+focus_neighbor_top = NodePath("../../TextEdit")
+focus_neighbor_right = NodePath("../../ButtonRow1/Tab")
+focus_neighbor_bottom = NodePath("../../ButtonRow1/BackSlash")
+focus_next = NodePath("../../ButtonRow1/Tab")
+focus_previous = NodePath("../Equal")
+text = "⌫"
+
+[node name="ButtonRow1" type="HBoxContainer" parent="Pannel" unique_id=1948843829]
+layout_mode = 2
+alignment = 1
+
+[node name="Tab" type="Button" parent="Pannel/ButtonRow1" unique_id=733376905]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+focus_neighbor_left = NodePath("../../ButtonRow0/Backspace")
+focus_neighbor_top = NodePath("../../ButtonRow0/Quote")
+focus_neighbor_right = NodePath("../Q")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/CapsLock")
+focus_next = NodePath("../Q")
+focus_previous = NodePath("../../ButtonRow0/Backspace")
+text = "⭾"
+
+[node name="Q" type="Button" parent="Pannel/ButtonRow1" unique_id=206117235]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Tab")
+focus_neighbor_top = NodePath("../../ButtonRow0/1")
+focus_neighbor_right = NodePath("../W")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/A")
+focus_next = NodePath("../W")
+focus_previous = NodePath("../Tab")
+text = "q"
+
+[node name="W" type="Button" parent="Pannel/ButtonRow1" unique_id=632278888]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Q")
+focus_neighbor_top = NodePath("../../ButtonRow0/2")
+focus_neighbor_right = NodePath("../E")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/S")
+focus_next = NodePath("../E")
+focus_previous = NodePath("../Q")
+text = "w"
+
+[node name="E" type="Button" parent="Pannel/ButtonRow1" unique_id=1676628587]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../W")
+focus_neighbor_top = NodePath("../../ButtonRow0/3")
+focus_neighbor_right = NodePath("../R")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/D")
+focus_next = NodePath("../R")
+focus_previous = NodePath("../W")
+text = "e"
+
+[node name="R" type="Button" parent="Pannel/ButtonRow1" unique_id=1072895046]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../E")
+focus_neighbor_top = NodePath("../../ButtonRow0/4")
+focus_neighbor_right = NodePath("../T")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/F")
+focus_next = NodePath("../T")
+focus_previous = NodePath("../E")
+text = "r"
+
+[node name="T" type="Button" parent="Pannel/ButtonRow1" unique_id=1938550700]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../R")
+focus_neighbor_top = NodePath("../../ButtonRow0/5")
+focus_neighbor_right = NodePath("../Y")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/G")
+focus_next = NodePath("../Y")
+focus_previous = NodePath("../R")
+text = "t"
+
+[node name="Y" type="Button" parent="Pannel/ButtonRow1" unique_id=2096405369]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../T")
+focus_neighbor_top = NodePath("../../ButtonRow0/6")
+focus_neighbor_right = NodePath("../U")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/H")
+focus_next = NodePath("../U")
+focus_previous = NodePath("../T")
+text = "y"
+
+[node name="U" type="Button" parent="Pannel/ButtonRow1" unique_id=249463928]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Y")
+focus_neighbor_top = NodePath("../../ButtonRow0/7")
+focus_neighbor_right = NodePath("../I")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/J")
+focus_next = NodePath("../I")
+focus_previous = NodePath("../Y")
+text = "u"
+
+[node name="I" type="Button" parent="Pannel/ButtonRow1" unique_id=2037550246]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../U")
+focus_neighbor_top = NodePath("../../ButtonRow0/8")
+focus_neighbor_right = NodePath("../O")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/K")
+focus_next = NodePath("../O")
+focus_previous = NodePath("../U")
+text = "i"
+
+[node name="O" type="Button" parent="Pannel/ButtonRow1" unique_id=1715769135]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../I")
+focus_neighbor_top = NodePath("../../ButtonRow0/9")
+focus_neighbor_right = NodePath("../P")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/L")
+focus_next = NodePath("../P")
+focus_previous = NodePath("../I")
+text = "o"
+
+[node name="P" type="Button" parent="Pannel/ButtonRow1" unique_id=80743676]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../O")
+focus_neighbor_top = NodePath("../../ButtonRow0/0")
+focus_neighbor_right = NodePath("../BracketLeft")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/Semicolon")
+focus_next = NodePath("../BracketLeft")
+focus_previous = NodePath("../O")
+text = "p"
+
+[node name="BracketLeft" type="Button" parent="Pannel/ButtonRow1" unique_id=1900277968]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../P")
+focus_neighbor_top = NodePath("../../ButtonRow0/Minus")
+focus_neighbor_right = NodePath("../BracketRight")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/Apostrophe")
+focus_next = NodePath("../BracketRight")
+focus_previous = NodePath("../P")
+text = "["
+
+[node name="BracketRight" type="Button" parent="Pannel/ButtonRow1" unique_id=755313656]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../BracketLeft")
+focus_neighbor_top = NodePath("../../ButtonRow0/Equal")
+focus_neighbor_right = NodePath("../BackSlash")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/Enter")
+focus_next = NodePath("../BackSlash")
+focus_previous = NodePath("../BracketLeft")
+text = "]"
+
+[node name="BackSlash" type="Button" parent="Pannel/ButtonRow1" unique_id=746668312]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+focus_neighbor_left = NodePath("../BracketRight")
+focus_neighbor_top = NodePath("../../ButtonRow0/Backspace")
+focus_neighbor_right = NodePath("../../ButtonRow2/CapsLock")
+focus_neighbor_bottom = NodePath("../../ButtonRow2/Enter")
+focus_next = NodePath("../../ButtonRow2/CapsLock")
+focus_previous = NodePath("../BracketRight")
+text = "\\"
+
+[node name="ButtonRow2" type="HBoxContainer" parent="Pannel" unique_id=1188163997]
+layout_mode = 2
+alignment = 1
+
+[node name="CapsLock" type="Button" parent="Pannel/ButtonRow2" unique_id=2134059607]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+focus_neighbor_left = NodePath("../../ButtonRow1/BackSlash")
+focus_neighbor_top = NodePath("../../ButtonRow1/Tab")
+focus_neighbor_right = NodePath("../A")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/ShiftL")
+focus_next = NodePath("../A")
+focus_previous = NodePath("../../ButtonRow1/BackSlash")
+toggle_mode = true
+text = "Â"
+
+[node name="A" type="Button" parent="Pannel/ButtonRow2" unique_id=929387436]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../CapsLock")
+focus_neighbor_top = NodePath("../../ButtonRow1/Q")
+focus_neighbor_right = NodePath("../S")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/Z")
+focus_next = NodePath("../S")
+focus_previous = NodePath("../CapsLock")
+text = "a"
+
+[node name="S" type="Button" parent="Pannel/ButtonRow2" unique_id=155753460]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../A")
+focus_neighbor_top = NodePath("../../ButtonRow1/W")
+focus_neighbor_right = NodePath("../D")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/X")
+focus_next = NodePath("../D")
+focus_previous = NodePath("../A")
+text = "s"
+
+[node name="D" type="Button" parent="Pannel/ButtonRow2" unique_id=2100962245]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../S")
+focus_neighbor_top = NodePath("../../ButtonRow1/E")
+focus_neighbor_right = NodePath("../F")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/C")
+focus_next = NodePath("../F")
+focus_previous = NodePath("../S")
+text = "d"
+
+[node name="F" type="Button" parent="Pannel/ButtonRow2" unique_id=1366253273]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../D")
+focus_neighbor_top = NodePath("../../ButtonRow1/R")
+focus_neighbor_right = NodePath("../G")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/V")
+focus_next = NodePath("../G")
+focus_previous = NodePath("../D")
+text = "f"
+
+[node name="G" type="Button" parent="Pannel/ButtonRow2" unique_id=804137768]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../F")
+focus_neighbor_top = NodePath("../../ButtonRow1/T")
+focus_neighbor_right = NodePath("../H")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/B")
+focus_next = NodePath("../H")
+focus_previous = NodePath("../F")
+text = "g"
+
+[node name="H" type="Button" parent="Pannel/ButtonRow2" unique_id=1051288566]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../G")
+focus_neighbor_top = NodePath("../../ButtonRow1/Y")
+focus_neighbor_right = NodePath("../J")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/N")
+focus_next = NodePath("../J")
+focus_previous = NodePath("../G")
+text = "h"
+
+[node name="J" type="Button" parent="Pannel/ButtonRow2" unique_id=156080583]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../H")
+focus_neighbor_top = NodePath("../../ButtonRow1/U")
+focus_neighbor_right = NodePath("../K")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/M")
+focus_next = NodePath("../K")
+focus_previous = NodePath("../H")
+text = "j"
+
+[node name="K" type="Button" parent="Pannel/ButtonRow2" unique_id=1988850345]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../J")
+focus_neighbor_top = NodePath("../../ButtonRow1/I")
+focus_neighbor_right = NodePath("../L")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/Comma")
+focus_next = NodePath("../L")
+focus_previous = NodePath("../J")
+text = "k"
+
+[node name="L" type="Button" parent="Pannel/ButtonRow2" unique_id=40069018]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../K")
+focus_neighbor_top = NodePath("../../ButtonRow1/O")
+focus_neighbor_right = NodePath("../Semicolon")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/Period")
+focus_next = NodePath("../Semicolon")
+focus_previous = NodePath("../K")
+text = "l"
+
+[node name="Semicolon" type="Button" parent="Pannel/ButtonRow2" unique_id=223602419]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../L")
+focus_neighbor_top = NodePath("../../ButtonRow1/P")
+focus_neighbor_right = NodePath("../Apostrophe")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/Slash")
+focus_next = NodePath("../Apostrophe")
+focus_previous = NodePath("../L")
+text = ";"
+
+[node name="Apostrophe" type="Button" parent="Pannel/ButtonRow2" unique_id=937900993]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Semicolon")
+focus_neighbor_top = NodePath("../../ButtonRow1/BracketLeft")
+focus_neighbor_right = NodePath("../Enter")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/ShiftR")
+focus_next = NodePath("../Enter")
+focus_previous = NodePath("../Semicolon")
+text = "'"
+
+[node name="Enter" type="Button" parent="Pannel/ButtonRow2" unique_id=1211237336]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+focus_neighbor_left = NodePath("../Apostrophe")
+focus_neighbor_top = NodePath("../../ButtonRow1/BackSlash")
+focus_neighbor_right = NodePath("../../ButtonRow3/ShiftL")
+focus_neighbor_bottom = NodePath("../../ButtonRow3/ShiftR")
+focus_next = NodePath("../../ButtonRow3/ShiftL")
+focus_previous = NodePath("../Apostrophe")
+text = "⎆"
+
+[node name="ButtonRow3" type="HBoxContainer" parent="Pannel" unique_id=1032483754]
+layout_mode = 2
+alignment = 1
+
+[node name="ShiftL" type="Button" parent="Pannel/ButtonRow3" unique_id=1468558388]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+focus_neighbor_left = NodePath("../../ButtonRow2/Enter")
+focus_neighbor_top = NodePath("../../ButtonRow2/CapsLock")
+focus_neighbor_right = NodePath("../Z")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Control")
+focus_next = NodePath("../Z")
+focus_previous = NodePath("../../ButtonRow2/Enter")
+toggle_mode = true
+text = "⇧"
+
+[node name="Z" type="Button" parent="Pannel/ButtonRow3" unique_id=699488522]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../ShiftL")
+focus_neighbor_top = NodePath("../../ButtonRow2/A")
+focus_neighbor_right = NodePath("../X")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../X")
+focus_previous = NodePath("../ShiftL")
+text = "z"
+
+[node name="X" type="Button" parent="Pannel/ButtonRow3" unique_id=1887675616]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Z")
+focus_neighbor_top = NodePath("../../ButtonRow2/S")
+focus_neighbor_right = NodePath("../C")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../C")
+focus_previous = NodePath("../Z")
+text = "x"
+
+[node name="C" type="Button" parent="Pannel/ButtonRow3" unique_id=1281170073]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../X")
+focus_neighbor_top = NodePath("../../ButtonRow2/D")
+focus_neighbor_right = NodePath("../V")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../V")
+focus_previous = NodePath("../X")
+text = "c"
+
+[node name="V" type="Button" parent="Pannel/ButtonRow3" unique_id=998500207]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../C")
+focus_neighbor_top = NodePath("../../ButtonRow2/F")
+focus_neighbor_right = NodePath("../B")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../B")
+focus_previous = NodePath("../C")
+text = "v"
+
+[node name="B" type="Button" parent="Pannel/ButtonRow3" unique_id=1319697245]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../V")
+focus_neighbor_top = NodePath("../../ButtonRow2/G")
+focus_neighbor_right = NodePath("../N")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../N")
+focus_previous = NodePath("../V")
+text = "b"
+
+[node name="N" type="Button" parent="Pannel/ButtonRow3" unique_id=1105453511]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../B")
+focus_neighbor_top = NodePath("../../ButtonRow2/H")
+focus_neighbor_right = NodePath("../M")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../M")
+focus_previous = NodePath("../B")
+text = "n"
+
+[node name="M" type="Button" parent="Pannel/ButtonRow3" unique_id=1899694369]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../N")
+focus_neighbor_top = NodePath("../../ButtonRow2/J")
+focus_neighbor_right = NodePath("../Comma")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Space")
+focus_next = NodePath("../Comma")
+focus_previous = NodePath("../N")
+text = "m"
+
+[node name="Comma" type="Button" parent="Pannel/ButtonRow3" unique_id=451153935]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../M")
+focus_neighbor_top = NodePath("../../ButtonRow2/K")
+focus_neighbor_right = NodePath("../Period")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/ToLeft")
+focus_next = NodePath("../Period")
+focus_previous = NodePath("../M")
+text = ","
+
+[node name="Period" type="Button" parent="Pannel/ButtonRow3" unique_id=1595893302]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Comma")
+focus_neighbor_top = NodePath("../../ButtonRow2/L")
+focus_neighbor_right = NodePath("../Slash")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/ToRight")
+focus_next = NodePath("../Slash")
+focus_previous = NodePath("../Comma")
+text = "."
+
+[node name="Slash" type="Button" parent="Pannel/ButtonRow3" unique_id=383942830]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Period")
+focus_neighbor_top = NodePath("../../ButtonRow2/Semicolon")
+focus_neighbor_right = NodePath("../ShiftR")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Clear")
+focus_next = NodePath("../ShiftR")
+focus_previous = NodePath("../Period")
+text = "/"
+
+[node name="ShiftR" type="Button" parent="Pannel/ButtonRow3" unique_id=231612368]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+focus_neighbor_left = NodePath("../Slash")
+focus_neighbor_top = NodePath("../../ButtonRow2/Enter")
+focus_neighbor_right = NodePath("../../ButtonRow4/Control")
+focus_neighbor_bottom = NodePath("../../ButtonRow4/Cancel")
+focus_next = NodePath("../../ButtonRow4/Control")
+focus_previous = NodePath("../Slash")
+toggle_mode = true
+text = "⇧"
+
+[node name="ButtonRow4" type="HBoxContainer" parent="Pannel" unique_id=2146510379]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Button" parent="Pannel/ButtonRow4" unique_id=1039590322]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../../ButtonRow3/ShiftR")
+focus_neighbor_top = NodePath("../../ButtonRow3/ShiftL")
+focus_neighbor_right = NodePath("../Alt")
+focus_next = NodePath("../Alt")
+focus_previous = NodePath("../../ButtonRow3/ShiftR")
+text = "Ctrl"
+
+[node name="Alt" type="Button" parent="Pannel/ButtonRow4" unique_id=1871039348]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Control")
+focus_neighbor_top = NodePath("../../ButtonRow3/ShiftL")
+focus_neighbor_right = NodePath("../Space")
+focus_next = NodePath("../Space")
+focus_previous = NodePath("../Control")
+text = "Alt"
+
+[node name="Space" type="Button" parent="Pannel/ButtonRow4" unique_id=442204103]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 8.0
+focus_neighbor_left = NodePath("../Alt")
+focus_neighbor_top = NodePath("../../ButtonRow3/V")
+focus_neighbor_right = NodePath("../ToLeft")
+focus_next = NodePath("../ToLeft")
+focus_previous = NodePath("../Alt")
+
+[node name="ToLeft" type="Button" parent="Pannel/ButtonRow4" unique_id=558495851]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Space")
+focus_neighbor_top = NodePath("../../ButtonRow3/Comma")
+focus_neighbor_right = NodePath("../ToRight")
+focus_next = NodePath("../ToRight")
+focus_previous = NodePath("../Space")
+text = "⭰"
+
+[node name="ToRight" type="Button" parent="Pannel/ButtonRow4" unique_id=1862646132]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../ToLeft")
+focus_neighbor_top = NodePath("../../ButtonRow3/Period")
+focus_neighbor_right = NodePath("../Clear")
+focus_next = NodePath("../Clear")
+focus_previous = NodePath("../ToLeft")
+text = "⭲"
+
+[node name="Clear" type="Button" parent="Pannel/ButtonRow4" unique_id=1399509523]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../ToRight")
+focus_neighbor_top = NodePath("../../ButtonRow3/Slash")
+focus_neighbor_right = NodePath("../Cancel")
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../ToRight")
+text = "C"
+
+[node name="Cancel" type="Button" parent="Pannel/ButtonRow4" unique_id=793729640]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Clear")
+focus_neighbor_top = NodePath("../../ButtonRow3/ShiftR")
+focus_neighbor_right = NodePath("../Apply")
+focus_next = NodePath("../Apply")
+focus_previous = NodePath(".")
+text = "❌"
+
+[node name="Apply" type="Button" parent="Pannel/ButtonRow4" unique_id=852685545]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Cancel")
+focus_neighbor_top = NodePath("../../ButtonRow3/ShiftR")
+focus_previous = NodePath("../Cancel")
+text = "✔"
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=908627724]
+libraries/ = SubResource("AnimationLibrary_ukafa")
+autoplay = &"show"
+
+[connection signal="toggled" from="Pannel/ButtonRow2/CapsLock" to="." method="_on_caps_lock_toggled"]
+[connection signal="pressed" from="Pannel/ButtonRow2/Enter" to="." method="_on_apply_pressed"]
+[connection signal="toggled" from="Pannel/ButtonRow3/ShiftL" to="." method="_on_shift_toggled"]
+[connection signal="toggled" from="Pannel/ButtonRow3/ShiftR" to="." method="_on_shift_toggled"]
+[connection signal="pressed" from="Pannel/ButtonRow4/Cancel" to="." method="_on_exit"]
+[connection signal="pressed" from="Pannel/ButtonRow4/Apply" to="." method="_on_apply_pressed"]

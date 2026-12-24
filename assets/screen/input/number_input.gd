@@ -29,11 +29,13 @@ signal value_submit(val: float)
 func _on_edit_pressed() -> void:
 	Global.interface.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	var nis: NumberInputScreen = NUMBER_INPUT_SCREEN.instantiate()
+	nis.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	nis.is_float = is_float
 	nis.value = value
 	Global.get_screen_view().add_child(nis)
-	nis.refresh()
-	nis.number_edit.grab_focus()
+	nis.init_value()
+	nis.button_cancel.grab_focus()
+	nis.refresh_cursor_pos()
 	nis.confirm_value.connect(_set_value)
 
 

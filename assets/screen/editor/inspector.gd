@@ -3,7 +3,7 @@ extends VBoxContainer
 
 @onready var no_obj_note: Label = $NoObjNote
 @onready var obj_info: HBoxContainer = $ObjInfo
-@onready var obj_name: LineEdit = $ObjInfo/Texts/Name
+@onready var obj_name: TextInput = $ObjInfo/Texts/TextInput
 @onready var obj_class: Label = $ObjInfo/Texts/Class
 @onready var scroll_container: ScrollContainer = $Scroll
 
@@ -23,7 +23,7 @@ func _on_mb_add_tex_test_pressed() -> void:
 		#m_block.set_tile_material(MultiBlock.Face.POS_Y, Vector2(0,0), preload("uid://rrwx7jdexeyt"))
 
 
-func _on_name_text_submitted(new_text: String) -> void:
+func _on_text_input_text_submit(new_text: String) -> void:
 	Global.undo_redo.create_action("set_obj_name")
 	Global.undo_redo.add_do_property(_selected_object, "name", new_text)
 	Global.undo_redo.add_do_method(refresh_panel)

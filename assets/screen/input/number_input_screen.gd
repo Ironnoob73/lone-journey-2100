@@ -1,12 +1,9 @@
 class_name NumberInputScreen
-extends ColorRect
+extends AbstractInputScreen
 
 @export var is_float: bool = true
 @export var value: float = 0
 
-@onready var number_edit: LineEdit = $Pannel/NumberEdit
-@onready var to_left: Button = $Pannel/ButtonRow0/ToLeft
-@onready var to_right: Button = $Pannel/ButtonRow0/ToRight
 @onready var button_0: Button = $"Pannel/ButtonRow4/0"
 @onready var button_1: Button = $"Pannel/ButtonRow3/1"
 @onready var button_2: Button = $"Pannel/ButtonRow3/2"
@@ -20,13 +17,20 @@ extends ColorRect
 @onready var button_back_space: Button = $Pannel/ButtonRow4/BackSp
 @onready var button_point: Button = $Pannel/ButtonRow4/Point
 @onready var button_plus_minus: Button = $Pannel/ButtonRow0/PlusMinus
+@onready var button_to_left: Button = $Pannel/ButtonRow0/ToLeft
+@onready var button_to_right: Button = $Pannel/ButtonRow0/ToRight
 @onready var button_clear: Button = $Pannel/ConfirmButtonRow/Clear
-@onready var anim: AnimationPlayer = $Anim
+@onready var button_cancel: Button = $Pannel/ConfirmButtonRow/Cancel
 
 signal confirm_value(val: float)
 
 
 func _ready() -> void:
+	line_edit = $Pannel/NumberEdit
+	animation = $Anim
+	button_apply = $Pannel/ConfirmButtonRow/Apply
+	super._ready()
+	
 	button_0.pressed.connect(on_numpad_press.bind("0"))
 	button_1.pressed.connect(on_numpad_press.bind("1"))
 	button_2.pressed.connect(on_numpad_press.bind("2"))
@@ -40,10 +44,13 @@ func _ready() -> void:
 	button_back_space.pressed.connect(on_numpad_press.bind("back"))
 	button_point.pressed.connect(on_numpad_press.bind("."))
 	button_plus_minus.pressed.connect(on_numpad_press.bind("-"))
-	button_clear.pressed.connect(on_numpad_press.bind("clear"))
-
+	button_to_left.pressed.connect(move_cursor.bind(true))
+	button_to_right.pressed.connect(move_cursor.bind(false))
+	button_clear.pressed.connect(clear)
 
 func _input(event: InputEvent) -> void:
+	if line_edit.has_focus():
+		return
 	if event is InputEventKey:
 		var key: InputEventKey = event
 		if not key.pressed:
@@ -60,53 +67,52 @@ func _input(event: InputEvent) -> void:
 				on_numpad_press(".")
 			"Enter", "Kp Enter":
 				_on_apply_pressed()
-			_:
-				print(action)
 
 
 func _on_apply_pressed() -> void:
-	if number_edit.text.is_valid_float() and is_float:
-		value = number_edit.text.to_float()
-	elif number_edit.text.is_valid_int() and not is_float:
-		value = number_edit.text.to_int()
+	reset_cursor_pos()
+	if line_edit.text.is_valid_float() and is_float:
+		value = line_edit.text.to_float()
+	elif line_edit.text.is_valid_int() and not is_float:
+		value = line_edit.text.to_int()
 	else:
-		number_edit.text = str(number_edit.text.to_float()) if is_float else str(int(round(number_edit.text.to_float())))
-		anim.play("invalid_number")
+		line_edit.text = str(line_edit.text.to_float()) if is_float else str(int(round(line_edit.text.to_float())))
+		animation.play("invalid_number")
 		return
 	confirm_value.emit(value)
-	_on_exit()
+	on_exit()
 
 
-func _on_exit() -> void:
-	Global.interface.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
-	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	anim.play_backwards("show")
-	anim.animation_finished.connect(func()->void:queue_free())
-
-
-func refresh() -> void:
-	number_edit.text = ("%f" if is_float else "%d") % value
+func init_value() -> void:
+	line_edit.text = ("%f" if is_float else "%d") % value
 
 
 func on_numpad_press(val: String) -> void:
 	match val:
 		"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".":
-			if number_edit.text == "0":
-				number_edit.text = str(val)
-			elif number_edit.text == "-0":
-				number_edit.text = str("-", val)
+			if _current_cursor_pos == 0:
+				if line_edit.text == "0":
+					line_edit.text =  val
+				elif line_edit.text == "-0":
+					line_edit.text =  str("-", val)
+				else:
+					line_edit.text = append_character(val)
 			else:
-				number_edit.text += str(val)
+				line_edit.text = append_character(val)
 		"back":
-			number_edit.text = number_edit.text.left(number_edit.text.length() - 1)
-			if number_edit.text.is_empty() or number_edit.text == "-":
-				number_edit.text = "0"
+			backspace()
+			if _current_cursor_pos != 0 and line_edit.text.length() - _current_cursor_pos == 0:
+				return
+			if line_edit.text.is_empty() or line_edit.text == "-":
+				line_edit.text = "0"
 		"-":
-			if number_edit.text.begins_with("-"):
-				number_edit.text = number_edit.text.trim_prefix("-")
+			if line_edit.text.begins_with("-"):
+				line_edit.text = line_edit.text.trim_prefix("-")
 			else:
-				number_edit.text = str("-", number_edit.text)
-		"clear":
-			number_edit.text = "0"
-			
+				line_edit.text = str("-", line_edit.text)
+	refresh_cursor_pos()
+
+
+func clear() -> void:
+	line_edit.text = "0"
+	refresh_cursor_pos()

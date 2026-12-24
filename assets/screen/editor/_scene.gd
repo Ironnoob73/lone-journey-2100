@@ -145,6 +145,9 @@ func _input(event: InputEvent) -> void:
 		inspector.refresh_panel()
 		print("Redo ", Global.undo_redo.get_current_action_name())
 
+	if event.is_action_pressed("controller_select"):
+		files_menu.grab_focus()
+	
 
 func _on_files_menu_opt_pressed(index: int) -> void:
 	var pop: PopupMenu = files_menu.get_popup()
