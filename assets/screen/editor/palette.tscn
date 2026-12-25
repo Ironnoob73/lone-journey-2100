@@ -4,11 +4,7 @@
 [ext_resource type="ButtonGroup" uid="uid://vr2ra02j155r" path="res://assets/screen/editor/layer_button_group.tres" id="1_cuqdl"]
 [ext_resource type="ButtonGroup" uid="uid://cu7bos8e03dc8" path="res://assets/screen/editor/tool_button_group.tres" id="2_agka5"]
 [ext_resource type="PackedScene" uid="uid://ok8pcwww31qn" path="res://assets/screen/input/number_input.tscn" id="4_exbjh"]
-
-[sub_resource type="Gradient" id="Gradient_puoh4"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_3xd07"]
-gradient = SubResource("Gradient_puoh4")
+[ext_resource type="PackedScene" uid="uid://cybkoasar7pf7" path="res://assets/screen/editor/palette_object.tscn" id="5_p7rbs"]
 
 [node name="Palette" type="VBoxContainer" unique_id=1784962281]
 offset_right = 1152.0
@@ -172,37 +168,23 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TextureRect" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=2047784244]
+[node name="PaletteObject" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1736777014 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
-[node name="TextureRect2" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=390465992]
+[node name="PaletteObject2" parent="MainPalette/Scroll/Margin/HFlow" unique_id=251914711 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
-[node name="TextureRect3" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=506995001]
+[node name="PaletteObject3" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1980598664 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
-[node name="TextureRect4" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=163641517]
+[node name="PaletteObject4" parent="MainPalette/Scroll/Margin/HFlow" unique_id=595783218 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
-[node name="TextureRect5" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1644663456]
+[node name="PaletteObject5" parent="MainPalette/Scroll/Margin/HFlow" unique_id=326344492 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
-[node name="TextureRect6" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=329195182]
+[node name="PaletteObject6" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1638969325 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
-
-[node name="TextureRect7" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1236548144]
-layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
-
-[node name="TextureRect8" type="TextureRect" parent="MainPalette/Scroll/Margin/HFlow" unique_id=2065227678]
-layout_mode = 2
-texture = SubResource("GradientTexture2D_3xd07")
 
 [connection signal="pressed" from="ToolBar/UseOtherLayerCollision" to="." method="switch_layer"]
 [connection signal="toggled" from="PaletteMenu/LimitY" to="." method="_on_limit_y_toggled"]
