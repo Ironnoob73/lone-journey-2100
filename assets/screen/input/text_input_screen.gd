@@ -22,6 +22,10 @@ var char_dict: Dictionary = {
 	"[": "{", "]": "}", "\\": "|", ";": ":", "\'": "\"",
 	",": "<", ".": ">", "/": "?"
 }
+var control_dict: Dictionary = {
+	"a": "\u2200", #"z": "\u21B6", "y": "\u21B7",
+	"x": "\u2700", "c": "\u274F", "v": "\u2BB7"
+}
 var _cursor_select_pos: int = -1
 
 @onready var button_quote: Button = $Pannel/ButtonRow0/Quote
@@ -77,6 +81,7 @@ var _cursor_select_pos: int = -1
 @onready var button_caps_lock: Button = $Pannel/ButtonRow2/CapsLock
 @onready var button_shift_l: Button = $Pannel/ButtonRow3/ShiftL
 @onready var button_shift_r: Button = $Pannel/ButtonRow3/ShiftR
+@onready var button_control: Button = $Pannel/ButtonRow4/Control
 @onready var button_to_left: Button = $Pannel/ButtonRow4/ToLeft
 @onready var button_to_right: Button = $Pannel/ButtonRow4/ToRight
 @onready var button_clear: Button = $Pannel/ButtonRow4/Clear
@@ -147,7 +152,10 @@ func _input(event: InputEvent) -> void:
 func _on_caps_lock_toggled(toggled_on: bool) -> void:
 	button_shift_l.set_pressed_no_signal(false)
 	button_shift_r.set_pressed_no_signal(false)
+	button_control.set_pressed_no_signal(false)
 	for button in character_buttons:
+		if control_dict.find_key(button.text):
+			button.text = control_dict.find_key(button.text)
 		button.text = button.text.to_upper() if toggled_on else button.text.to_lower()
 		if char_dict.find_key(button.text):
 			button.text = char_dict.find_key(button.text)
@@ -158,7 +166,10 @@ func _on_shift_toggled(toggled_on: bool) -> void:
 	button_shift_l.set_pressed_no_signal(toggled_on)
 	button_shift_r.set_pressed_no_signal(toggled_on)
 	button_caps_lock.set_pressed_no_signal(false)
+	button_control.set_pressed_no_signal(false)
 	for button in character_buttons:
+		if control_dict.find_key(button.text):
+			button.text = control_dict.find_key(button.text)
 		button.text = button.text.to_upper() if toggled_on else button.text.to_lower()
 		if toggled_on:
 			if char_dict.has(button.text):
@@ -166,6 +177,23 @@ func _on_shift_toggled(toggled_on: bool) -> void:
 		elif char_dict.find_key(button.text):
 			button.text = char_dict.find_key(button.text)
 	rebind_buttons()
+
+
+func _on_control_toggled(toggled_on: bool) -> void:
+	button_shift_l.set_pressed_no_signal(false)
+	button_shift_r.set_pressed_no_signal(false)
+	button_caps_lock.set_pressed_no_signal(false)
+	for button in character_buttons:
+		button.text = button.text.to_lower()
+		if char_dict.find_key(button.text):
+			button.text = char_dict.find_key(button.text)
+	rebind_buttons()
+	for button in character_buttons:
+		if toggled_on:
+			if control_dict.has(button.text):
+				button.text = control_dict.get(button.text)
+		elif control_dict.find_key(button.text):
+			button.text = control_dict.find_key(button.text)
 
 
 func _on_apply_pressed() -> void:
@@ -177,11 +205,19 @@ func _on_apply_pressed() -> void:
 				animation.play("invalid_text")
 				return
 		Require.FILE_NAME:
+			if line_edit.text == "":
+				init_text()
+				animation.play("invalid_text")
+				return
 			if not line_edit.text.is_valid_filename():
 				line_edit.text = line_edit.text.validate_filename()
 				animation.play("invalid_text")
 				return
 		Require.NODE_NAME:
+			if line_edit.text == "":
+				init_text()
+				animation.play("invalid_text")
+				return
 			for character: String in [".", ":", "@", "/", "\"", "%"]:
 				if line_edit.text.contains(character):
 					line_edit.text = line_edit.text.validate_node_name()
@@ -208,6 +244,15 @@ func move_cursor(direction: bool) -> void:
 			line_edit.select(line_edit.caret_column, _cursor_select_pos)
 		else:
 			line_edit.select(_cursor_select_pos, line_edit.caret_column)
+	else:
+		line_edit.deselect()
+
+
+func backspace() -> void:
+	if line_edit.get_selected_text():
+		del_selected()
+	else:
+		super.backspace()
 
 
 func init_text() -> void:
@@ -221,6 +266,17 @@ func rebind_buttons() -> void:
 
 
 func on_char_button_pressed(val: String) -> void:
+	if button_control.button_pressed:
+		match val:
+			"a":
+				line_edit.select_all()
+			"c":
+				DisplayServer.clipboard_set(line_edit.get_selected_text())
+			"v":
+				line_edit.text = append_character(DisplayServer.clipboard_get())
+		refresh_cursor_pos()
+		return
+		
 	match val:
 		"`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=",\
 		"q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "[", "]", "\\",\
@@ -230,5 +286,21 @@ func on_char_button_pressed(val: String) -> void:
 		"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "{", "}", "|",\
 		"A", "S", "D", "F", "G", "H", "J", "K", "L", ":", "\"",\
 		"Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", " ":
+			if line_edit.get_selected_text():
+				del_selected()
 			line_edit.text = append_character(val)
+	refresh_cursor_pos()
+
+
+func del_selected() -> void:
+	if line_edit.caret_column == line_edit.get_selection_from_column():
+		_current_cursor_pos -= line_edit.get_selected_text().length()
+	line_edit.text = str(
+			line_edit.text.left(line_edit.get_selection_from_column()),
+			line_edit.text.right(line_edit.text.length() - line_edit.get_selection_to_column())
+		)
+	_cursor_select_pos = -1
+	line_edit.deselect()
+	if line_edit.text == "":
+		_current_cursor_pos = 0
 	refresh_cursor_pos()

@@ -746,6 +746,7 @@ focus_neighbor_top = NodePath("../../ButtonRow3/ShiftL")
 focus_neighbor_right = NodePath("../Alt")
 focus_next = NodePath("../Alt")
 focus_previous = NodePath("../../ButtonRow3/ShiftR")
+toggle_mode = true
 text = "Ctrl"
 
 [node name="Alt" type="Button" parent="Pannel/ButtonRow4" unique_id=1871039348]
@@ -756,7 +757,7 @@ focus_neighbor_top = NodePath("../../ButtonRow3/ShiftL")
 focus_neighbor_right = NodePath("../Space")
 focus_next = NodePath("../Space")
 focus_previous = NodePath("../Control")
-text = "Alt"
+text = "⎇"
 
 [node name="Space" type="Button" parent="Pannel/ButtonRow4" unique_id=442204103]
 layout_mode = 2
@@ -824,4 +825,6 @@ autoplay = &"show"
 [connection signal="pressed" from="Pannel/ButtonRow2/Enter" to="." method="_on_apply_pressed"]
 [connection signal="toggled" from="Pannel/ButtonRow3/ShiftL" to="." method="_on_shift_toggled"]
 [connection signal="toggled" from="Pannel/ButtonRow3/ShiftR" to="." method="_on_shift_toggled"]
+[connection signal="toggled" from="Pannel/ButtonRow4/Control" to="." method="_on_control_toggled"]
+[connection signal="pressed" from="Pannel/ButtonRow4/Cancel" to="." method="on_exit"]
 [connection signal="pressed" from="Pannel/ButtonRow4/Apply" to="." method="_on_apply_pressed"]
