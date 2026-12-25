@@ -46,6 +46,8 @@ func _ready() -> void:
 	files_pop.index_pressed.connect(_on_files_menu_opt_pressed)
 	var edit_pop: PopupMenu= edit_menu.get_popup()
 	edit_pop.index_pressed.connect(_on_edit_menu_opt_pressed)
+	var scene_pop: PopupMenu= scene_menu.get_popup()
+	scene_pop.index_pressed.connect(_on_scene_menu_opt_pressed)
 	
 	# Mesh Generator by Deepseek V4.1-1017
 	
@@ -153,9 +155,9 @@ func _on_files_menu_opt_pressed(index: int) -> void:
 	var pop: PopupMenu = files_menu.get_popup()
 	match pop.get_item_text(index):
 		"editor.files.new_proj":
-			Global.world.import_scene(SceneDataResource.new_scene())
+			pass
 		"editor.files.save_proj":
-			ResourceSaver.save(Global.world.scene_data, "user://scene_file.tres")
+			pass
 
 
 func _on_edit_menu_opt_pressed(index: int) -> void:
@@ -166,6 +168,15 @@ func _on_edit_menu_opt_pressed(index: int) -> void:
 		"editor.edit.redo":
 			Global.undo_redo.redo()
 	inspector.refresh_panel()
+
+
+func _on_scene_menu_opt_pressed(index: int) -> void:
+	var pop: PopupMenu = files_menu.get_popup()
+	match pop.get_item_text(index):
+		"editor.scene.new_scene":
+			Global.world.import_scene(SceneDataResource.new_scene())
+		"editor.files.save_scene":
+			ResourceSaver.save(Global.world.scene_data, "user://scene_file.tres")
 
 
 func _on_run_pressed() -> void:

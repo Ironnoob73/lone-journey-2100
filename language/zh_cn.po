@@ -33,6 +33,18 @@ msgstr "重做"
 msgid "editor.scene"
 msgstr "场景"
 
+msgid "editor.scene.new_scene"
+msgstr "新建场景"
+
+msgid "editor.scene.open_scene"
+msgstr "打开场景"
+
+msgid "editor.scene.save_scene"
+msgstr "保存场景"
+
+msgid "editor.scene.save_scene_as"
+msgstr "保存场景为..."
+
 msgid "editor.view"
 msgstr "视图"
 

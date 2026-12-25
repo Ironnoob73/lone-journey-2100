@@ -33,6 +33,18 @@ msgstr "Redo"
 msgid "editor.scene"
 msgstr "Scene"
 
+msgid "editor.scene.new_scene"
+msgstr "New Scene"
+
+msgid "editor.scene.open_scene"
+msgstr "Open Scene"
+
+msgid "editor.scene.save_scene"
+msgstr "Save Scene"
+
+msgid "editor.scene.save_scene_as"
+msgstr "Save Scene as..."
+
 msgid "editor.view"
 msgstr "View"
 

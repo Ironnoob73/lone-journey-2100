@@ -102,13 +102,13 @@ popup/item_0/id = 0
 popup/item_1/id = 1
 popup/item_1/disabled = true
 popup/item_1/separator = true
-popup/item_2/text = "New Scene"
+popup/item_2/text = "editor.scene.new_scene"
 popup/item_2/id = 2
-popup/item_3/text = "Open Scene"
+popup/item_3/text = "editor.scene.open_scene"
 popup/item_3/id = 3
-popup/item_4/text = "Save Scene"
+popup/item_4/text = "editor.scene.save_scene"
 popup/item_4/id = 4
-popup/item_5/text = "Save scene as..."
+popup/item_5/text = "editor.scene.save_scene_as"
 popup/item_5/id = 5
 
 [node name="View" type="MenuButton" parent="ToolBar/Top" unique_id=801129928]
