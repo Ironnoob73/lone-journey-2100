@@ -45,6 +45,15 @@ msgstr "保存场景"
 msgid "editor.scene.save_scene_as"
 msgstr "保存场景为..."
 
+msgid "editor.scene.file_error"
+msgstr "场景文件错误"
+
+msgid "editor.scene.save_failed"
+msgstr "保存场景失败。"
+
+msgid "editor.scene.load_failed"
+msgstr "读取场景失败。"
+
 msgid "editor.view"
 msgstr "视图"
 

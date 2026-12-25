@@ -285,6 +285,26 @@ material_override = ExtResource("9_vwyqw")
 cast_shadow = 0
 mesh = SubResource("ImmediateMesh_o1n7p")
 
+[node name="OpenSceneDialog" type="FileDialog" parent="." unique_id=2104387611]
+title = "editor.scene.open_scene"
+size = Vector2i(840, 560)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; JSON")
+use_native_dialog = true
+
+[node name="SaveSceneDialog" type="FileDialog" parent="." unique_id=2104387612]
+title = "editor.scene.save_scene_as"
+size = Vector2i(840, 560)
+access = 2
+filters = PackedStringArray("*.json ; JSON")
+use_native_dialog = true
+
+[node name="MessageDialog" type="AcceptDialog" parent="." unique_id=2104387613]
+title = "editor.scene.file_error"
+size = Vector2i(460, 180)
+min_size = Vector2i(360, 180)
+
 [connection signal="pressed" from="ToolBar/Top/Run" to="." method="_on_run_pressed"]
 [connection signal="do_limit_y" from="Main/PalettePanel/VBox/Margin/Palette" to="." method="_on_palette_do_limit_y"]
 [connection signal="layer_switch" from="Main/PalettePanel/VBox/Margin/Palette" to="." method="_on_palette_layer_switch"]

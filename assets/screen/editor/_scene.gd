@@ -16,6 +16,10 @@ extends VBoxContainer
 @onready var inspector: InspectorPanel = $Main/InspectorPanel/Inspector/Margin/Inspector
 @onready var inspector_expand_button: Button = $Main/InspectorPanel/Expand
 
+@onready var open_scene_dialog: FileDialog = $OpenSceneDialog
+@onready var save_scene_dialog: FileDialog = $SaveSceneDialog
+@onready var message_dialog: AcceptDialog = $MessageDialog
+
 @onready var viewport: GameViewport = $SubViewport
 @onready var camera: Camera3D = $SubViewport/CameraMarker/Camera3D
 @onready var viewport_mouse_input: HBoxContainer = $Main
@@ -30,6 +34,8 @@ extends VBoxContainer
 
 var _palette_expanded: bool = true
 var _inspector_expanded: bool = false
+## 上次打开或保存场景时所在的目录（用于下次文件对话框）。
+var _scene_dialog_dir: String = ""
 
 var mouse_cursor_depth_offset: float = 0.01
 
@@ -48,6 +54,11 @@ func _ready() -> void:
 	edit_pop.index_pressed.connect(_on_edit_menu_opt_pressed)
 	var scene_pop: PopupMenu= scene_menu.get_popup()
 	scene_pop.index_pressed.connect(_on_scene_menu_opt_pressed)
+	open_scene_dialog.title = tr("editor.scene.open_scene")
+	open_scene_dialog.file_selected.connect(_on_open_scene_dialog_file_selected)
+	save_scene_dialog.title = tr("editor.scene.save_scene_as")
+	save_scene_dialog.file_selected.connect(_on_save_scene_dialog_file_selected)
+	message_dialog.title = tr("editor.scene.file_error")
 	
 	# Mesh Generator by Deepseek V4.1-1017
 	
@@ -139,13 +150,13 @@ func _input(event: InputEvent) -> void:
 		click_on_obj()
 		
 	if event.is_action_released("ui_undo", true):
-		print("Undo ", Global.undo_redo.get_current_action_name())
+		print("Undo ", Global.undo_redo.get_current_action_name(), " ", Global.undo_redo.get_history_count())
 		Global.undo_redo.undo()
 		inspector.refresh_panel()
 	if event.is_action_released("ui_redo", true):
 		Global.undo_redo.redo()
 		inspector.refresh_panel()
-		print("Redo ", Global.undo_redo.get_current_action_name())
+		print("Redo ", Global.undo_redo.get_current_action_name(), " ", Global.undo_redo.get_history_count())
 
 	if event.is_action_pressed("controller_select"):
 		files_menu.grab_focus()
@@ -171,12 +182,93 @@ func _on_edit_menu_opt_pressed(index: int) -> void:
 
 
 func _on_scene_menu_opt_pressed(index: int) -> void:
-	var pop: PopupMenu = files_menu.get_popup()
-	match pop.get_item_text(index):
-		"editor.scene.new_scene":
-			Global.world.import_scene(SceneDataResource.new_scene())
-		"editor.files.save_scene":
-			ResourceSaver.save(Global.world.scene_data, "user://scene_file.tres")
+	var pop: PopupMenu = scene_menu.get_popup()
+	# 菜单项 id 与 _scene.tscn 中 Scene 菜单的 popup/item_* /id 对应。
+	match pop.get_item_id(index):
+		2:
+			_new_scene()
+		3:
+			_open_scene_dialog()
+		4:
+			_save_scene()
+		5:
+			_save_scene_as_dialog()
+
+
+func _new_scene() -> void:
+	if Global.world == null:
+		return
+	Global.world.import_scene(SceneDataResource.new_scene())
+	inspector.select_an_object(null)
+
+
+func _open_scene_dialog() -> void:
+	if Global.world == null:
+		return
+	open_scene_dialog.current_dir = _scene_file_dialog_dir()
+	open_scene_dialog.current_file = ""
+	open_scene_dialog.popup_centered_ratio(0.8)
+
+
+func _save_scene() -> void:
+	if Global.world == null:
+		return
+	if Global.world.current_scene_path.is_empty():
+		_save_scene_as_dialog()
+		return
+	_write_scene_file(Global.world.current_scene_path)
+
+
+func _save_scene_as_dialog() -> void:
+	if Global.world == null:
+		return
+	var current_path: String = Global.world.current_scene_path
+	if not current_path.is_empty():
+		save_scene_dialog.current_dir = current_path.get_base_dir()
+		save_scene_dialog.current_file = current_path.get_file()
+	else:
+		save_scene_dialog.current_dir = _scene_file_dialog_dir()
+		save_scene_dialog.current_file = "scene.json"
+	save_scene_dialog.popup_centered_ratio(0.8)
+
+
+func _write_scene_file(path: String) -> void:
+	var save_error := Global.world.save_scene_to_file(path)
+	if save_error != OK:
+		_show_scene_error(tr("editor.scene.save_failed"), save_error)
+		return
+	_scene_dialog_dir = path.get_base_dir()
+	print("Scene saved: ", path)
+
+
+func _on_save_scene_dialog_file_selected(path: String) -> void:
+	var save_path := path
+	if save_path.get_extension().to_lower() != "json":
+		save_path += ".json"
+	_write_scene_file(save_path)
+
+
+func _on_open_scene_dialog_file_selected(path: String) -> void:
+	var load_error := Global.world.load_scene_from_file(path)
+	if load_error != OK:
+		_show_scene_error(tr("editor.scene.load_failed"), load_error)
+		return
+	_scene_dialog_dir = path.get_base_dir()
+	inspector.select_an_object(null)
+	print("Scene loaded: ", path)
+
+
+func _scene_file_dialog_dir() -> String:
+	if not _scene_dialog_dir.is_empty() and DirAccess.dir_exists_absolute(_scene_dialog_dir):
+		return _scene_dialog_dir
+	var default_dir := ProjectSettings.globalize_path("user://scenes")
+	DirAccess.make_dir_recursive_absolute(default_dir)
+	return default_dir
+
+
+func _show_scene_error(message_key: String, error: Error) -> void:
+	message_dialog.dialog_text = "%s\n%s" % [tr(message_key), error_string(error)]
+	message_dialog.popup_centered()
 
 
 func _on_run_pressed() -> void:

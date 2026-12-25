@@ -45,6 +45,15 @@ msgstr "Save Scene"
 msgid "editor.scene.save_scene_as"
 msgstr "Save Scene as..."
 
+msgid "editor.scene.file_error"
+msgstr "Scene File Error"
+
+msgid "editor.scene.save_failed"
+msgstr "Failed to save the scene."
+
+msgid "editor.scene.load_failed"
+msgstr "Failed to load the scene."
+
 msgid "editor.view"
 msgstr "View"
 

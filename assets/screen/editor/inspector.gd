@@ -42,6 +42,7 @@ func select_an_object(obj: Node3D) -> void:
 	ExtendedMath.signal_disconnect_all(bevel_step_input.value_submit)
 	
 	if not obj is Node3D:
+		_selected_object = null
 		no_obj_select()
 		return
 		
@@ -54,7 +55,7 @@ func select_an_object(obj: Node3D) -> void:
 
 
 func refresh_panel() -> void:
-	if _selected_object == null or not _selected_object.get_parent():
+	if not is_instance_valid(_selected_object) or _selected_object.get_parent() == null:
 		no_obj_select()
 		return
 		
