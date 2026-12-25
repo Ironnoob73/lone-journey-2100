@@ -150,13 +150,13 @@ func _input(event: InputEvent) -> void:
 		click_on_obj()
 		
 	if event.is_action_released("ui_undo", true):
-		print("Undo ", Global.undo_redo.get_current_action_name(), " ", Global.undo_redo.get_history_count())
+		print("Undo ", Global.undo_redo.get_current_action_name())
 		Global.undo_redo.undo()
 		inspector.refresh_panel()
 	if event.is_action_released("ui_redo", true):
 		Global.undo_redo.redo()
 		inspector.refresh_panel()
-		print("Redo ", Global.undo_redo.get_current_action_name(), " ", Global.undo_redo.get_history_count())
+		print("Redo ", Global.undo_redo.get_current_action_name())
 
 	if event.is_action_pressed("controller_select"):
 		files_menu.grab_focus()

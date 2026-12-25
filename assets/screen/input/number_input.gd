@@ -15,7 +15,6 @@ const NUMBER_INPUT_SCREEN: Resource = preload("res://assets/screen/input/number_
 @export var value: float = 0:
 	set(val):
 		value = val
-		value_submit.emit(val)
 		refresh()
 		
 @onready var pre_label: Label = $Name
@@ -41,14 +40,17 @@ func _on_edit_pressed() -> void:
 
 func _set_value(val: float) -> void:
 	value = val
+	value_submit.emit(val)
 
 
 func _on_add_pressed() -> void:
 	value += 1
+	value_submit.emit(value)
 
 
 func _on_minus_pressed() -> void:
 	value -= 1
+	value_submit.emit(value)
 
 
 func refresh() -> void:

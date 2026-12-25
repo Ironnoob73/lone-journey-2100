@@ -74,14 +74,22 @@ func refresh_panel() -> void:
 			size_panel.setting_vector.connect(set_object_size)
 		bevel_panel.show()
 		bevel_distance_input.value = multi_block.bevel_distance
+		ExtendedMath.signal_disconnect_all(bevel_distance_input.value_submit)
 		bevel_distance_input.value_submit.connect(
 			func (val: float) -> void:
-				multi_block.bevel_distance = val
+				Global.undo_redo.create_action("set_multi_block_bevel_dis")
+				Global.undo_redo.add_do_property(multi_block, "bevel_distance", val)
+				Global.undo_redo.add_undo_property(multi_block, "bevel_distance", multi_block.bevel_distance)
+				Global.undo_redo.commit_action()
 		)
 		bevel_step_input.value = multi_block.bevel_steps
+		ExtendedMath.signal_disconnect_all(bevel_step_input.value_submit)
 		bevel_step_input.value_submit.connect(
 			func (val: float) -> void:
-				multi_block.bevel_steps = int(val)
+				Global.undo_redo.create_action("set_multi_block_bevel_steps")
+				Global.undo_redo.add_do_property(multi_block, "bevel_steps", val)
+				Global.undo_redo.add_undo_property(multi_block, "bevel_steps", multi_block.bevel_steps)
+				Global.undo_redo.commit_action()
 		)
 	else:
 		size_panel.hide()
