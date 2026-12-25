@@ -1,9 +1,28 @@
 class_name TextInputScreen
 extends AbstractInputScreen
 
+signal confirm_text(text_out: String)
+
+enum Require {
+	NONE,
+	NO_EMPTY,
+	FILE_NAME,
+	NODE_NAME,
+	ASCII
+}
+
 @export var text_hold: String = ""
+@export var required: Require
 
 @export var character_buttons: Array[Button] = []
+
+var char_dict: Dictionary = {
+	"`": "~", "1": "!", "2": "@", "3": "#", "4": "$", "5": "%",
+	"6": "^", "7": "&", "8": "*", "9": "(", "0": ")", "-": "_", "=": "+",
+	"[": "{", "]": "}", "\\": "|", ";": ":", "\'": "\"",
+	",": "<", ".": ">", "/": "?"
+}
+var _cursor_select_pos: int = -1
 
 @onready var button_quote: Button = $Pannel/ButtonRow0/Quote
 @onready var button_1: Button = $"Pannel/ButtonRow0/1"
@@ -62,16 +81,6 @@ extends AbstractInputScreen
 @onready var button_to_right: Button = $Pannel/ButtonRow4/ToRight
 @onready var button_clear: Button = $Pannel/ButtonRow4/Clear
 @onready var button_cancel: Button = $Pannel/ButtonRow4/Cancel
-
-
-var char_dict: Dictionary = {
-	"`": "~", "1": "!", "2": "@", "3": "#", "4": "$", "5": "%",
-	"6": "^", "7": "&", "8": "*", "9": "(", "0": ")", "-": "_", "=": "+",
-	"[": "{", "]": "}", "\\": "|", ";": ":", "\'": "\"",
-	",": "<", ".": ">", "/": "?"
-}
-
-signal confirm_text(text_out: String)
 
 
 func _ready() -> void:
@@ -134,14 +143,6 @@ func _input(event: InputEvent) -> void:
 			"Enter", "Kp Enter":
 				_on_apply_pressed()
 				
-
-func _on_to_left_pressed() -> void:
-	move_cursor(true)
-
-
-func _on_to_right_pressed() -> void:
-	move_cursor(false)
-
 	
 func _on_caps_lock_toggled(toggled_on: bool) -> void:
 	button_shift_l.set_pressed_no_signal(false)
@@ -168,19 +169,56 @@ func _on_shift_toggled(toggled_on: bool) -> void:
 
 
 func _on_apply_pressed() -> void:
+	reset_cursor_pos()
+	match required:
+		Require.NO_EMPTY:
+			if line_edit.text == "":
+				init_text()
+				animation.play("invalid_text")
+				return
+		Require.FILE_NAME:
+			if not line_edit.text.is_valid_filename():
+				line_edit.text = line_edit.text.validate_filename()
+				animation.play("invalid_text")
+				return
+		Require.NODE_NAME:
+			for character: String in [".", ":", "@", "/", "\"", "%"]:
+				if line_edit.text.contains(character):
+					line_edit.text = line_edit.text.validate_node_name()
+					animation.play("invalid_text")
+					return
+		Require.ASCII:
+			if not line_edit.text.is_valid_ascii_identifier():
+				animation.play("invalid_text")
+				return
 	confirm_text.emit(line_edit.text)
 	on_exit()
 
 
+func move_cursor(direction: bool) -> void:
+	if button_shift_l.button_pressed and _cursor_select_pos == -1:
+		_cursor_select_pos = line_edit.caret_column
+	elif not button_shift_l.button_pressed:
+		_cursor_select_pos = -1
+	super.move_cursor(direction)
+	if not _cursor_select_pos == -1:
+		if _cursor_select_pos == line_edit.caret_column:
+			line_edit.deselect()
+		elif _cursor_select_pos > line_edit.caret_column:
+			line_edit.select(line_edit.caret_column, _cursor_select_pos)
+		else:
+			line_edit.select(_cursor_select_pos, line_edit.caret_column)
+
+
 func init_text() -> void:
 	line_edit.text = text_hold
-	
+
 
 func rebind_buttons() -> void:
 	for button in character_buttons:
 		ExtendedMath.signal_disconnect_all(button.pressed)
 		button.pressed.connect(on_char_button_pressed.bind(button.text))
-	
+
 
 func on_char_button_pressed(val: String) -> void:
 	match val:

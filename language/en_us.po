@@ -46,7 +46,16 @@ msgid "editor.properties.no_obj"
 msgstr "Please select an object first."
 
 msgid "editor.properties.position"
-msgstr "Position:"
+msgstr "[b]Position:[/b]"
 
 msgid "editor.properties.size"
-msgstr "Size:"
+msgstr "[b]Size:[/b]"
+
+msgid "editor.properties.bevel"
+msgstr "[b]Bevel:[/b]"
+
+msgid "editor.properties.bevel.distance"
+msgstr "Distance:"
+
+msgid "editor.properties.bevel.step"
+msgstr "Steps:"

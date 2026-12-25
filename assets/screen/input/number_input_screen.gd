@@ -84,7 +84,7 @@ func _on_apply_pressed() -> void:
 
 
 func init_value() -> void:
-	line_edit.text = ("%f" if is_float else "%d") % value
+	line_edit.text = str(value) if is_float else ("%d" % value)
 
 
 func on_numpad_press(val: String) -> void:

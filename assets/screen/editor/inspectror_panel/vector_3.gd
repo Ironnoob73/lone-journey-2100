@@ -2,7 +2,7 @@
 class_name Vector3EditorPanel
 extends VBoxContainer
 
-@onready var title: Label = $Title
+@onready var title: RichTextLabel = $Title
 @onready var number_input_x: NumberInput = $NumberInputX
 @onready var number_input_y: NumberInput = $NumberInputY
 @onready var number_input_z: NumberInput = $NumberInputZ

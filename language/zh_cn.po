@@ -46,7 +46,16 @@ msgid "editor.properties.no_obj"
 msgstr "请先选择一个对象。"
 
 msgid "editor.properties.position"
-msgstr "位置："
+msgstr "[b]位置：[/b]"
 
 msgid "editor.properties.size"
-msgstr "尺寸："
+msgstr "[b]尺寸：[/b]"
+
+msgid "editor.properties.bevel"
+msgstr "[b]倒角：[/b]"
+
+msgid "editor.properties.bevel.distance"
+msgstr "距离："
+
+msgid "editor.properties.bevel.step"
+msgstr "细分："

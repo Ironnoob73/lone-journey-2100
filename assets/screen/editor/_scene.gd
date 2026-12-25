@@ -270,6 +270,8 @@ func click_on_obj() -> void:
 			operate_object.emit(palette.layer, obj, Vector3i(preview.global_position), "remove")
 		"select":
 			inspector.select_an_object(obj)
+			_inspector_expanded = obj == null
+			_on_inspector_expand_pressed()
 
 
 func on_run_ending() -> void:

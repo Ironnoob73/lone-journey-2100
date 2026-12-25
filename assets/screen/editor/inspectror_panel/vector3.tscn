@@ -6,8 +6,10 @@
 [node name="Vec3Editor" type="VBoxContainer" unique_id=1713756001]
 script = ExtResource("1_mqwqf")
 
-[node name="Title" type="Label" parent="." unique_id=928745086]
+[node name="Title" type="RichTextLabel" parent="." unique_id=371896299]
 layout_mode = 2
+bbcode_enabled = true
+fit_content = true
 
 [node name="NumberInputX" parent="." unique_id=2077693561 instance=ExtResource("2_r30ns")]
 layout_mode = 2

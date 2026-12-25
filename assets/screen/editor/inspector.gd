@@ -9,6 +9,9 @@ extends VBoxContainer
 
 @onready var position_panel: Vector3EditorPanel = $Scroll/Margin/PropertiesList/Position
 @onready var size_panel: Vector3EditorPanel = $Scroll/Margin/PropertiesList/Size
+@onready var bevel_panel: VBoxContainer = $Scroll/Margin/PropertiesList/Bevel
+@onready var bevel_distance_input: NumberInput = $Scroll/Margin/PropertiesList/Bevel/Distance
+@onready var bevel_step_input: NumberInput = $Scroll/Margin/PropertiesList/Bevel/Step
 
 var _selected_object: Node3D
 
@@ -35,6 +38,8 @@ func _on_text_input_text_submit(new_text: String) -> void:
 func select_an_object(obj: Node3D) -> void:
 	ExtendedMath.signal_disconnect_all(position_panel.setting_vector)
 	ExtendedMath.signal_disconnect_all(size_panel.setting_vector)
+	ExtendedMath.signal_disconnect_all(bevel_distance_input.value_submit)
+	ExtendedMath.signal_disconnect_all(bevel_step_input.value_submit)
 	
 	if not obj is Node3D:
 		no_obj_select()
@@ -61,13 +66,25 @@ func refresh_panel() -> void:
 		position_panel.setting_vector.connect(move_object)
 	
 	if _selected_object is MultiBlock:
-		size_panel.show()
 		var multi_block: MultiBlock = _selected_object
+		size_panel.show()
 		size_panel.data(multi_block.size)
 		if not size_panel.setting_vector.is_connected(set_object_size):
 			size_panel.setting_vector.connect(set_object_size)
+		bevel_panel.show()
+		bevel_distance_input.value = multi_block.bevel_distance
+		bevel_distance_input.value_submit.connect(
+			func (val: float) -> void:
+				multi_block.bevel_distance = val
+		)
+		bevel_step_input.value = multi_block.bevel_steps
+		bevel_step_input.value_submit.connect(
+			func (val: float) -> void:
+				multi_block.bevel_steps = int(val)
+		)
 	else:
 		size_panel.hide()
+		bevel_panel.hide()
 
 
 func no_obj_select() -> void:

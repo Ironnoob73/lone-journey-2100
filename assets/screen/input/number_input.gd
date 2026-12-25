@@ -59,4 +59,4 @@ func refresh() -> void:
 			pre_label.show()
 			pre_label.text = prefix
 	if edit:
-		edit.text = ("%f" if is_float else "%d") % value
+		edit.text = str(value) if is_float else ("%d" % value)

@@ -824,5 +824,4 @@ autoplay = &"show"
 [connection signal="pressed" from="Pannel/ButtonRow2/Enter" to="." method="_on_apply_pressed"]
 [connection signal="toggled" from="Pannel/ButtonRow3/ShiftL" to="." method="_on_shift_toggled"]
 [connection signal="toggled" from="Pannel/ButtonRow3/ShiftR" to="." method="_on_shift_toggled"]
-[connection signal="pressed" from="Pannel/ButtonRow4/Cancel" to="." method="_on_exit"]
 [connection signal="pressed" from="Pannel/ButtonRow4/Apply" to="." method="_on_apply_pressed"]

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cquvgri310vml" path="res://assets/screen/editor/inspector.gd" id="1_nbl56"]
 [ext_resource type="PackedScene" uid="uid://c7t2o0sjobrf" path="res://assets/screen/input/text_input.tscn" id="2_1mlmc"]
 [ext_resource type="PackedScene" uid="uid://d08thjag1js4u" path="res://assets/screen/editor/inspectror_panel/vector3.tscn" id="2_wmrvx"]
+[ext_resource type="PackedScene" uid="uid://ok8pcwww31qn" path="res://assets/screen/input/number_input.tscn" id="4_m1vsb"]
 
 [sub_resource type="Gradient" id="Gradient_mbwgx"]
 
@@ -38,6 +39,7 @@ size_flags_horizontal = 3
 [node name="TextInput" parent="ObjInfo/Texts" unique_id=793292084 instance=ExtResource("2_1mlmc")]
 layout_mode = 2
 text_overrun_behavior = 1
+required = 3
 
 [node name="Class" type="Label" parent="ObjInfo/Texts" unique_id=103155678]
 layout_mode = 2
@@ -63,6 +65,24 @@ panel_title = "editor.properties.position"
 [node name="Size" parent="Scroll/Margin/PropertiesList" unique_id=1306002156 instance=ExtResource("2_wmrvx")]
 layout_mode = 2
 panel_title = "editor.properties.size"
+
+[node name="Bevel" type="VBoxContainer" parent="Scroll/Margin/PropertiesList" unique_id=1646728403]
+layout_mode = 2
+
+[node name="BevelTitle" type="RichTextLabel" parent="Scroll/Margin/PropertiesList/Bevel" unique_id=617750967]
+layout_mode = 2
+bbcode_enabled = true
+text = "editor.properties.bevel"
+fit_content = true
+
+[node name="Distance" parent="Scroll/Margin/PropertiesList/Bevel" unique_id=2077693561 instance=ExtResource("4_m1vsb")]
+layout_mode = 2
+prefix = "editor.properties.bevel.distance"
+
+[node name="Step" parent="Scroll/Margin/PropertiesList/Bevel" unique_id=431217763 instance=ExtResource("4_m1vsb")]
+layout_mode = 2
+is_float = false
+prefix = "editor.properties.bevel.step"
 
 [node name="MbAddTexTest" type="Button" parent="Scroll/Margin/PropertiesList" unique_id=1069941746]
 layout_mode = 2
