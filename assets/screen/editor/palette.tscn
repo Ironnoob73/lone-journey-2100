@@ -5,6 +5,7 @@
 [ext_resource type="ButtonGroup" uid="uid://cu7bos8e03dc8" path="res://assets/screen/editor/tool_button_group.tres" id="2_agka5"]
 [ext_resource type="PackedScene" uid="uid://ok8pcwww31qn" path="res://assets/screen/input/number_input.tscn" id="4_exbjh"]
 [ext_resource type="PackedScene" uid="uid://cybkoasar7pf7" path="res://assets/screen/editor/palette_object.tscn" id="5_p7rbs"]
+[ext_resource type="Texture2D" uid="uid://2clxaf8mm2ae" path="res://resources/images/ban.svg" id="6_6tf6g"]
 
 [node name="Palette" type="VBoxContainer" unique_id=1784962281]
 offset_right = 1152.0
@@ -170,6 +171,7 @@ size_flags_vertical = 3
 
 [node name="PaletteObject" parent="MainPalette/Scroll/Margin/HFlow" unique_id=1736777014 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
+texture = ExtResource("6_6tf6g")
 
 [node name="PaletteObject2" parent="MainPalette/Scroll/Margin/HFlow" unique_id=251914711 instance=ExtResource("5_p7rbs")]
 layout_mode = 2
