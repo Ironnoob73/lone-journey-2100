@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cybkoasar7pf7"]
 
 [ext_resource type="Script" uid="uid://bu4fo8y88r4ji" path="res://assets/screen/editor/palette_object.gd" id="1_jieed"]
+[ext_resource type="Shader" uid="uid://c4p0dlgw67mbq" path="res://resources/shader/outline_dd.tres" id="2_7e2fs"]
 
 [sub_resource type="Gradient" id="Gradient_rqr0e"]
 
@@ -8,6 +9,9 @@
 gradient = SubResource("Gradient_rqr0e")
 width = 8
 height = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tf6g"]
+shader = ExtResource("2_7e2fs")
 
 [node name="Button" type="Button" unique_id=1706842075]
 custom_minimum_size = Vector2(50, 50)
@@ -21,8 +25,10 @@ script = ExtResource("1_jieed")
 texture = SubResource("GradientTexture2D_6tf6g")
 
 [node name="Texture" type="Sprite2D" parent="." unique_id=1098593004]
+material = SubResource("ShaderMaterial_6tf6g")
 position = Vector2(25, 25)
 scale = Vector2(5, 5)
+texture = SubResource("GradientTexture2D_6tf6g")
 
 [connection signal="focus_entered" from="." to="." method="_on_button_hovered"]
 [connection signal="focus_exited" from="." to="." method="_on_button_unhovered"]

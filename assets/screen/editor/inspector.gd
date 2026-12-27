@@ -36,6 +36,10 @@ func _on_text_input_text_submit(new_text: String) -> void:
 	
 	
 func select_an_object(obj: Node3D) -> void:
+	if _selected_object is MultiBlock:
+		var m_block = _selected_object
+		m_block.set_outline(false)
+	
 	ExtendedMath.signal_disconnect_all(position_panel.setting_vector)
 	ExtendedMath.signal_disconnect_all(size_panel.setting_vector)
 	ExtendedMath.signal_disconnect_all(bevel_distance_input.value_submit)
@@ -51,6 +55,10 @@ func select_an_object(obj: Node3D) -> void:
 	obj_info.show()
 	scroll_container.show()
 	
+	if _selected_object is MultiBlock:
+		var m_block = _selected_object
+		m_block.set_outline()
+		
 	refresh_panel()
 
 

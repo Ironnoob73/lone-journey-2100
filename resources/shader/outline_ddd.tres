@@ -1,0 +1,20 @@
+[gd_resource type="Shader" format=3 uid="uid://co3ib8c6rsjpr"]
+
+[resource]
+code = "//Shader from: https://godotshaders.com/shader/the-simplest-outline-shader-via-material/
+shader_type spatial;
+render_mode blend_mix, cull_front, unshaded;
+
+uniform vec4 color : source_color = vec4(0,0.5,1,1);
+uniform float size : hint_range(1.0, 1.5, 0.01) = 1.05;
+
+void vertex() {
+	VERTEX *= size;
+}
+
+void fragment() {
+	float time_mul = (sin(TIME * 5.0) / 2.0) + 0.5;
+	ALBEDO = color.rgb * time_mul;
+	ALPHA = color.a;
+}
+"

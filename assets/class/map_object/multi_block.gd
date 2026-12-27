@@ -355,6 +355,14 @@ func _surface_point(axis_normal: int, axis_i: int, axis_j: int, normal_sign: flo
 	point[axis_j] = point_j
 	return point
 
+## @Author: LD_Anvil
+## 启用或禁用选择轮廓
+func set_outline(b: bool = true) -> void:
+	if b:
+		mesh_instance.material_overlay = ShaderGetter.get_outline_3d()
+	else:
+		mesh_instance.material_overlay = null
+
 
 ## 收集平滑网格的顶点与三角形，最后按材质分组生成 ArrayMesh。
 class MeshBuilder:
