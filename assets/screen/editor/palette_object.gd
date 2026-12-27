@@ -18,11 +18,16 @@ var _scale: float = 0
 
 func _ready() -> void:
 	refresh()
+	var outline: ShaderMaterial = texture_node.material
+	outline = outline.duplicate(true)
 
 
 func _on_button_hovered() -> void:
 	texture_node.top_level = true
 	texture_node.position = global_position + Vector2(25, 25)
+	if not button_pressed:
+		var outline: ShaderMaterial = texture_node.material
+		outline.set_shader_parameter("outline_width", 0.05)
 	var tween: Tween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 	tween.tween_property(texture_node, "scale", Vector2(_scale * 1.5, _scale * 1.5), 0.1)
 
@@ -30,8 +35,19 @@ func _on_button_hovered() -> void:
 func _on_button_unhovered() -> void:
 	texture_node.top_level = false
 	texture_node.position = Vector2(25, 25)
+	if not button_pressed:
+		var outline: ShaderMaterial = texture_node.material
+		outline.set_shader_parameter("outline_width", 0)
 	var tween: Tween = get_tree().create_tween().set_ease(Tween.EASE_OUT)
 	tween.tween_property(texture_node, "scale", Vector2(_scale, _scale), 0.1)
+
+
+func _on_button_toggled(toggled_on: bool) -> void:
+	var outline: ShaderMaterial = texture_node.material
+	if toggled_on:
+		outline.set_shader_parameter("outline_mode", 1)
+	else:
+		outline.set_shader_parameter("outline_mode", 0)
 
 
 func refresh() -> void:
