@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dsui70thhdkn7"]
 
 [ext_resource type="Script" uid="uid://v65atykm13ku" path="res://assets/player/game_viewport.gd" id="1_nev3r"]
-[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://resources/materials/emissive_yellow.tres" id="2_ypv7y"]
+[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://resources/materials/technical/emissive_yellow_alpha_nd.tres" id="2_ypv7y"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_531ip"]
 radius = 0.05

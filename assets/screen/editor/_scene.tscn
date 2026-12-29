@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://c7m314bjegyfg" path="res://assets/screen/editor/inspector.tscn" id="4_o1n7p"]
 [ext_resource type="PackedScene" uid="uid://dsui70thhdkn7" path="res://assets/player/game_viewport.tscn" id="4_tcxth"]
 [ext_resource type="Material" uid="uid://c4wv81j0fuxi2" path="res://resources/materials/emissive_cyan_alpha.tres" id="5_vow6o"]
-[ext_resource type="Material" uid="uid://cfc0hlwf1ghl5" path="res://resources/materials/emissive_cyan.tres" id="6_mbwgx"]
-[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://resources/materials/emissive_yellow.tres" id="7_mbwgx"]
+[ext_resource type="Material" uid="uid://cfc0hlwf1ghl5" path="res://resources/materials/technical/emissive_cyan_nd.tres" id="6_mbwgx"]
+[ext_resource type="Material" uid="uid://bdwbfu8wkdxt0" path="res://resources/materials/technical/emissive_yellow_alpha_nd.tres" id="7_mbwgx"]
 [ext_resource type="Material" uid="uid://wiypmavnjclu" path="res://resources/materials/emissive_orange.tres" id="9_vwyqw"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_t7n2i"]
