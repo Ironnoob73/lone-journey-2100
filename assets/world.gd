@@ -129,25 +129,27 @@ func _multi_block_to_data(block: MultiBlock) -> MultiBlockDataResource:
 	return block_data
 
 
-func operate_object_process(layer: String, obj: Node3D, pos: Vector3i, action: String) -> void:
-	match layer:
-		"multi_block":
-			match action:
-				"set":
-					set_multi_block(pos)
-				"remove":
-					if obj is MultiBlock:
-						remove_obj(obj)
-		"single_block":
-			match action:
-				"set":
-					set_single_block(pos)
-				"remove":
-					if obj is CSGBox3D:
-						remove_obj(obj)
+func operate_object_process(operate: EditorOperate) -> void:
+	match operate.layer:
+		PalettePanel.MapLayer.MULTI_BLOCK:
+			match operate.action:
+				PalettePanel.ToolMode.HAMMER:
+					var block: MultiBlock = set_multi_block(operate.pos)
+					if operate.material:
+						block.material = operate.material
+				PalettePanel.ToolMode.PICKAXE:
+					if operate.obj is MultiBlock:
+						remove_obj(operate.obj)
+		PalettePanel.MapLayer.SINGLE_BLOCK:
+			match operate.action:
+				PalettePanel.ToolMode.HAMMER:
+					set_single_block(operate.pos)
+				PalettePanel.ToolMode.PICKAXE:
+					if operate.obj is CSGBox3D:
+						remove_obj(operate.obj)
 
 
-func set_multi_block(pos: Vector3i) -> void:
+func set_multi_block(pos: Vector3i) -> MultiBlock:
 	var block: MultiBlock = MultiBlock.new()
 	block.name = "MultiBlock"
 	block.position = pos
@@ -156,7 +158,7 @@ func set_multi_block(pos: Vector3i) -> void:
 	Global.undo_redo.add_do_reference(block)
 	Global.undo_redo.add_undo_method(demo.remove_child.bind(block))
 	Global.undo_redo.commit_action()
-
+	return block
 
 func set_single_block(pos: Vector3i) -> void:
 	var block: CSGBox3D = CSGBox3D.new()

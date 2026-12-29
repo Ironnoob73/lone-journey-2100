@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgnxqypaadkbo"]
+
+[sub_resource type="Gradient" id="Gradient_edm4k"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.999)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tik23"]
+gradient = SubResource("Gradient_edm4k")
+width = 16
+height = 16
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+repeat = 2
+
+[resource]
+albedo_texture = SubResource("GradientTexture2D_tik23")
+uv1_triplanar = true

@@ -17,9 +17,9 @@ shader = ExtResource("2_7e2fs")
 shader_parameter/outline_mode = 0
 shader_parameter/outline_width = 0.0
 shader_parameter/outline_alpha_threshold = 0.2
-shader_parameter/outline_color = Color(1, 0.86, 0.38, 1)
-shader_parameter/gradient_color_a = Color(1, 0.76, 0.24, 1)
-shader_parameter/gradient_color_b = Color(0.2, 0.9, 1, 1)
+shader_parameter/outline_color = Color(1, 1, 0, 1)
+shader_parameter/gradient_color_a = Color(1, 1, 1, 1)
+shader_parameter/gradient_color_b = Color(0, 0, 0.49803922, 1)
 shader_parameter/gradient_speed = 0.4
 shader_parameter/gradient_cycles = 1.0
 

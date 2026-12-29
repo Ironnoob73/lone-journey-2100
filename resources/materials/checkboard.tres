@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://gjxt7505jiva"]
+
+[sub_resource type="Gradient" id="Gradient_jjjxo"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.49342105)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cxnkm"]
+gradient = SubResource("Gradient_jjjxo")
+width = 2
+height = 2
+fill_to = Vector2(0.5, 0.5)
+repeat = 2
+
+[resource]
+albedo_texture = SubResource("GradientTexture2D_cxnkm")
+texture_filter = 0

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <rect id="画板1" x="0" y="0" width="16" height="16" style="fill:none;"/>
+    <clipPath id="_clip1">
+        <rect id="画板11" affinity:id="画板1" x="0" y="0" width="16" height="16"/>
+    </clipPath>
+    <g clip-path="url(#_clip1)">
+        <g transform="matrix(1.109375,0,0,1.220313,-0.840909,-1.675)">
+            <rect x="0.758" y="1.373" width="14.423" height="13.111" style="fill:rgb(127,95,0);"/>
+        </g>
+        <g transform="matrix(1.028986,0,0,1.123563,-0.210804,-2.712305)">
+            <path d="M15.754,4.179L15.754,7.744C15.754,7.744 13.163,8.634 11.867,8.634C10.571,8.634 7.98,7.744 7.98,7.744C7.98,7.744 5.388,6.832 4.092,6.832C2.796,6.832 0.205,7.744 0.205,7.744L0.205,4.179C0.205,4.179 2.796,3.304 4.092,3.304C5.388,3.304 7.98,4.179 7.98,4.179C7.98,4.179 10.591,5.074 11.887,5.074C13.183,5.074 15.754,4.179 15.754,4.179Z" style="fill:rgb(191,127,0);"/>
+        </g>
+        <g transform="matrix(1.028986,0,0,1.123563,-0.210804,5.287695)">
+            <path d="M15.754,4.179L15.754,7.744C15.754,7.744 13.163,8.634 11.867,8.634C10.571,8.634 7.98,7.744 7.98,7.744C7.98,7.744 5.388,6.832 4.092,6.832C2.796,6.832 0.205,7.744 0.205,7.744L0.205,4.179C0.205,4.179 2.796,3.304 4.092,3.304C5.388,3.304 7.98,4.179 7.98,4.179C7.98,4.179 10.591,5.074 11.887,5.074C13.183,5.074 15.754,4.179 15.754,4.179Z" style="fill:rgb(191,127,0);"/>
+        </g>
+        <g transform="matrix(1.09614,0,0,0.939609,-4.456422,-5.26046)">
+            <path d="M11.364,5.599L11.364,9.85L7.715,11.984L4.066,9.85L4.066,5.599L11.364,5.599Z" style="fill:rgb(0,127,0);"/>
+        </g>
+        <g transform="matrix(1.09614,0,0,0.939609,3.543578,-5.26046)">
+            <path d="M11.364,5.599L11.364,9.85L7.715,11.984L4.066,9.85L4.066,5.599L11.364,5.599Z" style="fill:rgb(0,191,0);"/>
+        </g>
+    </g>
+</svg>

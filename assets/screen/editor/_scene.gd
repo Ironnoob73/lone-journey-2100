@@ -1,6 +1,19 @@
 class_name EditorMainInterface
 extends VBoxContainer
 
+signal on_running
+signal switch_overlay_viewport(switch: bool)
+signal operate_object(operate: EditorOperate)
+
+var _palette_expanded: bool = true
+var _inspector_expanded: bool = false
+## 上次打开或保存场景时所在的目录（用于下次文件对话框）。
+var _scene_dialog_dir: String = ""
+
+var mouse_cursor_depth_offset: float = 0.01
+
+var is_running: bool = false
+
 @onready var tool_bar: PanelContainer = $ToolBar
 @onready var files_menu: MenuButton = $ToolBar/Top/Files
 @onready var edit_menu: MenuButton = $ToolBar/Top/Edit
@@ -31,20 +44,6 @@ extends VBoxContainer
 
 @onready var y_level_limit: StaticBody3D = $SubViewport/YLevelLimit
 @onready var y_level_grid: MeshInstance3D = $SubViewport/YLevelLimit/Grid
-
-var _palette_expanded: bool = true
-var _inspector_expanded: bool = false
-## 上次打开或保存场景时所在的目录（用于下次文件对话框）。
-var _scene_dialog_dir: String = ""
-
-var mouse_cursor_depth_offset: float = 0.01
-
-var is_running: bool = false
-
-
-signal on_running
-signal switch_overlay_viewport(switch: bool)
-signal operate_object(layer: String, obj: Node3D, pos: Vector3i, action: String)
 
 
 func _ready() -> void:
@@ -290,12 +289,12 @@ func _on_palette_expand_pressed() -> void:
 	var tween: Tween = get_tree().create_tween()
 	if _palette_expanded:
 		tween.tween_property(palette_panel, "offset_transform_position_ratio:x", -1.0, (1 + palette_panel.offset_transform_position_ratio.x) * 0.1)
-		palette_expand_button.text = "▶"
+		palette_expand_button.text = "\u25B6"
 		palette_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 		_palette_expanded = false
 	else:
 		tween.tween_property(palette_panel, "offset_transform_position_ratio:x", 0.0, abs(palette_panel.offset_transform_position_ratio.x) * 0.1)
-		palette_expand_button.text = "◀"
+		palette_expand_button.text = "\u25C0"
 		palette_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 		_palette_expanded = true
 		
@@ -304,12 +303,12 @@ func _on_inspector_expand_pressed() -> void:
 	var tween: Tween = get_tree().create_tween()
 	if _inspector_expanded:
 		tween.tween_property(inspector_panel, "offset_transform_position_ratio:x", 1.0, (1 - inspector_panel.offset_transform_position_ratio.x) * 0.1)
-		inspector_expand_button.text = "◀"
+		inspector_expand_button.text = "\u25C0"
 		palette_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 		_inspector_expanded = false
 	else:
 		tween.tween_property(inspector_panel, "offset_transform_position_ratio:x", 0.0, inspector_panel.offset_transform_position_ratio.x * 0.1)
-		inspector_expand_button.text = "▶"
+		inspector_expand_button.text = "\u25B6"
 		palette_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 		palette_panel.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 		_inspector_expanded = true
@@ -319,7 +318,7 @@ func _on_palette_do_limit_y(toggle: bool) -> void:
 	y_level_limit.visible = toggle
 	viewport.ray_cast.set_collision_mask_value(Layer3DName.EDITOR_Y_LIMIT, toggle)
 	mouse_cursor_depth_offset = 0.01 if toggle else mouse_cursor_depth_match_mode(palette.mode)
-	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == "pickaxe"
+	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == PalettePanel.ToolMode.PICKAXE
 
 
 func _on_palette_limited_y_level(value: int) -> void:
@@ -367,11 +366,16 @@ func click_on_obj() -> void:
 		obj = ExtendedMath.area_get_nearest_obj(cursor_area, cursor_area.get_overlapping_bodies())
 	
 	match palette.mode:
-		"hammer":
-			operate_object.emit(palette.layer, obj, Vector3i(preview.global_position), "set")
-		"pickaxe":
-			operate_object.emit(palette.layer, obj, Vector3i(preview.global_position), "remove")
-		"select":
+		PalettePanel.ToolMode.HAMMER, PalettePanel.ToolMode.PICKAXE:
+			var operate: EditorOperate = EditorOperate.new()
+			operate.layer = palette.layer
+			operate.obj = obj
+			operate.pos = Vector3i(preview.global_position)
+			operate.action = palette.mode
+			if palette.current_material:
+				operate.material = palette.current_material
+			operate_object.emit(operate)
+		PalettePanel.ToolMode.SELECT:
 			inspector.select_an_object(obj)
 			_inspector_expanded = obj == null
 			_on_inspector_expand_pressed()

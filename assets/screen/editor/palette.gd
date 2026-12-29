@@ -1,10 +1,42 @@
 class_name PalettePanel
 extends VBoxContainer
 
-@export_enum("none", "multi_block", "single_block", "building", "deco", "event", "area", "ground") var layer: String = "none"
-@export_enum("none", "hammer", "pickaxe", "brush", "select", "pick") var mode: String = "none"
+signal layer_switch(layer_n: String)
+signal mode_switch(mode_n: String)
+signal do_limit_y(toggle: bool)
+signal limited_y_level(value: int)
+
+enum MapLayer{
+	NONE,
+	MULTI_BLOCK,
+	SINGLE_BLOCK,
+	BUILDING,
+	DECO,
+	EVENT,
+	AREA,
+	GROUND
+}
+
+enum ToolMode{
+	NONE,
+	HAMMER,
+	PICKAXE,
+	BRUSH,
+	SELECT,
+	PICK
+}
+
+const PALETTE_OBJECT: Resource = preload("res://assets/screen/editor/palette_object.tscn")
+const PATTERN_OBJECT_GROUP: ButtonGroup = preload("res://assets/screen/editor/pattern_object_group.tres")
+
+@export var layer: MapLayer = MapLayer.NONE
+@export var mode: ToolMode = ToolMode.NONE
 @export var limit_y_level: bool = false
 @export var current_y_level: int = 0
+@export var current_material: StandardMaterial3D = null
+
+var layer_button_group: ButtonGroup
+var mode_button_group: ButtonGroup
 
 @onready var multi_block_layer_button: Button = $LayerBar/MultiBlockLayer
 @onready var single_block_layer_button: Button = $LayerBar/SingleBlockLayer
@@ -25,13 +57,7 @@ extends VBoxContainer
 
 @onready var current_y_edit: NumberInput = $PaletteMenu/CurrentY
 
-var layer_button_group: ButtonGroup
-var mode_button_group: ButtonGroup
-
-signal layer_switch(layer_n: String)
-signal mode_switch(mode_n: String)
-signal do_limit_y(toggle: bool)
-signal limited_y_level(value: int)
+@onready var palette_main: HFlowContainer = $MainPalette/Scroll/Margin/HFlow
 
 
 func _ready() -> void:
@@ -44,6 +70,39 @@ func _ready() -> void:
 		button.pressed.connect(switch_mode)
 
 	current_y_edit.refresh()
+	
+	# Pattern Main: Materials list
+	for o in palette_main.get_children():
+		o.queue_free()
+	var palette_eraser: PaletteObject = PALETTE_OBJECT.instantiate()
+	palette_eraser.texture = preload("res://resources/images/ban.svg")
+	palette_eraser.button_group = PATTERN_OBJECT_GROUP
+	palette_eraser.set_pressed_no_signal(true)
+	palette_eraser.name = "PaletteEraser"
+	palette_main.add_child(palette_eraser)
+	for mat_name in DirAccess.get_files_at("res://resources/materials/"):
+		var mat: StandardMaterial3D = load(str("res://resources/materials/", mat_name))
+		if mat:
+			var palette_object: PaletteObject = PALETTE_OBJECT.instantiate()
+			if mat.albedo_texture:
+				palette_object.texture = mat.albedo_texture
+			elif mat.albedo_color:
+				var color_tex: GradientTexture2D = GradientTexture2D.new()
+				var color_gdt: Gradient = Gradient.new()
+				color_gdt.set_color(0, mat.albedo_color)
+				color_gdt.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+				color_gdt.set_color(1, mat.albedo_color)
+				color_tex.gradient = color_gdt
+				palette_object.texture = color_tex
+			match mat.texture_filter:
+				BaseMaterial3D.TEXTURE_FILTER_NEAREST:
+					palette_object.filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				BaseMaterial3D.TEXTURE_FILTER_LINEAR:
+					palette_object.filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			palette_object.button_group = PATTERN_OBJECT_GROUP
+			palette_object.name = mat_name
+			palette_object.pressed.connect(set_current_material.bind(mat))
+			palette_main.add_child(palette_object)
 
 
 func _on_limit_y_toggled(toggled_on: bool) -> void:
@@ -59,35 +118,39 @@ func _on_current_y_value_changed(value: float) -> void:
 func switch_layer() -> void:
 	match layer_button_group.get_pressed_button():
 		multi_block_layer_button:
-			layer = "multi_block"
+			layer = MapLayer.MULTI_BLOCK
 		single_block_layer_button:
-			layer = "single_block"
+			layer = MapLayer.SINGLE_BLOCK
 		building_layer_button:
-			layer = "building"
+			layer = MapLayer.BUILDING
 		deco_layer_button:
-			layer = "deco"
+			layer = MapLayer.DECO
 		event_layer_button:
-			layer = "event"
+			layer = MapLayer.EVENT
 		area_layer_button:
-			layer = "area"
+			layer = MapLayer.AREA
 		ground_layer_button:
-			layer = "ground"
+			layer = MapLayer.GROUND
 		_:
-			layer = "none"
+			layer = MapLayer.NONE
 	layer_switch.emit(layer)
 
 func switch_mode() -> void:
 	match mode_button_group.get_pressed_button():
 		hammer_button:
-			mode = "hammer"
+			mode = ToolMode.HAMMER
 		pickaxe_button:
-			mode = "pickaxe"
+			mode = ToolMode.PICKAXE
 		brush_button:
-			mode = "brush"
+			mode = ToolMode.BRUSH
 		select_button:
-			mode = "select"
+			mode = ToolMode.SELECT
 		pick_button:
-			mode = "pick"
+			mode = ToolMode.PICK
 		_:
-			mode = "none"
+			mode = ToolMode.NONE
 	mode_switch.emit(mode)
+
+
+func set_current_material(mat: StandardMaterial3D) -> void:
+	current_material = mat

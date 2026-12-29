@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dcoo57j4sjg60"]
+
+[sub_resource type="Gradient" id="Gradient_7wukm"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.49342105)
+colors = PackedColorArray(0, 0.49803922, 0, 1, 0, 0.7490196, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jx5kv"]
+gradient = SubResource("Gradient_7wukm")
+width = 2
+height = 2
+fill_to = Vector2(0.5, 0.5)
+repeat = 2
+
+[resource]
+albedo_texture = SubResource("GradientTexture2D_jx5kv")
+texture_filter = 0

@@ -78,7 +78,7 @@ void fragment() {
 	vec4 outline = outline_color;
 	if (outline_mode == 1) {
 		// UV.y 向下增大；随时间增大相位会让波峰按 y = 常数 - 速度 * 时间 移动，即向上移动。
-		float phase = UV.y * gradient_cycles + TIME * gradient_speed;
+		float phase = UV.y * gradient_cycles + TIME * gradient_speed + UV.x;
 		float gradient_mix = 0.5 + 0.5 * cos(phase * OUTLINE_TAU);
 		outline = mix(gradient_color_a, gradient_color_b, gradient_mix);
 	}

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yadjwc2by1e2"]
+
+[ext_resource type="Texture2D" uid="uid://dqil5ypf08h64" path="res://resources/materials/sources/soil_albedo.svg" id="1_lt0ee"]
+
+[resource]
+albedo_texture = ExtResource("1_lt0ee")
