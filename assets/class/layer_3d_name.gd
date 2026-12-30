@@ -1,39 +1,42 @@
 class_name Layer3DName
 extends Node
 
-const MAIN: int = 1
-const BUILDING: int = 2
-const PLAYER: int = 3
-const EVENT: int = 4
+enum Name{
+	NULL,
+	MAIN,
+	BUILDING,
+	PLAYER,
+	EVENT,
+	
+	EDITOR_ELEMENT,
+	EDITOR_Y_LIMIT,
+	
+	EDITOR_MULTI_BLOCK,
+	EDITOR_SINGLE_BLOCK,
+	EDITOR_BUILDING,
+	EDITOR_DECO,
+	EDITOR_EVENT,
+	EDITOR_AREA,
+	EDITOR_GROUND,
+}
 
-const EDITOR_ELEMENT: int = 5
-const EDITOR_Y_LIMIT: int = 6
+const GAME_SCOPE: Array[Name] = [Name.MAIN, Name.BUILDING, Name.PLAYER, Name.EVENT]
+const EDITOR_SCOPE: Array[Name] = [Name.EDITOR_MULTI_BLOCK, Name.EDITOR_SINGLE_BLOCK, Name.EDITOR_BUILDING, Name.EDITOR_DECO, Name.EDITOR_EVENT, Name.EDITOR_AREA, Name.EDITOR_GROUND]
 
-const EDITOR_MULTI_BLOCK: int = 7
-const EDITOR_SINGLE_BLOCK: int = 8
-const EDITOR_BUILDING: int = 9
-const EDITOR_DECO: int = 10
-const EDITOR_EVENT: int = 11
-const EDITOR_AREA: int = 12
-const EDITOR_GROUND: int = 13
-
-const GAME_SCOPE: Array[int] = [MAIN, BUILDING, PLAYER, EVENT]
-const EDITOR_SCOPE: Array[int] = [EDITOR_MULTI_BLOCK, EDITOR_SINGLE_BLOCK, EDITOR_BUILDING, EDITOR_DECO, EDITOR_EVENT, EDITOR_AREA, EDITOR_GROUND]
-
-static func match_editor_layer(layer: PalettePanel.MapLayer) -> int:
+static func match_editor_layer(layer: PalettePanel.MapLayer) -> Name:
 	match layer:
 		PalettePanel.MapLayer.MULTI_BLOCK:
-			return EDITOR_MULTI_BLOCK
+			return Name.EDITOR_MULTI_BLOCK
 		PalettePanel.MapLayer.SINGLE_BLOCK:
-			return EDITOR_SINGLE_BLOCK
+			return Name.EDITOR_SINGLE_BLOCK
 		PalettePanel.MapLayer.BUILDING:
-			return EDITOR_BUILDING
+			return Name.EDITOR_BUILDING
 		PalettePanel.MapLayer.DECO:
-			return EDITOR_DECO
+			return Name.EDITOR_DECO
 		PalettePanel.MapLayer.EVENT:
-			return EDITOR_EVENT
+			return Name.EDITOR_EVENT
 		PalettePanel.MapLayer.AREA:
-			return EDITOR_AREA
+			return Name.EDITOR_AREA
 		PalettePanel.MapLayer.GROUND:
-			return EDITOR_GROUND
-	return 0
+			return Name.EDITOR_GROUND
+	return Name.NULL

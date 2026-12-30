@@ -99,8 +99,8 @@ var mesh_instance: MeshInstance3D
 
 func _ready() -> void:
 	refresh()
-	set_collision_layer_value(Layer3DName.BUILDING, true)
-	set_collision_layer_value(Layer3DName.EDITOR_MULTI_BLOCK, true)
+	set_collision_layer_value(Layer3DName.Name.BUILDING, true)
+	set_collision_layer_value(Layer3DName.Name.EDITOR_MULTI_BLOCK, true)
 
 
 func refresh() -> void:
@@ -284,8 +284,8 @@ func add_shape() -> void:
 		mesh_instance = MeshInstance3D.new()
 		mesh_instance.name = "MeshInstance3D"
 		collision.add_child(mesh_instance)
-	mesh_instance.set_layer_mask_value(Layer3DName.BUILDING, true)
-	mesh_instance.set_layer_mask_value(Layer3DName.EDITOR_MULTI_BLOCK, true)
+	mesh_instance.set_layer_mask_value(Layer3DName.Name.BUILDING, true)
+	mesh_instance.set_layer_mask_value(Layer3DName.Name.EDITOR_MULTI_BLOCK, true)
 
 
 func set_size(value: Vector3i) -> void:

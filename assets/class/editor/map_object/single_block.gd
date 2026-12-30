@@ -68,8 +68,8 @@ var mesh_instance: MeshInstance3D
 func _ready() -> void:
 	add_shape()
 	refresh_mesh()
-	set_collision_layer_value(Layer3DName.BUILDING, true)
-	set_collision_layer_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
+	set_collision_layer_value(Layer3DName.Name.BUILDING, true)
+	set_collision_layer_value(Layer3DName.Name.EDITOR_SINGLE_BLOCK, true)
 
 
 ## 面的朝外法线（局部坐标）。
@@ -204,8 +204,8 @@ func add_shape() -> void:
 		mesh_instance = MeshInstance3D.new()
 		mesh_instance.name = "MeshInstance3D"
 		add_child(mesh_instance)
-	mesh_instance.set_layer_mask_value(Layer3DName.BUILDING, true)
-	mesh_instance.set_layer_mask_value(Layer3DName.EDITOR_SINGLE_BLOCK, true)
+	mesh_instance.set_layer_mask_value(Layer3DName.Name.BUILDING, true)
+	mesh_instance.set_layer_mask_value(Layer3DName.Name.EDITOR_SINGLE_BLOCK, true)
 
 
 ## 重新生成网格体：只生成没有被相邻独立方块遮挡的面，每个面一个 surface。

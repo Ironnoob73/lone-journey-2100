@@ -471,7 +471,7 @@ func _on_inspector_expand_pressed() -> void:
 
 func _on_palette_do_limit_y(toggle: bool) -> void:
 	y_level_limit.visible = toggle
-	viewport.ray_cast.set_collision_mask_value(Layer3DName.EDITOR_Y_LIMIT, toggle)
+	viewport.ray_cast.set_collision_mask_value(Layer3DName.Name.EDITOR_Y_LIMIT, toggle)
 	mouse_cursor_depth_offset = 0.01 if toggle else mouse_cursor_depth_match_mode(palette.mode)
 	viewport.ray_cast.hit_from_inside = false if toggle else palette.mode == PalettePanel.ToolMode.PICKAXE
 
