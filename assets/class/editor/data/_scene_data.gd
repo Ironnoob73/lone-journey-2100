@@ -11,6 +11,7 @@ const JSON_INDENT: String = "\t"
 @export var minor_loader_version: float = 0.0
 
 @export var multi_block_layer_data: Array[MultiBlockDataResource] = []
+@export var single_block_layer_data: Array[SingleBlockDataResource] = []
 
 
 static func new_scene() -> SceneDataResource:
@@ -25,6 +26,10 @@ func to_dict() -> Dictionary:
 	for block: MultiBlockDataResource in multi_block_layer_data:
 		if block != null:
 			blocks.append(block.to_dict())
+	var single_blocks: Array = []
+	for block: SingleBlockDataResource in single_block_layer_data:
+		if block != null:
+			single_blocks.append(block.to_dict())
 	return {
 		"format": FORMAT_NAME,
 		"format_version": FORMAT_VERSION,
@@ -32,6 +37,7 @@ func to_dict() -> Dictionary:
 		"major_loader_version": major_loader_version,
 		"minor_loader_version": minor_loader_version,
 		"multi_block_layer_data": blocks,
+		"single_block_layer_data": single_blocks,
 	}
 
 
@@ -73,6 +79,15 @@ static func from_dict(source: Variant) -> SceneDataResource:
 			scene.multi_block_layer_data.append(MultiBlockDataResource.from_dict(entry))
 	elif blocks_value != null:
 		push_warning("SceneDataResource: multi_block_layer_data 不是数组，已忽略。")
+	var single_blocks_value: Variant = source_dict.get("single_block_layer_data", [])
+	if single_blocks_value is Array:
+		for entry: Variant in single_blocks_value:
+			if not entry is Dictionary:
+				push_warning("SceneDataResource: 已跳过无法识别的独立方块记录。")
+				continue
+			scene.single_block_layer_data.append(SingleBlockDataResource.from_dict(entry))
+	elif single_blocks_value != null:
+		push_warning("SceneDataResource: single_block_layer_data 不是数组，已忽略。")
 	return scene
 
 

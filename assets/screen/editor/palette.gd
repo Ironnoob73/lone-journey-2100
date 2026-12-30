@@ -1,7 +1,7 @@
 class_name PalettePanel
 extends VBoxContainer
 
-signal layer_switch(layer_n: String)
+signal layer_switch(layer: MapLayer)
 signal mode_switch(mode_n: String)
 signal do_limit_y(toggle: bool)
 signal limited_y_level(value: int)
@@ -79,6 +79,8 @@ func _ready() -> void:
 	palette_eraser.button_group = PATTERN_OBJECT_GROUP
 	palette_eraser.set_pressed_no_signal(true)
 	palette_eraser.name = "PaletteEraser"
+	# 橡皮：不选择任何材质（null 表示还原为 Godot 默认 3D 材质 / 清除材质覆盖）。
+	palette_eraser.pressed.connect(set_current_material.bind(null))
 	palette_main.add_child(palette_eraser)
 	for mat_name in DirAccess.get_files_at("res://resources/materials/"):
 		var mat: StandardMaterial3D = load(str("res://resources/materials/", mat_name))

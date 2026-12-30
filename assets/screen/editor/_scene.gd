@@ -40,7 +40,7 @@ var is_running: bool = false
 @onready var preview: MeshInstance3D = $SubViewport/Preview
 @onready var preview_outline: MeshInstance3D = $SubViewport/Preview/Outline
 @onready var cursor: MeshInstance3D = $SubViewport/Cursor
-@onready var cursor_area: Area3D = $SubViewport/Preview/Area
+@onready var cursor_area: Area3D = $SubViewport/CursorArea
 
 @onready var y_level_limit: StaticBody3D = $SubViewport/YLevelLimit
 @onready var y_level_grid: MeshInstance3D = $SubViewport/YLevelLimit/Grid
@@ -83,6 +83,13 @@ func _ready() -> void:
 	outline_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
 	
 	preview_outline.mesh = outline_mesh
+	
+	# By Deepseek V4.1 flash 1214
+	# 光标区域（非鼠标操作）需要检测游戏对象层与编辑器对象层，才能选中地图物件。
+	for i: int in Layer3DName.GAME_SCOPE:
+		cursor_area.set_collision_mask_value(i, true)
+	for i: int in Layer3DName.EDITOR_SCOPE:
+		cursor_area.set_collision_mask_value(i, true)
 	
 	# Y Level Grid
 	var grid_mesh := ImmediateMesh.new()
@@ -130,15 +137,163 @@ func _process(delta: float) -> void:
 				Vector3(0, 1, 0) * Input.get_axis("sneak", "jump")
 			) * delta * 5
 	
+	cursor.global_position = viewport.marker.global_position
+	# 非鼠标操作时用固定在光标格子上的区域检测靠近的地图对象。
+	cursor_area.global_position = round(viewport.marker.global_position)
+	
+	if palette.mode == PalettePanel.ToolMode.BRUSH:
+		var brush_target: Dictionary = get_brush_target()
+		if brush_target.is_empty():
+			# 笔刷没有可作用的表面时不显示立方体选择框。
+			preview.visible = false
+			preview.global_position = round(viewport.marker.global_position)
+		else:
+			_show_brush_preview(brush_target)
+	else:
+		_show_box_preview()
+	y_level_limit.position.x = preview.position.x
+	y_level_limit.position.z = preview.position.z
+
+
+## 锤、镐等工具使用的立方体选择框。
+func _show_box_preview() -> void:
+	preview.visible = true
+	preview.basis = Basis.from_scale(Vector3(1.01, 1.01, 1.01))
 	if palette.always_use_cursor.button_pressed and viewport.ray_cast.is_colliding():
 		preview.global_position = round(viewport.cursor.global_position + (viewport.ray_cast.get_collision_point().direction_to(camera.global_position) * mouse_cursor_depth_offset))
 	else:
 		preview.global_position = round(viewport.marker.global_position)
-	cursor.global_position = viewport.marker.global_position
-	y_level_limit.position.x = preview.position.x
-	y_level_limit.position.z = preview.position.z
 
-	
+
+## 笔刷使用的薄片选择框：贴合目标面的法线，覆盖命中的小块 / 面。
+func _show_brush_preview(target: Dictionary) -> void:
+	preview.visible = true
+	var normal: Vector3 = target["normal"]
+	var thickness := 0.04
+	preview.basis = _sheet_basis(normal).scaled_local(Vector3(1.04, 1.04, thickness))
+	preview.global_position = target["center"] + normal * (thickness * 0.5 + 0.003)
+
+
+## 生成一个局部 +Z 轴指向 normal、薄片厚度方向为 Z 的基。
+func _sheet_basis(normal: Vector3) -> Basis:
+	var up := Vector3.UP
+	if absf(normal.dot(up)) > 0.99:
+		up = Vector3.FORWARD
+	return Basis.looking_at(-normal, up)
+
+
+## By Deepseek V4.1 flash 1214
+## 取得笔刷当前作用的表面信息：{obj, face, tile, center, normal, distance}；
+## 没有有效目标时返回空字典。
+## - 总是使用鼠标：直接使用射线投射命中的位置与法线；
+## - 非鼠标操作：在与当前层匹配、且与光标区域重叠的对象中，取离光标最近的面。
+func get_brush_target() -> Dictionary:
+	if palette.mode != PalettePanel.ToolMode.BRUSH or not _is_brush_layer():
+		return {}
+	if palette.always_use_cursor.button_pressed:
+		if not viewport.ray_cast.is_colliding():
+			return {}
+		var collider: Object = viewport.ray_cast.get_collider()
+		return resolve_brush_target_hit(collider, viewport.ray_cast.get_collision_point(), viewport.ray_cast.get_collision_normal())
+	var best: Dictionary = {}
+	var best_distance := INF
+	var cursor_world: Vector3 = viewport.marker.global_position
+	for body in cursor_area.get_overlapping_bodies():
+		if not body is Node3D or not _brush_object_matches_layer(body):
+			continue
+		var candidate := resolve_brush_target_near(body, cursor_world)
+		if candidate.is_empty():
+			continue
+		var distance: float = candidate["distance"]
+		if distance < best_distance:
+			best_distance = distance
+			best = candidate
+	return best
+
+
+func _is_brush_layer() -> bool:
+	return palette.layer == PalettePanel.MapLayer.MULTI_BLOCK or palette.layer == PalettePanel.MapLayer.SINGLE_BLOCK
+
+
+func _brush_object_matches_layer(obj: Variant) -> bool:
+	match palette.layer:
+		PalettePanel.MapLayer.MULTI_BLOCK:
+			return obj is MultiBlock
+		PalettePanel.MapLayer.SINGLE_BLOCK:
+			return obj is SingleBlock
+	return false
+
+
+## By Deepseek V4.1 flash 1214
+## 鼠标操作：由射线命中的碰撞体、命中点、命中法线解析出笔刷目标。
+func resolve_brush_target_hit(obj: Variant, world_point: Vector3, world_normal: Vector3) -> Dictionary:
+	if not obj is Node3D or not _brush_object_matches_layer(obj):
+		return {}
+	var node: Node3D = obj
+	var local_normal: Vector3 = node.global_transform.basis.inverse() * world_normal
+	if obj is MultiBlock:
+		var block: MultiBlock = obj
+		var face := MultiBlock.face_from_normal(local_normal)
+		if face < 0:
+			return {}
+		var tile := block.tile_from_local_position(face, block.to_local(world_point))
+		return {
+			"obj": block,
+			"face": face,
+			"tile": tile,
+			"center": block.to_global(block.tile_face_center_local(face, tile)),
+			"normal": (block.global_transform.basis * MultiBlock.face_normal(face)).normalized(),
+			"distance": 0.0,
+		}
+	if obj is SingleBlock:
+		var single: SingleBlock = obj
+		var face := SingleBlock.face_from_normal(local_normal)
+		if face < 0:
+			return {}
+		var face_normal := SingleBlock.face_normal(face)
+		return {
+			"obj": single,
+			"face": face,
+			"tile": Vector2i.ZERO,
+			"center": single.to_global(face_normal * 0.5),
+			"normal": (single.global_transform.basis * face_normal).normalized(),
+			"distance": 0.0,
+		}
+	return {}
+
+
+## By Deepseek V4.1 flash 1214
+## 非鼠标操作：由对象与光标位置解析出离光标最近的面（大型方块还会定位到小块）。
+func resolve_brush_target_near(obj: Node3D, world_point: Vector3) -> Dictionary:
+	if not _brush_object_matches_layer(obj):
+		return {}
+	if obj is MultiBlock:
+		var block: MultiBlock = obj
+		var info: Dictionary = block.nearest_face_to_local_point(block.to_local(world_point))
+		var face: int = info["face"]
+		return {
+			"obj": block,
+			"face": face,
+			"tile": info["tile"],
+			"center": block.to_global(info["center"]),
+			"normal": (block.global_transform.basis * MultiBlock.face_normal(face)).normalized(),
+			"distance": block.to_global(info["nearest_point"]).distance_to(world_point),
+		}
+	if obj is SingleBlock:
+		var single: SingleBlock = obj
+		var info: Dictionary = single.nearest_face_to_local_point(single.to_local(world_point))
+		var face: int = info["face"]
+		return {
+			"obj": single,
+			"face": face,
+			"tile": Vector2i.ZERO,
+			"center": single.to_global(info["center"]),
+			"normal": (single.global_transform.basis * SingleBlock.face_normal(face)).normalized(),
+			"distance": single.to_global(info["nearest_point"]).distance_to(world_point),
+		}
+	return {}
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse_button: InputEventMouseButton = event
@@ -325,8 +480,8 @@ func _on_palette_limited_y_level(value: int) -> void:
 	y_level_limit.position.y = value - 0.5
 
 
-func _on_palette_layer_switch(layer_n: String) -> void:
-	var off_bool: bool = layer_n == "none" or palette.use_other_layer_collision.button_pressed
+func _on_palette_layer_switch(layer: PalettePanel.MapLayer) -> void:
+	var off_bool: bool = layer == PalettePanel.MapLayer.NONE or palette.use_other_layer_collision.button_pressed
 	for i in Layer3DName.GAME_SCOPE:
 		viewport.camera.set_cull_mask_value(i, off_bool)
 		viewport.ray_cast.set_collision_mask_value(i, off_bool)
@@ -334,8 +489,8 @@ func _on_palette_layer_switch(layer_n: String) -> void:
 		viewport.camera.set_cull_mask_value(i, off_bool)
 		viewport.ray_cast.set_collision_mask_value(i, off_bool)
 	if not off_bool:
-		viewport.camera.set_cull_mask_value(Layer3DName.match_editor_layer(layer_n), true)
-		viewport.ray_cast.set_collision_mask_value(Layer3DName.match_editor_layer(layer_n), true)
+		viewport.camera.set_cull_mask_value(Layer3DName.match_editor_layer(layer), true)
+		viewport.ray_cast.set_collision_mask_value(Layer3DName.match_editor_layer(layer), true)
 	switch_overlay_viewport.emit(not off_bool)
 
 
@@ -359,6 +514,22 @@ func mouse_cursor_depth_match_mode(mode_name) -> float:
 
 
 func click_on_obj() -> void:
+	# Brush function by Deepseek V4.1 flash 1214
+	if palette.mode == PalettePanel.ToolMode.BRUSH:
+		var target := get_brush_target()
+		if target.is_empty():
+			return
+		var operate: EditorOperate = EditorOperate.new()
+		operate.layer = palette.layer
+		operate.obj = target["obj"]
+		operate.pos = Vector3i((target["center"] as Vector3).round())
+		operate.action = palette.mode
+		operate.material = palette.current_material
+		operate.face = target["face"]
+		operate.tile = target["tile"]
+		operate_object.emit(operate)
+		return
+	
 	var obj: Node3D = null
 	if viewport.ray_cast.is_colliding() and palette.always_use_cursor.button_pressed:
 		obj = viewport.ray_cast.get_collider()

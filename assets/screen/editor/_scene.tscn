@@ -260,9 +260,9 @@ material_override = ExtResource("6_mbwgx")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_tcxth")
 
-[node name="Area" type="Area3D" parent="SubViewport/Preview" unique_id=1109457405]
+[node name="CursorArea" type="Area3D" parent="SubViewport" unique_id=1109457405]
 
-[node name="Col" type="CollisionShape3D" parent="SubViewport/Preview/Area" unique_id=1674568768]
+[node name="Col" type="CollisionShape3D" parent="SubViewport/CursorArea" unique_id=1674568768]
 shape = SubResource("BoxShape3D_3xd07")
 
 [node name="Cursor" type="MeshInstance3D" parent="SubViewport" unique_id=1159379683]

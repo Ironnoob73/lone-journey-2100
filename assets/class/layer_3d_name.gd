@@ -20,20 +20,20 @@ const EDITOR_GROUND: int = 13
 const GAME_SCOPE: Array[int] = [MAIN, BUILDING, PLAYER, EVENT]
 const EDITOR_SCOPE: Array[int] = [EDITOR_MULTI_BLOCK, EDITOR_SINGLE_BLOCK, EDITOR_BUILDING, EDITOR_DECO, EDITOR_EVENT, EDITOR_AREA, EDITOR_GROUND]
 
-static func match_editor_layer(layer_name: String) -> int:
-	match layer_name:
-		"multi_block":
+static func match_editor_layer(layer: PalettePanel.MapLayer) -> int:
+	match layer:
+		PalettePanel.MapLayer.MULTI_BLOCK:
 			return EDITOR_MULTI_BLOCK
-		"single_block":
+		PalettePanel.MapLayer.SINGLE_BLOCK:
 			return EDITOR_SINGLE_BLOCK
-		"building":
+		PalettePanel.MapLayer.BUILDING:
 			return EDITOR_BUILDING
-		"deco":
+		PalettePanel.MapLayer.DECO:
 			return EDITOR_DECO
-		"event":
+		PalettePanel.MapLayer.EVENT:
 			return EDITOR_EVENT
-		"area":
+		PalettePanel.MapLayer.AREA:
 			return EDITOR_AREA
-		"ground":
+		PalettePanel.MapLayer.GROUND:
 			return EDITOR_GROUND
 	return 0

@@ -157,6 +157,111 @@ func clear_tile_materials() -> void:
 	tile_materials = {}
 
 
+## 面的朝外法线（局部坐标）。
+static func face_normal(face: int) -> Vector3:
+	match face:
+		Face.POS_X:
+			return Vector3(1, 0, 0)
+		Face.NEG_X:
+			return Vector3(-1, 0, 0)
+		Face.POS_Y:
+			return Vector3(0, 1, 0)
+		Face.NEG_Y:
+			return Vector3(0, -1, 0)
+		Face.POS_Z:
+			return Vector3(0, 0, 1)
+		Face.NEG_Z:
+			return Vector3(0, 0, -1)
+	return Vector3.ZERO
+
+
+## 由（局部坐标下的）法线取得最接近的面索引；法线为零时返回 -1。
+## 倒角处的法线是斜的，按最大分量归到相邻的某个面。
+static func face_from_normal(normal: Vector3) -> int:
+	if normal.length_squared() <= 0.000000000001:
+		return -1
+	var best_face := -1
+	var best_value := -INF
+	for face in range(FACE_COUNT):
+		var value := normal.dot(face_normal(face))
+		if value > best_value:
+			best_value = value
+			best_face = face
+	return best_face
+
+
+## 方块的外半尺寸（未考虑倒角）。
+func get_half_size() -> Vector3:
+	var dims := Vector3(float(maxi(size.x, 1)), float(maxi(size.y, 1)), float(maxi(size.z, 1)))
+	return dims * 0.5
+
+
+## 各轴平面部分相对中心的半宽（外半尺寸减去实际生效的倒角距离）。
+func get_inner_size() -> Vector3:
+	var half := get_half_size()
+	var bevel := clampf(bevel_distance, 0.0, minf(half.x, minf(half.y, half.z)))
+	if bevel <= _MIN_BEVEL_DISTANCE:
+		bevel = 0.0
+	return Vector3(maxf(half.x - bevel, 0.0), maxf(half.y - bevel, 0.0), maxf(half.z - bevel, 0.0))
+
+
+## 局部坐标下的点（通常是射线命中点或光标位置）落在某个面的哪个小块上。
+## 先按该面的法线轴与 i、j 轴约定计算，再把结果限制在有效范围内。
+func tile_from_local_position(face: int, local_position: Vector3) -> Vector2i:
+	if face < 0 or face >= FACE_COUNT:
+		return Vector2i.ZERO
+	var axes: Vector3i = FACE_AXES[face]
+	var grid := get_tile_grid_size(face)
+	var half_i := float(grid.x) * 0.5
+	var half_j := float(grid.y) * 0.5
+	var tile_i := clampi(floori(local_position[axes.y] + half_i), 0, grid.x - 1)
+	var tile_j := clampi(floori(local_position[axes.z] + half_j), 0, grid.y - 1)
+	return Vector2i(tile_i, tile_j)
+
+
+## 某个小块在面平面上的中心点（局部坐标）。平面相对外表面向内缩进倒角距离。
+func tile_face_center_local(face: int, tile: Vector2i) -> Vector3:
+	if face < 0 or face >= FACE_COUNT:
+		return Vector3.ZERO
+	var axes: Vector3i = FACE_AXES[face]
+	var half := get_half_size()
+	var inner := get_inner_size()
+	var point := Vector3.ZERO
+	point[axes.x] = FACE_SIGNS[face] * inner[axes.x]
+	point[axes.y] = -half[axes.y] + float(tile.x) + 0.5
+	point[axes.z] = -half[axes.z] + float(tile.y) + 0.5
+	return point
+
+
+## 找到一个局部点最靠近的面以及对应的预览信息：
+## face（面索引）、tile（该面上的小块）、distance（到面的距离）、
+## nearest_point（面上离该点最近的点）、center（该小块的表面中心）。
+func nearest_face_to_local_point(local_point: Vector3) -> Dictionary:
+	var half := get_half_size()
+	var best_face := 0
+	var best_distance := INF
+	var best_point := Vector3.ZERO
+	for face in range(FACE_COUNT):
+		var axes: Vector3i = FACE_AXES[face]
+		var point := local_point
+		point[axes.x] = FACE_SIGNS[face] * half[axes.x]
+		point[axes.y] = clampf(local_point[axes.y], -half[axes.y], half[axes.y])
+		point[axes.z] = clampf(local_point[axes.z], -half[axes.z], half[axes.z])
+		var distance := point.distance_to(local_point)
+		if distance < best_distance:
+			best_distance = distance
+			best_face = face
+			best_point = point
+	var tile := tile_from_local_position(best_face, local_point)
+	return {
+		"face": best_face,
+		"tile": tile,
+		"distance": best_distance,
+		"nearest_point": best_point,
+		"center": tile_face_center_local(best_face, tile),
+	}
+
+
 func add_shape() -> void:
 	if not is_instance_valid(collision) or collision.get_parent() != self:
 		collision = null
